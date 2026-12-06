@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>정형진 · Alex-Zine | 지휘자 · 베이스 성악가 · 싱어송라이터</title>
+<meta name="description" content="합창·오케스트라 지휘자, 베이스 성악가 정형진 · 싱어송라이터 Alex-Zine 공식 홈페이지">
+
+<!-- 링크 미리보기 (Open Graph / Twitter) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="정형진 · Alex-Zine">
+<meta property="og:url" content="https://cauvocal-debug.github.io/">
+<meta property="og:title" content="정형진 · Alex-Zine | 지휘자 · 베이스 성악가 · 싱어송라이터">
+<meta property="og:description" content="합창·오케스트라 지휘자, 베이스 성악가 정형진 · 싱어송라이터 Alex-Zine 공식 홈페이지">
+<meta property="og:image" content="https://cauvocal-debug.github.io/images/stage-front.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="정형진 · Alex-Zine | 지휘자 · 베이스 성악가 · 싱어송라이터">
+<meta name="twitter:description" content="합창·오케스트라 지휘자, 베이스 성악가 정형진 · 싱어송라이터 Alex-Zine 공식 홈페이지">
+<meta name="twitter:image" content="https://cauvocal-debug.github.io/images/stage-front.jpg">
+
+<!-- 웹폰트: Pretendard(본문) · Bodoni Moda(라틴 세리프) · Hahmlet(한글 세리프) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hahmlet:wght@100..900&display=swap">
+<style>
+/* ── 토큰 ─────────────────────────────────────────────── */
+:root{
+  --bg:#F4EEE2;
+  --surface:#FBF7EE;
+  --surface-2:#F7F1E5;
+  --ink:#211A16;
+  --ink-2:#5E4E41;
+  --ink-3:#8A7866;
+  --line:rgba(84,28,38,.22);
+  --line-2:rgba(84,28,38,.11);
+  --wine:#5A1A29;
+  --wine-ink:#FBF2E2;
+  --gold:#9B7530;
+  --gold-2:#C4A268;
+  --shadow:0 1px 2px rgba(60,30,20,.06), 0 14px 34px -18px rgba(60,30,20,.28);
+  --serif-l:"Bodoni Moda","Hahmlet",Georgia,serif;
+  --serif-k:"Hahmlet",Georgia,serif;
+  --sans:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pad:clamp(20px,5.2vw,40px);
+  --maxw:1160px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#100E0D;
+    --surface:#191514;
+    --surface-2:#151211;
+    --ink:#EDE3D1;
+    --ink-2:#BCAC96;
+    --ink-3:#8C7D6B;
+    --line:rgba(214,188,138,.26);
+    --line-2:rgba(214,188,138,.13);
+    --wine:#6B2130;
+    --wine-ink:#F7EAD6;
+    --gold:#D6BA84;
+    --gold-2:#A98B55;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 40px -20px rgba(0,0,0,.8);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.72;
+  letter-spacing:-.01em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, rgba(196,162,104,.10), transparent 65%);
+}
+@media (prefers-color-scheme: dark){
+  body::before{background:
+    radial-gradient(120% 70% at 50% -10%, rgba(90,60,40,.18), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, rgba(214,188,138,.07), transparent 65%);}
+}
+main,header.masthead,footer{position:relative; z-index:1}
+img{max-width:100%; display:block}
+a{color:inherit}
+button{font:inherit; color:inherit}
+p{margin:0}
+:focus-visible{outline:1.5px solid var(--gold); outline-offset:3px}
+.wrap{width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad)}
+
+/* ── 머리띠 ───────────────────────────────────────────── */
+.masthead{border-bottom:1px solid var(--line-2)}
+.masthead .wrap{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding-block:14px 13px;
+}
+.brand{
+  font-family:var(--serif-k); font-size:.9rem; letter-spacing:.14em;
+  text-decoration:none; white-space:nowrap; flex:none;
+}
+.brand b{font-weight:400; color:var(--gold); padding-inline:.5em}
+.brand .en{font-family:var(--serif-l); font-size:.82rem; letter-spacing:.16em; text-transform:uppercase}
+@media (max-width:600px){.brand .en{display:none}}
+.nav{display:flex; align-items:center; gap:clamp(10px,2.4vw,24px); min-width:0; overflow-x:auto; -ms-overflow-style:none; scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; text-decoration:none;
+  color:var(--ink-2); white-space:nowrap; padding-block:2px; border-bottom:1px solid transparent;
+}
+.nav a:hover{color:var(--ink); border-bottom-color:var(--gold)}
+.nav a.ko{font-size:.8rem; letter-spacing:.08em}
+
+/* ── 표제 ─────────────────────────────────────────────── */
+.hero{padding-block:clamp(30px,7vw,64px) clamp(34px,6vw,60px)}
+.hero .wrap{display:grid; gap:clamp(26px,4.6vw,52px); grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); align-items:end; gap:clamp(30px,4vw,58px)}
+}
+.eyebrow{
+  font-size:.7rem; letter-spacing:.26em; text-transform:uppercase; color:var(--gold);
+  display:flex; align-items:center; gap:12px; margin-bottom:clamp(16px,3vw,24px);
+}
+.eyebrow::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--gold-2),transparent)}
+.hero h1{margin:0; font-weight:400}
+.h1-latin{
+  display:block; font-family:var(--serif-l);
+  font-size:clamp(2.55rem,12.4vw,4.9rem); line-height:.94; letter-spacing:.005em;
+  text-transform:uppercase;
+}
+.h1-latin .thin{font-weight:300}
+.h1-alias{
+  display:flex; align-items:center; gap:.5em; margin-top:.36em;
+  font-family:var(--serif-l); font-size:clamp(.86rem,3.3vw,1.12rem);
+  letter-spacing:.34em; text-transform:uppercase; color:var(--gold);
+}
+.h1-alias::before{content:""; width:clamp(22px,7vw,44px); height:1px; background:var(--gold-2)}
+.h1-ko{
+  display:block; margin-top:.34em; font-family:var(--serif-k); font-weight:400;
+  font-size:clamp(1.72rem,6.6vw,2.5rem); letter-spacing:.34em; line-height:1.2;
+}
+.roles{
+  margin-top:clamp(14px,2.4vw,18px);
+  font-size:clamp(.74rem,2.4vw,.8rem); letter-spacing:.18em; color:var(--ink-2);
+}
+.roles .sep{color:var(--gold); padding-inline:.35em}
+.hero-lead{
+  margin-top:clamp(20px,3.4vw,28px); max-width:34em;
+  font-size:clamp(.94rem,2.6vw,.99rem); color:var(--ink-2); line-height:1.85;
+}
+.hero-lead em{font-style:normal; color:var(--ink)}
+.debut{
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+  margin-top:clamp(22px,3.6vw,30px); padding-top:16px; border-top:1px solid var(--line-2);
+}
+.debut-year{font-family:var(--serif-l); font-size:1.4rem; color:var(--gold); letter-spacing:.06em; line-height:1}
+.debut-txt{font-size:.86rem; color:var(--ink-2); letter-spacing:0}
+.debut-txt b{font-weight:500; color:var(--ink)}
+
+figure{margin:0}
+.plate{position:relative}
+.plate::after{
+  content:""; position:absolute; inset:10px -10px -10px 10px; border:1px solid var(--gold-2);
+  opacity:.55; z-index:-1; pointer-events:none;
+}
+.plate img{
+  width:100%; aspect-ratio:4/3.2; object-fit:cover; object-position:60% 30%;
+  border:1px solid var(--line); background:var(--surface-2);
+}
+@media (min-width:900px){
+  .plate img{aspect-ratio:5/4; object-position:62% 32%}
+}
+.cap{
+  margin-top:12px; font-size:.72rem; letter-spacing:.02em; color:var(--ink-3); line-height:1.6;
+}
+.cap b{font-weight:500; color:var(--ink-2)}
+
+/* ── 궤도 장식 ────────────────────────────────────────── */
+.fleuron{display:flex; justify-content:center; padding-block:clamp(26px,4.6vw,44px); color:var(--gold-2)}
+.fleuron svg{width:120px; height:12px; display:block}
+.fleuron path,.fleuron polygon{fill:none; stroke:currentColor; stroke-width:1}
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+section{padding-block:clamp(8px,2vw,16px) clamp(46px,8vw,80px); scroll-margin-top:16px}
+.sec-head{display:flex; align-items:flex-start; gap:clamp(12px,2.6vw,20px); margin-bottom:clamp(22px,4vw,34px)}
+.sec-num{
+  font-family:var(--serif-l); font-size:clamp(1rem,3vw,1.18rem); color:var(--gold);
+  line-height:1.4; padding-top:.12em; letter-spacing:.1em;
+}
+.sec-title{margin:0; font-family:var(--serif-k); font-weight:400; font-size:clamp(1.4rem,4.6vw,1.85rem); letter-spacing:.06em; line-height:1.3}
+.sec-label{
+  margin-top:6px; font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-3);
+}
+.sec-rule{flex:1; height:1px; background:var(--line-2); margin-top:1.35em; min-width:12px}
+.sec-intro{max-width:40em; color:var(--ink-2); font-size:.92rem; margin-top:-8px; margin-bottom:clamp(22px,3.4vw,30px)}
+
+/* ── 다가오는 무대 ────────────────────────────────────── */
+.now{
+  position:relative; background:var(--wine); color:var(--wine-ink);
+  padding:clamp(22px,4.6vw,34px); margin-bottom:clamp(24px,4vw,34px);
+  box-shadow:var(--shadow);
+}
+.now::after{content:""; position:absolute; inset:8px; border:1px solid rgba(214,188,138,.34); pointer-events:none}
+.now-in{position:relative; z-index:1}
+@media (min-width:760px){
+  .now-in{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(24px,4vw,48px); align-items:end}
+  .now-in .now-side{text-align:right}
+}
+.now-tag{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-2);
+}
+.now-tag .dot{width:5px; height:5px; border-radius:50%; background:var(--gold-2); display:inline-block}
+.now-date{
+  font-family:var(--serif-l); font-size:clamp(1.22rem,4.2vw,1.55rem); letter-spacing:.1em;
+  margin-top:12px; color:#F1DFBE;
+}
+.now-date .mon{color:#E9C98F}
+.now-title{
+  font-family:var(--serif-k); font-weight:400; font-size:clamp(1.32rem,5.4vw,1.9rem);
+  letter-spacing:.04em; line-height:1.34; margin-top:6px;
+}
+.now-meta{margin-top:12px; font-size:.84rem; line-height:1.72; color:rgba(251,242,226,.82)}
+.now-meta span{display:block}
+.now-role{
+  display:inline-block; margin-top:14px; padding:3px 10px 2px;
+  font-size:.68rem; letter-spacing:.16em; border:1px solid rgba(214,188,138,.45); color:#F1DFBE;
+}
+
+/* ── 최근 무대 ────────────────────────────────────────── */
+.stage-grid{display:grid; gap:clamp(22px,3.6vw,38px); grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.stage-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); align-items:start}}
+.list-label{
+  font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-3);
+  padding-bottom:10px; border-bottom:1px solid var(--line);
+}
+.shows{list-style:none; margin:0; padding:0}
+.shows li{
+  display:grid; grid-template-columns:62px minmax(0,1fr); gap:0 18px;
+  padding:16px 0; border-bottom:1px solid var(--line-2); align-items:start;
+}
+.shows .d{display:block; font-family:var(--serif-l); font-size:.98rem; color:var(--gold); letter-spacing:.04em; line-height:1.3; white-space:nowrap}
+.shows .d small{display:block; font-family:var(--sans); font-size:.58rem; letter-spacing:.14em; color:var(--ink-3); margin-top:3px; white-space:nowrap}
+.shows .t{display:block; font-family:var(--serif-k); font-size:1rem; letter-spacing:.02em; line-height:1.55}
+.shows .m{display:block; font-size:.78rem; color:var(--ink-2); margin-top:3px; line-height:1.6}
+.shows .role{display:block; font-size:.66rem; letter-spacing:.14em; color:var(--gold); text-transform:uppercase; margin-top:7px; opacity:.9}
+.stage-photo img{width:100%; aspect-ratio:5/4; object-fit:cover; object-position:50% 40%; border:1px solid var(--line)}
+
+
+
+/* ── 탭 ───────────────────────────────────────────────── */
+.tabs{display:flex; gap:8px; border-bottom:1px solid var(--line); margin-bottom:clamp(20px,3.4vw,28px); overflow-x:auto; -ms-overflow-style:none; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  background:none; border:0; border-bottom:2px solid transparent; cursor:pointer;
+  padding:11px 4px 12px; margin-right:clamp(14px,3.4vw,26px);
+  font-family:var(--serif-k); font-size:.98rem; letter-spacing:.1em; color:var(--ink-3);
+  transition:color .18s ease, border-color .18s ease; white-space:nowrap;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--gold)}
+.panel[hidden]{display:none}
+.panel{animation:fade .26s ease both}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .panel{animation:none}
+  *{transition:none !important}
+}
+.grp + .grp{margin-top:clamp(22px,3.6vw,30px)}
+.grp-label{
+  font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold);
+  margin-bottom:4px;
+}
+.rows{list-style:none; margin:0; padding:0}
+.rows li{
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 14px;
+  padding:12px 0; border-bottom:1px solid var(--line-2); align-items:baseline;
+}
+.rows .n{font-family:var(--serif-k); font-size:1rem; letter-spacing:.02em; line-height:1.5; min-width:0; overflow-wrap:break-word}
+.rows .v{font-size:.77rem; letter-spacing:.05em; color:var(--ink-2); text-align:right; line-height:1.5; white-space:nowrap}
+.rows .v.lat{font-family:var(--serif-l); letter-spacing:.12em; text-transform:uppercase; font-size:.72rem}
+@media (min-width:1000px){
+  .rows{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(30px,4vw,56px)}
+}
+@media (max-width:620px){
+  .rows li{grid-template-columns:minmax(0,1fr)}
+  .rows .v{text-align:left; font-size:.74rem; color:var(--ink-3); margin-top:2px; white-space:normal}
+}
+.note-line{
+  margin-top:clamp(18px,3vw,24px); font-size:.78rem; color:var(--ink-3); line-height:1.7;
+  padding-left:14px; border-left:1px solid var(--gold-2); max-width:38em;
+}
+
+/* ── 음반 ─────────────────────────────────────────────── */
+.albums{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(18px,3.4vw,26px) clamp(14px,2.6vw,24px);
+}
+@media (min-width:720px){.albums{grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,3vw,34px) clamp(20px,2.4vw,30px)}}
+.album{min-width:0}
+.sleeve{
+  position:relative; display:block; overflow:hidden; border:1px solid var(--line);
+  background:var(--surface-2); box-shadow:var(--shadow);
+}
+.sleeve img{width:100%; aspect-ratio:1/1; object-fit:cover; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sleeve::after{content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); pointer-events:none}
+a.sleeve:hover img{transform:scale(1.035)}
+.album h3{
+  margin:14px 0 0; font-family:var(--serif-k); font-weight:400;
+  font-size:clamp(.92rem,2.9vw,1.04rem); letter-spacing:.02em; line-height:1.45;
+}
+.album .meta{
+  margin-top:5px; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-3); line-height:1.6;
+}
+.album .meta b{font-weight:500; color:var(--gold)}
+.album .mv{display:inline-block; margin-top:7px; font-size:.72rem; letter-spacing:.06em; color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--gold-2)}
+.album .mv:hover{color:var(--ink)}
+
+/* ── 채널 ─────────────────────────────────────────────── */
+.channels{margin-top:clamp(34px,5.6vw,52px)}
+.channels .list-label{margin-bottom:2px}
+.chans{list-style:none; margin:0; padding:0}
+.chans li{border-bottom:1px solid var(--line-2)}
+.chans a{
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 16px; align-items:center;
+  padding:15px 2px; text-decoration:none; transition:padding .2s ease, color .2s ease;
+}
+.chans a:hover{padding-left:8px}
+.chans .k{
+  font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
+  grid-column:1;
+}
+.chans .n{
+  grid-column:1; font-family:var(--serif-k); font-size:1rem; letter-spacing:.02em; line-height:1.5;
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px;
+}
+.chans .n span{font-family:var(--sans); font-size:.74rem; letter-spacing:.02em; color:var(--ink-3)}
+.chans .arw{grid-column:2; grid-row:1 / span 2; color:var(--gold-2); width:18px; transition:transform .2s ease, color .2s ease}
+.chans a:hover .arw{transform:translate(3px,-3px); color:var(--gold)}
+
+/* ── 문의 ─────────────────────────────────────────────── */
+.contact{
+  border-top:1px solid var(--line); padding-top:clamp(28px,5vw,42px);
+  text-align:center;
+}
+.contact .sec-label{margin-bottom:14px}
+.contact h2{margin:0; font-family:var(--serif-k); font-weight:400; font-size:clamp(1.5rem,5.6vw,2.05rem); letter-spacing:.05em; line-height:1.4}
+.contact p.body{margin:14px auto 0; max-width:32em; color:var(--ink-2); font-size:.9rem; line-height:1.8}
+.addr{
+  display:inline-block; margin-top:clamp(18px,3.4vw,26px);
+  font-family:var(--serif-l); font-size:clamp(1.05rem,4.4vw,1.42rem); letter-spacing:.03em;
+  color:var(--ink); border-bottom:1px solid var(--gold-2);
+  padding-bottom:3px; overflow-wrap:anywhere;
+  -webkit-user-select:text; user-select:text; cursor:text;
+}
+.copy-hint{margin-top:10px; font-size:.72rem; color:var(--ink-3); letter-spacing:.02em}
+.btns{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:clamp(22px,4vw,30px)}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  min-height:49px; padding:0 24px; border-radius:2px; cursor:pointer;
+  font-size:.9rem; font-weight:500; letter-spacing:.02em; text-decoration:none;
+  border:1px solid var(--wine); background:var(--wine); color:var(--wine-ink);
+  transition:transform .16s ease, background .2s ease, color .2s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:15px; height:15px; flex:none}
+.btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface); border-color:var(--gold-2)}
+
+/* ── 토스트 ───────────────────────────────────────────── */
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px); opacity:0; pointer-events:none;
+  max-width:calc(100% - 32px); width:max-content;
+  background:#241A16; color:#F7EAD6; border:1px solid rgba(214,188,138,.4);
+  padding:12px 18px; border-radius:2px; font-size:.82rem; line-height:1.5;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.6);
+  transition:opacity .24s ease, transform .24s ease; z-index:50;
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+/* ── 꼬리 ─────────────────────────────────────────────── */
+footer{
+  border-top:1px solid var(--line-2);
+  padding-block:26px calc(30px + env(safe-area-inset-bottom));
+}
+footer .wrap{display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:space-between; align-items:baseline}
+footer .f-brand{font-family:var(--serif-l); font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-2)}
+footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top">정형진<span class="en"><b>·</b>Alex-Zine</span></a>
+    <nav class="nav" aria-label="차례">
+      <a class="ko" href="#stage">무대</a>
+      <a class="ko" href="#bio">이력</a>
+      <a class="ko" href="#music">음반</a>
+      <a class="ko" href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Ⅰ 표제 -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Official Homepage</p>
+        <h1>
+          <span class="h1-latin">Hyung Jin<br><span class="thin">Jung</span></span>
+          <span class="h1-alias">Alex-Zine</span>
+          <span class="h1-ko">정형진</span>
+        </h1>
+        <p class="roles">지휘자<span class="sep">·</span>베이스 성악가<span class="sep">·</span>싱어송라이터</p>
+        <p class="hero-lead">
+          합창과 오케스트라를 지휘하고, 오페라 무대에서는 베이스로 섭니다.
+          스페인 사바델 오페라극장 전속 가수로 활동했고, 지금은 직접 쓰고 부르는 이름
+          <em>Alex-Zine</em>으로 음반을 만들고 있습니다.
+        </p>
+      </div>
+
+      <figure class="plate">
+        <img src="images/stage-choir.jpg" alt="화천군립합창단 단원들과 함께 무대에 선 지휘자 정형진">
+        <figcaption class="cap"><b>화천군립합창단 정기연주회</b> · 2026.12.05</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="fleuron" aria-hidden="true">
+    <svg viewBox="0 0 120 12"><path d="M0 6h42"/><path d="M78 6h42"/><polygon points="60,1.4 64.6,6 60,10.6 55.4,6"/></svg>
+  </div>
+
+  <!-- Ⅱ 무대 -->
+  <section id="stage">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">Ⅰ</span>
+        <div>
+          <h2 class="sec-title">무대</h2>
+          <p class="sec-label">Upcoming &amp; Recent Stage</p>
+        </div>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="now">
+        <div class="now-in">
+          <div>
+            <span class="now-tag"><span class="dot"></span>다가오는 무대</span>
+            <p class="now-date">2026. <span class="mon">12.</span> 07 <span style="font-size:.72em;letter-spacing:.24em">MON 19:00</span></p>
+            <p class="now-title">송년 HEALING CONCERT</p>
+          </div>
+          <div class="now-side">
+            <p class="now-meta">
+              <span>화천 사실재(四實齋)</span>
+              <span>소프라노 김지예 · 피아노 김수진</span>
+              <span>주최 화천군립예술단 · 주관 화천군립합창단</span>
+            </p>
+            <span class="now-role">베이스 출연</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <div>
+          <p class="list-label">최근 무대</p>
+          <ul class="shows">
+            <li>
+              <span class="d">12.05<small>SAT 18:00</small></span>
+              <span>
+                <span class="t">화천군립합창단 정기연주회</span>
+                <span class="m">화천청소년수련관</span>
+                <span class="role">지휘</span>
+              </span>
+            </li>
+            <li>
+              <span class="d">11.26<small>THU 19:30</small></span>
+              <span>
+                <span class="t">〈세 남자의 늦가을의 초대〉</span>
+                <span class="m">서울 일신홀</span>
+                <span class="role">베이스 출연</span>
+              </span>
+            </li>
+            <li>
+              <span class="d">11.20<small>FRI</small></span>
+              <span>
+                <span class="t">예뜨락 청소년합창단 제5회 정기연주회 〈개화(開花)〉</span>
+                <span class="m">충주 중원교육문화원</span>
+                <span class="role">지휘</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="stage-photo">
+          <img src="images/stage-front.jpg" alt="2026 화천군립예술단 정기연주회 무대 앞 단체 사진">
+          <figcaption class="cap"><b>화천군립예술단 정기연주회</b> · 무대 앞에서</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ⅲ 지휘·이력 -->
+  <section id="bio">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">Ⅱ</span>
+        <div>
+          <h2 class="sec-title">지휘 · 이력</h2>
+          <p class="sec-label">Conducting &amp; Biography</p>
+        </div>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="이력 보기">
+        <button class="tab" role="tab" id="tb-cond" aria-selected="true" aria-controls="pn-cond" tabindex="0">지휘</button>
+        <button class="tab" role="tab" id="tb-edu" aria-selected="false" aria-controls="pn-edu" tabindex="-1">학력</button>
+        <button class="tab" role="tab" id="tb-career" aria-selected="false" aria-controls="pn-career" tabindex="-1">수상 · 경력</button>
+      </div>
+
+      <div class="panel" id="pn-cond" role="tabpanel" aria-labelledby="tb-cond">
+        <div class="grp">
+          <p class="grp-label">현직 지휘</p>
+          <ul class="rows">
+            <li><span class="n">화천군립합창단</span><span class="v">지휘자</span></li>
+            <li><span class="n">충청북도교육청 예뜨락 청소년합창단</span><span class="v">지휘자</span></li>
+            <li><span class="n">방송미디어통신위원회 사내합창단</span><span class="v">지휘자</span></li>
+            <li><span class="n">관악만돌린오케스트라</span><span class="v">지휘자</span></li>
+          </ul>
+        </div>
+        <div class="grp">
+          <p class="grp-label">전직</p>
+          <ul class="rows">
+            <li><span class="n">강남논현남성합창단</span><span class="v">지휘자</span></li>
+            <li><span class="n">인천청소년합창단</span><span class="v">지휘자</span></li>
+            <li><span class="n">화성시니어합창단</span><span class="v">지휘자</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" id="pn-edu" role="tabpanel" aria-labelledby="tb-edu" hidden>
+        <ul class="rows">
+          <li><span class="n">중앙대학교 음악대학 성악과</span><span class="v lat">B.M.</span></li>
+          <li><span class="n">스페인 리세우 왕립음악원 최고연주자과정</span><span class="v lat">A.D.</span></li>
+          <li><span class="n">스페인 Joan Llongueres 음악원 합창지휘</span><span class="v lat">A.D.</span></li>
+          <li><span class="n">스페인 M.A.C ESTUDI 예술원 오페라연출</span><span class="v lat">DIP</span></li>
+          <li><span class="n">스페인 Julia Carbonell 음악원 오케스트라지휘</span><span class="v lat">PG. Dip.</span></li>
+          <li><span class="n">이탈리아 로마 시립예술원 오케스트라지휘</span><span class="v lat">PG. Dip.</span></li>
+          <li><span class="n">영국 볼턴(그레이터 맨체스터)대학교 대학원</span><span class="v lat">MBA</span></li>
+        </ul>
+        <p class="note-line">스페인에서 합창지휘와 오케스트라지휘를, 이탈리아 로마에서 오케스트라지휘를 공부했습니다.</p>
+      </div>
+
+      <div class="panel" id="pn-career" role="tabpanel" aria-labelledby="tb-career" hidden>
+        <ul class="rows">
+          <li><span class="n">사바델 오페라극장 전속 가수</span><span class="v">스페인 · Sabadell</span></li>
+          <li><span class="n">제13회 대한민국 오페라대상 본상</span><span class="v">수상</span></li>
+          <li><span class="n">제41회 춘천전국합창경연대회 금상</span><span class="v">2025</span></li>
+          <li><span class="n">제8회 제주세계청소년합창대회 은상</span><span class="v">수상</span></li>
+          <li><span class="n">사바델 오페라콩쿨 1위</span><span class="v">스페인</span></li>
+          <li><span class="n">시체스 콩쿨 특별상</span><span class="v">스페인</span></li>
+          <li><span class="n">프랑스 가곡 콩쿨 1위</span><span class="v">프랑스</span></li>
+          <li><span class="n">중앙대 · 숙명여대 · 협성대 등 주요 대학 출강</span><span class="v">성악 · 딕션 · 실기</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ⅳ 음반·채널 -->
+  <section id="music">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">Ⅲ</span>
+        <div>
+          <h2 class="sec-title">음반 · 채널</h2>
+          <p class="sec-label">Alex-Zine Discography &amp; Channels</p>
+        </div>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <p class="sec-intro">직접 작곡하고 프로듀싱한 음반과 프로젝트입니다. 지휘봉을 놓은 자리에서는 Alex-Zine의 이름으로 곡을 씁니다.</p>
+
+      <div class="albums">
+        <article class="album">
+          <div class="sleeve"><img src="images/cover-urquinaona.jpg" alt="《URQUINAONA 11》 앨범 커버"></div>
+          <h3>《URQUINAONA 11》</h3>
+          <p class="meta"><b>Ithaca Effect vol.3</b><br>Music by Alex-Zine</p>
+        </article>
+
+        <article class="album">
+          <div class="sleeve"><img src="images/cover-timespace.jpg" alt="《TIME &amp; SPACE》 앨범 커버"></div>
+          <h3>《TIME &amp; SPACE》</h3>
+          <p class="meta"><b>16곡</b><br>Suyeondang · 2026</p>
+        </article>
+
+        <article class="album">
+          <div class="sleeve"><img src="images/cover-serendipity.jpg" alt="《SERENDIPITY》 앨범 커버"></div>
+          <h3>《SERENDIPITY》</h3>
+          <p class="meta"><b>Ithaca Effect vol.1</b><br>10곡</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://youtu.be/zyQ55jf6a7c" target="_blank" rel="noopener"><img src="images/cover-paper-universe.jpg" alt="《Paper Universe》 뮤직비디오 스틸"></a>
+          <h3>《Paper Universe》</h3>
+          <p class="meta"><b>Official Lyric MV</b><br>2026.12</p>
+          <a class="mv" href="https://youtu.be/zyQ55jf6a7c" target="_blank" rel="noopener">뮤직비디오 보기 ↗</a>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://youtu.be/0rLXAOhA-oQ" target="_blank" rel="noopener"><img src="images/cover-across-night.jpg" alt="《이 밤을 건너 온 너에게》 뮤직비디오 스틸"></a>
+          <h3>《이 밤을 건너 온 너에게》</h3>
+          <p class="meta"><b>Official Lyric MV</b><br>2026.12</p>
+          <a class="mv" href="https://youtu.be/0rLXAOhA-oQ" target="_blank" rel="noopener">뮤직비디오 보기 ↗</a>
+        </article>
+
+        <article class="album">
+          <div class="sleeve"><img src="images/cover-cafe.jpg" alt="《카페, 요가, 필라테스 매장 음악모음》 앨범 커버"></div>
+          <h3>《카페 · 요가 · 필라테스》</h3>
+          <p class="meta"><b>16곡</b><br>매장 음악모음</p>
+        </article>
+      </div>
+
+      <div class="channels">
+        <p class="list-label">공식 채널</p>
+        <ul class="chans">
+          <li>
+            <a href="https://www.youtube.com/@Alex-Zine" target="_blank" rel="noopener">
+              <span class="k">YouTube</span>
+              <span class="n">Alex-Zine <span>@Alex-Zine</span></span>
+              <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@A-ZsMoodArchive" target="_blank" rel="noopener">
+              <span class="k">YouTube</span>
+              <span class="n">A-Z's Mood Archive <span>@A-ZsMoodArchive</span></span>
+              <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@AZsGraceNote" target="_blank" rel="noopener">
+              <span class="k">YouTube</span>
+              <span class="n">A-Z's Grace Note <span>@AZsGraceNote · CCM·말씀</span></span>
+              <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@10minhistorytheater" target="_blank" rel="noopener">
+              <span class="k">YouTube</span>
+              <span class="n">10분 역사극장 <span>@10minhistorytheater · 역사 다큐</span></span>
+              <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/ithaca_effect/" target="_blank" rel="noopener">
+              <span class="k">Instagram</span>
+              <span class="n">@ithaca_effect <span>매일 저녁 한 곡</span></span>
+              <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://ithaca-archive.tistory.com/" target="_blank" rel="noopener">
+              <span class="k">Tistory</span>
+              <span class="n">이타카 아카이브 <span>공연장과 여행 기록</span></span>
+              <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://blog.naver.com/cauvocal" target="_blank" rel="noopener">
+              <span class="k">Naver Blog</span>
+              <span class="n">狂詩曲 <span>일상 에세이</span></span>
+              <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="fleuron" aria-hidden="true">
+    <svg viewBox="0 0 120 12"><path d="M0 6h42"/><path d="M78 6h42"/><polygon points="60,1.4 64.6,6 60,10.6 55.4,6"/></svg>
+  </div>
+
+  <!-- Ⅴ 문의 -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <p class="sec-label">Contact · 섭외와 협업</p>
+        <h2>연주와 레슨,<br>음악 제작의 문의</h2>
+        <p class="body">지휘와 성악 연주, 레슨과 출강, 음원과 음악 제작 협업 — 아래 주소로 연락 주세요.</p>
+        <span class="addr" id="email">cauvocal@gmail.com</span>
+        <p class="copy-hint">주소를 길게 누르면 복사할 수 있습니다.</p>
+        <div class="btns">
+          <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cauvocal@gmail.com" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m3.6 7 8.4 6.2L20.4 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            메일 보내기
+          </a>
+          <button class="btn ghost" type="button" id="copyBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v10H9z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 5H5v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            주소 복사
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="f-brand">Hyung Jin Jung · Alex-Zine</span>
+    <span class="f-copy">© 2026 정형진. 사진과 음원의 저작권은 정형진에게 있습니다.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  /* 탭 */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) { panel.hidden = !on; }
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(t), n = null;
+      if (e.key === 'ArrowRight') { n = tabs[(i + 1) % tabs.length]; }
+      else if (e.key === 'ArrowLeft') { n = tabs[(i - 1 + tabs.length) % tabs.length]; }
+      else if (e.key === 'Home') { n = tabs[0]; }
+      else if (e.key === 'End') { n = tabs[tabs.length - 1]; }
+      if (n) { e.preventDefault(); select(n); n.focus(); }
+    });
+  });
+
+  /* 주소 복사 + 토스트 */
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    if (timer) { clearTimeout(timer); }
+    timer = setTimeout(function () { toast.classList.remove('on'); }, 2800);
+  }
+
+  var EMAIL = 'cauvocal@gmail.com';
+  function selectEmail() {
+    try {
+      var el = document.getElementById('email');
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) {}
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    function guided() {
+      selectEmail();
+      showToast('주소를 길게 눌러 복사해 주세요 · ' + EMAIL);
+    }
+    /* 앱 화면에는 클립보드 객체가 없으므로 예전 방식(execCommand)으로 직접 복사를 시도한다 */
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = EMAIL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (err) { ok = false; }
+    if (ok) {
+      showToast('이메일 주소를 복사했습니다 · ' + EMAIL);
+    } else {
+      guided();
+    }
+  });
+})();
+</script>
+</body>
+</html>
