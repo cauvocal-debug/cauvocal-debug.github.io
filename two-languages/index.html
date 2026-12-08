@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>《무대의 두 언어》 — 오페라와 뮤지컬, 서로를 비춰 주는 아홉 개의 장면 | 정형진</title>
+<meta name="description" content="오페라와 뮤지컬을 한 쌍씩 나란히 놓고 읽는 감상 입문서. 《라 보엠》과 《렌트》, 《나비부인》과 《미스 사이공》처럼 한 세기를 사이에 둔 두 작품이 서로의 거울이 된다. 정형진(Alex-Zine) 지음 · 3부 9장 · 유페이퍼 9,900원 · 12월 23일 출간 예정.">
+<meta name="author" content="정형진 (Alex-Zine)">
+<link rel="canonical" href="https://cauvocal-debug.github.io/two-languages/">
+<meta name="theme-color" content="#3A1019">
+
+<!-- 링크 미리보기 (Open Graph / Twitter) -->
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="정형진 · Alex-Zine">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://cauvocal-debug.github.io/two-languages/">
+<meta property="og:title" content="《무대의 두 언어》 — 오페라와 뮤지컬, 서로를 비춰 주는 아홉 개의 장면">
+<meta property="og:description" content="오페라와 뮤지컬을 따로 떼어 보지 않고, 한 쌍씩 나란히 놓고 읽습니다. 정형진(Alex-Zine) 지음 · 3부 9장 · 9,900원 · 12월 23일 출간 예정.">
+<meta property="og:image" content="https://cauvocal-debug.github.io/assets/two-languages-og.jpg">
+<meta property="og:image:secure_url" content="https://cauvocal-debug.github.io/assets/two-languages-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="《무대의 두 언어》 표지와 책 소개 — 정형진 (Alex-Zine)">
+<meta property="book:author" content="정형진">
+<meta property="book:tag" content="오페라">
+<meta property="book:tag" content="뮤지컬">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="《무대의 두 언어》 — 오페라와 뮤지컬, 서로를 비춰 주는 아홉 개의 장면">
+<meta name="twitter:description" content="오페라와 뮤지컬을 한 쌍씩 나란히 놓고 읽는 감상 입문서. 정형진(Alex-Zine) 지음 · 9,900원 · 12월 23일 출간 예정.">
+<meta name="twitter:image" content="https://cauvocal-debug.github.io/assets/two-languages-og.jpg">
+
+<!-- 웹폰트: Pretendard(본문) · Bodoni Moda(라틴 세리프) · Hahmlet(한글 세리프) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hahmlet:wght@100..900&display=swap">
+
+<style>
+/* ── 토큰 ─────────────────────────────────────────────── */
+:root{
+  --bg:#F4EEE2;
+  --surface:#FBF7EE;
+  --ink:#211A16;
+  --ink-2:#5E4E41;
+  --ink-3:#8A7866;
+  --line:rgba(84,28,38,.20);
+  --line-2:rgba(84,28,38,.11);
+  --wine:#5A1A29;
+  --wine-deep:#3A1019;
+  --cream:#F6EDDA;
+  --cream-2:#E4D3B4;
+  --gold:#9B7530;
+  --gold-2:#C4A268;
+  --serif-l:"Bodoni Moda","Hahmlet",Georgia,serif;
+  --serif-k:"Hahmlet",Georgia,serif;
+  --sans:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pad:clamp(20px,5.4vw,40px);
+  --maxw:1080px;
+  --shadow:0 1px 2px rgba(60,30,20,.06), 0 16px 38px -20px rgba(60,30,20,.30);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#100E0D;
+    --surface:#191514;
+    --ink:#EDE3D1;
+    --ink-2:#BCAC96;
+    --ink-3:#8C7D6B;
+    --line:rgba(214,188,138,.24);
+    --line-2:rgba(214,188,138,.12);
+    --wine:#6B2130;
+    --wine-deep:#1A070C;
+    --cream:#F7EAD6;
+    --cream-2:#D9C39A;
+    --gold:#D6BA84;
+    --gold-2:#A98B55;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 40px -20px rgba(0,0,0,.8);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.75; letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{max-width:100%; display:block}
+a{color:inherit}
+p{margin:0}
+ul{margin:0; padding:0; list-style:none}
+:focus-visible{outline:1.5px solid var(--gold-2); outline-offset:3px}
+.wrap{width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad)}
+.skip{position:absolute; left:-9999px; top:0}
+.skip:focus{left:12px; top:12px; z-index:60; background:var(--cream); color:var(--wine-deep); padding:10px 16px; border-radius:4px}
+.nw{white-space:nowrap}
+.nw-br{display:initial}
+@media (min-width:900px){.nw-br{display:none}}
+
+/* ── 머리띠 ───────────────────────────────────────────── */
+.top{position:absolute; inset:0 0 auto; z-index:20}
+.top-in{display:flex; align-items:center; justify-content:space-between; gap:14px; padding-block:16px 14px}
+.brand{font-family:var(--serif-k); font-size:.9rem; letter-spacing:.13em; text-decoration:none; color:var(--cream); white-space:nowrap}
+.brand b{font-weight:400; color:var(--gold-2); padding-inline:.45em}
+.brand .en{font-family:var(--serif-l); font-size:.8rem; letter-spacing:.16em; text-transform:uppercase}
+@media (max-width:520px){.brand .en{display:none}}
+.top-link{
+  font-size:.72rem; letter-spacing:.1em; text-decoration:none; color:rgba(246,237,218,.78);
+  border-bottom:1px solid rgba(196,162,104,.4); padding-block:3px; white-space:nowrap;
+}
+.top-link:hover{color:var(--cream); border-color:var(--gold-2)}
+
+/* ── 히어로 ───────────────────────────────────────────── */
+.hero{
+  position:relative; isolation:isolate; overflow:hidden;
+  color:var(--cream);
+  background:
+    radial-gradient(120% 90% at 78% -10%, rgba(214,178,110,.22), transparent 55%),
+    radial-gradient(90% 70% at 10% 110%, rgba(120,36,52,.6), transparent 60%),
+    linear-gradient(158deg,#5A1A29 0%,#3A1019 46%,#1E080E 100%);
+  padding-block:clamp(84px,15vw,120px) clamp(52px,9vw,88px);
+}
+.hero::after{
+  content:""; position:absolute; inset:auto 0 0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(196,162,104,.55) 18%,rgba(196,162,104,.55) 82%,transparent);
+}
+.hero-in{display:grid; gap:clamp(30px,7vw,46px); align-items:center}
+@media (min-width:900px){
+  .hero-in{grid-template-columns:minmax(0,.84fr) minmax(0,1fr); gap:clamp(40px,5vw,72px)}
+}
+.cover{margin:0; width:min(100%,290px); justify-self:center; position:relative; margin-inline:auto}
+@media (min-width:900px){.cover{width:100%; max-width:360px; justify-self:start}}
+.cover img{
+  width:100%; height:auto; border-radius:2px;
+  box-shadow:0 2px 4px rgba(0,0,0,.4), 0 34px 60px -26px rgba(0,0,0,.85), 0 0 0 1px rgba(196,162,104,.30);
+}
+.cover::before{
+  content:""; position:absolute; inset:-11px; border:1px solid rgba(196,162,104,.28); border-radius:3px;
+  pointer-events:none;
+}
+.cover figcaption{
+  margin-top:16px; text-align:center; font-family:var(--serif-l); font-size:.68rem;
+  letter-spacing:.24em; text-transform:uppercase; color:rgba(228,211,180,.62);
+}
+.hero-copy{text-align:center}
+@media (min-width:900px){.hero-copy{text-align:left}}
+.kicker{
+  display:inline-flex; align-items:center; gap:.7em; flex-wrap:wrap; justify-content:center;
+  font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-2);
+}
+.kicker .yr{font-family:var(--serif-l); letter-spacing:.12em; font-size:.82rem}
+.kicker .dot{width:4px; height:4px; border-radius:50%; background:rgba(196,162,104,.6)}
+h1{
+  font-family:var(--serif-k); font-weight:300;
+  font-size:clamp(2.55rem,10.4vw,4.4rem); line-height:1.12; letter-spacing:-.02em;
+  margin:.28em 0 0; color:#FCF5E6;
+}
+h1 .l2{display:block}
+.sub{
+  font-family:var(--serif-k); font-weight:300; font-size:clamp(.98rem,2.6vw,1.16rem);
+  line-height:1.7; color:var(--cream-2); margin-top:.85em; letter-spacing:0;
+}
+.rule{width:56px; height:1px; background:linear-gradient(90deg,var(--gold-2),transparent); margin:clamp(20px,4vw,26px) auto 0}
+@media (min-width:900px){.rule{margin-inline:0; background:linear-gradient(90deg,var(--gold-2),rgba(196,162,104,.05))}}
+.lead{
+  margin-top:clamp(18px,3.6vw,24px); font-size:clamp(.95rem,2.5vw,1.02rem); line-height:1.9;
+  color:rgba(246,237,218,.88); max-width:34em; margin-inline:auto;
+}
+@media (min-width:900px){.lead{margin-inline:0}}
+.cta{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:clamp(24px,5vw,30px)}
+@media (min-width:900px){.cta{justify-content:flex-start}}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em;
+  padding:.92em 1.5em; border-radius:2px; text-decoration:none;
+  font-size:.93rem; letter-spacing:.02em; font-weight:500;
+  background:var(--gold-2); color:#2A0B12; border:1px solid var(--gold-2);
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.8);
+}
+.btn:hover{background:#D4B77F; transform:translateY(-1px)}
+.btn svg{width:16px; height:16px}
+.btn.ghost{background:transparent; color:var(--cream); border-color:rgba(246,237,218,.34); box-shadow:none}
+.btn.ghost:hover{background:rgba(246,237,218,.08); border-color:rgba(246,237,218,.6)}
+.meta{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:0;
+  margin-top:clamp(26px,5vw,32px); border-top:1px solid rgba(196,162,104,.24);
+}
+@media (min-width:900px){.meta{justify-content:flex-start}}
+.meta li{
+  flex:1 1 auto; min-width:88px; padding:14px 10px 0;
+  text-align:center; font-size:.72rem; letter-spacing:.04em; color:rgba(228,211,180,.7);
+}
+.meta li:first-child{padding-left:0; text-align:left}
+@media (min-width:900px){.meta li{text-align:left; padding-inline:0 22px; border-left:1px solid rgba(196,162,104,.22); padding-left:18px}
+.meta li:first-child{border-left:0; padding-left:0}}
+@media (max-width:899px){.meta li{text-align:center!important}}
+.meta b{
+  display:block; font-family:var(--serif-k); font-weight:400; font-size:1.02rem;
+  color:var(--cream); letter-spacing:0; margin-bottom:.2em;
+}
+.stores{margin-top:14px; font-size:.76rem; letter-spacing:.02em; color:rgba(228,211,180,.62)}
+.stores b{color:var(--gold-2); font-weight:500}
+
+/* ── 공통 섹션 ────────────────────────────────────────── */
+section{padding-block:clamp(52px,9vw,86px)}
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:clamp(26px,5vw,40px)}
+.sec-num{
+  font-family:var(--serif-l); font-size:.82rem; letter-spacing:.1em; color:var(--gold);
+  flex:none; padding-top:.15em;
+}
+.sec-title{font-family:var(--serif-k); font-weight:400; font-size:clamp(1.35rem,4.4vw,1.8rem); line-height:1.35; margin:0; letter-spacing:-.02em}
+.sec-label{margin-top:.35em; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-3)}
+.sec-rule{flex:1; height:1px; background:var(--line); margin-bottom:.5em}
+.lead-p{font-size:clamp(.95rem,2.5vw,1.02rem); line-height:1.85; color:var(--ink-2); max-width:40em}
+
+/* ── 차별점 ───────────────────────────────────────────── */
+.why{background:var(--surface); border-block:1px solid var(--line-2)}
+.points{display:grid; gap:clamp(14px,2.4vw,20px)}
+@media (min-width:780px){.points{grid-template-columns:repeat(3,1fr); gap:24px}}
+.point{
+  position:relative; background:var(--bg); border:1px solid var(--line-2);
+  padding:clamp(24px,4.4vw,30px) clamp(20px,4vw,26px) clamp(24px,4vw,28px);
+  border-radius:2px; box-shadow:var(--shadow);
+}
+@media (min-width:780px) and (prefers-color-scheme: light){.point{background:var(--surface); box-shadow:none}}
+.point .no{
+  font-family:var(--serif-l); font-size:.76rem; letter-spacing:.22em; color:var(--gold);
+  display:block; margin-bottom:.9em;
+}
+.point h3{
+  font-family:var(--serif-k); font-weight:500; font-size:1.08rem; line-height:1.5;
+  margin:0 0 .7em; letter-spacing:-.01em;
+}
+.point p{font-size:.9rem; line-height:1.85; color:var(--ink-2)}
+.point .quote{
+  display:block; margin-top:1em; padding-top:.9em; border-top:1px solid var(--line-2);
+  font-family:var(--serif-k); font-size:.86rem; color:var(--ink-3); line-height:1.7;
+}
+
+/* ── 차례 ─────────────────────────────────────────────── */
+.toc{display:grid; gap:clamp(12px,2vw,18px)}
+@media (min-width:780px){.toc{grid-template-columns:repeat(3,1fr); gap:20px; align-items:start}}
+.part{
+  border-top:2px solid var(--wine); padding-top:16px;
+}
+@media (prefers-color-scheme: dark){.part{border-top-color:var(--gold-2)}}
+.part .pn{
+  font-family:var(--serif-l); font-size:.8rem; letter-spacing:.18em; color:var(--gold);
+}
+.part h3{font-family:var(--serif-k); font-weight:500; font-size:1.06rem; margin:.5em 0 .35em; letter-spacing:-.01em}
+.part .thesis{font-size:.84rem; color:var(--ink-3); line-height:1.65; display:block; margin-bottom:1em}
+.chs li{
+  display:flex; gap:.85em; align-items:baseline; padding:.62em 0;
+  border-bottom:1px solid var(--line-2); font-size:.92rem; color:var(--ink-2);
+}
+.chs li:last-child{border-bottom:0}
+.chs .cn{
+  font-family:var(--serif-l); font-size:.74rem; color:var(--gold); flex:none;
+  width:1.3em; text-align:right;
+}
+.works{
+  margin-top:clamp(24px,4vw,32px); padding:18px 20px; background:var(--surface);
+  border:1px solid var(--line-2); font-size:.84rem; line-height:2; color:var(--ink-2);
+}
+.works .k{
+  display:block; font-size:.66rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:.35em;
+}
+
+/* ── 여는 글 ──────────────────────────────────────────── */
+.prologue{background:var(--surface); border-block:1px solid var(--line-2); position:relative}
+.prologue .wrap{position:relative}
+.paper{
+  max-width:44rem; margin-inline:auto; background:var(--bg);
+  border:1px solid var(--line-2); padding:clamp(26px,5.6vw,50px) clamp(22px,5vw,48px);
+  box-shadow:var(--shadow);
+}
+@media (prefers-color-scheme: dark){.paper{background:#141110}}
+.paper .ph{
+  text-align:center; padding-bottom:clamp(20px,3.6vw,26px); margin-bottom:clamp(20px,3.6vw,26px);
+  border-bottom:1px solid var(--line-2);
+}
+.paper .ph .k{font-size:.66rem; letter-spacing:.26em; text-transform:uppercase; color:var(--gold)}
+.paper .ph h3{
+  font-family:var(--serif-k); font-weight:300; font-size:clamp(1.22rem,3.6vw,1.5rem);
+  margin:.45em 0 0; letter-spacing:-.01em;
+}
+.paper p{
+  font-family:var(--serif-k); font-weight:300; font-size:clamp(.92rem,2.5vw,.99rem);
+  line-height:2.05; color:var(--ink); letter-spacing:0; margin-bottom:1.15em;
+}
+.paper p.lead{
+  font-size:clamp(1.02rem,2.9vw,1.16rem); line-height:1.9; color:var(--ink);
+  font-weight:400; margin-bottom:1.3em;
+}
+.paper p.lead::first-letter{font-family:var(--serif-l); font-size:1.05em; color:var(--wine)}
+@media (prefers-color-scheme: dark){.paper p.lead::first-letter{color:var(--gold-2)}}
+.paper .sig{
+  margin-top:1.6em; padding-top:1.2em; border-top:1px solid var(--line-2);
+  text-align:right; font-size:.84rem; line-height:1.9; color:var(--ink-2);
+}
+.paper .sig span{display:block; font-size:.76rem; color:var(--ink-3)}
+.more{
+  margin-top:1.4em; border-top:1px dashed var(--line);
+  padding-top:1.2em;
+}
+.more summary{
+  cursor:pointer; list-style:none; display:flex; align-items:center; gap:.6em;
+  font-size:.82rem; letter-spacing:.04em; color:var(--wine);
+  font-family:var(--sans);
+}
+@media (prefers-color-scheme: dark){.more summary{color:var(--gold-2)}}
+.more summary::-webkit-details-marker{display:none}
+.more summary .ic{
+  width:12px; height:12px; flex:none; transition:transform .2s ease;
+  position:relative; margin-top:.35em;
+}
+.more summary .ic::before,.more summary .ic::after{
+  content:""; position:absolute; background:currentColor;
+}
+.more summary .ic::before{inset:50% 0 auto; height:1px; margin-top:-.5px}
+.more summary .ic::after{inset:0 50% auto; width:1px; margin-left:-.5px; height:100%}
+.more[open] summary .ic::after{display:none}
+.more[open] summary{margin-bottom:1.2em}
+.more summary:hover{text-decoration:underline; text-underline-offset:3px}
+.paper .peek-foot{margin:clamp(18px,3vw,22px) auto 0; max-width:44rem; text-align:center; font-size:.78rem; color:var(--ink-3); line-height:1.7}
+
+/* ── 지은이 ───────────────────────────────────────────── */
+.author-in{display:grid; gap:clamp(24px,4vw,42px); align-items:start}
+@media (min-width:840px){.author-in{grid-template-columns:minmax(0,.78fr) minmax(0,1fr)}}
+.author-name{font-family:var(--serif-k); font-weight:400; font-size:clamp(1.4rem,4.4vw,1.75rem); margin:0; letter-spacing:-.01em}
+.author-name .en{
+  display:block; font-family:var(--serif-l); font-size:.72rem; letter-spacing:.26em;
+  text-transform:uppercase; color:var(--gold); margin-top:.6em; font-weight:400;
+}
+.author-body p{font-size:.93rem; line-height:1.9; color:var(--ink-2); margin-bottom:1em; max-width:38em}
+.author-body p:last-of-type{margin-bottom:0}
+.creds{margin-top:1.4em; border-top:1px solid var(--line-2)}
+.creds li{
+  display:flex; gap:1em; padding:.7em 0; border-bottom:1px solid var(--line-2);
+  font-size:.86rem; color:var(--ink-2); line-height:1.6;
+}
+.creds .k{
+  flex:none; width:5.4em; font-size:.72rem; letter-spacing:.06em; color:var(--gold); padding-top:.15em;
+}
+.author-link{
+  display:inline-flex; align-items:center; gap:.45em; margin-top:1.5em;
+  font-size:.84rem; text-decoration:none; color:var(--wine);
+  border-bottom:1px solid var(--line); padding-bottom:.25em;
+}
+@media (prefers-color-scheme: dark){.author-link{color:var(--gold-2)}}
+.author-link:hover{border-color:currentColor}
+.author-link svg{width:14px; height:14px}
+
+/* ── 마지막 초대 ──────────────────────────────────────── */
+.invite{
+  color:var(--cream); text-align:center;
+  background:
+    radial-gradient(110% 90% at 50% -20%, rgba(214,178,110,.20), transparent 58%),
+    linear-gradient(160deg,#4E1622 0%,#2A0B12 60%,#19070B 100%);
+}
+.invite .sec-label{color:rgba(196,162,104,.9)}
+.invite h2{
+  font-family:var(--serif-k); font-weight:300; font-size:clamp(1.55rem,5.6vw,2.3rem);
+  line-height:1.45; margin:.4em 0 0; letter-spacing:-.02em; color:#FCF5E6;
+}
+.invite .body{
+  margin:1.1em auto 0; max-width:34em; font-size:.94rem; line-height:1.9;
+  color:rgba(246,237,218,.82);
+}
+.invite .cta{margin-top:clamp(24px,4.6vw,32px)}
+.invite .btn{background:var(--gold-2); color:#2A0B12}
+.invite .btn:hover{background:#D4B77F}
+.invite .fine{margin-top:16px; font-size:.74rem; letter-spacing:.03em; color:rgba(228,211,180,.6)}
+.invite .ornament{width:120px; height:12px; margin:0 auto clamp(18px,3vw,24px); opacity:.7}
+
+/* ── 바닥글 ───────────────────────────────────────────── */
+footer{padding-block:clamp(26px,4vw,34px); border-top:1px solid var(--line-2); background:var(--bg)}
+.foot-in{display:flex; flex-direction:column; gap:8px; align-items:center; text-align:center}
+@media (min-width:620px){.foot-in{flex-direction:row; justify-content:space-between; text-align:left}}
+.f-brand{font-family:var(--serif-k); font-size:.82rem; letter-spacing:.13em}
+.f-brand b{font-family:var(--serif-l); font-weight:400; color:var(--gold); padding-inline:.4em}
+.f-copy{font-size:.72rem; color:var(--ink-3); letter-spacing:.02em}
+.f-copy a{color:inherit; text-underline-offset:3px}
+
+/* ── 모바일 하단 고정 버튼 ────────────────────────────── */
+.bar{
+  position:fixed; inset:auto 0 0; z-index:40; display:none;
+  align-items:center; gap:12px; padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+  background:rgba(30,8,14,.92); backdrop-filter:blur(10px);
+  border-top:1px solid rgba(196,162,104,.34);
+  transform:translateY(110%); transition:transform .28s ease;
+}
+.bar.on{transform:none}
+.bar .t{min-width:0; color:var(--cream); line-height:1.3}
+.bar .t b{display:block; font-family:var(--serif-k); font-weight:400; font-size:.86rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bar .t span{font-size:.7rem; color:rgba(228,211,180,.72)}
+.bar .btn{margin-left:auto; padding:.72em 1.1em; font-size:.82rem; flex:none}
+@media (max-width:899px){.bar{display:flex}}
+@media (prefers-reduced-motion: reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="https://cauvocal-debug.github.io/">정형진 <b>·</b> <span class="en">Alex-Zine</span></a>
+    <a class="top-link" href="https://cauvocal-debug.github.io/">공식 홈페이지</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 히어로 -->
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap hero-in">
+      <figure class="cover">
+        <img src="../assets/stage-two-languages-cover.jpg" width="900" height="1276"
+             alt="전자책 《무대의 두 언어 — 오페라와 뮤지컬, 서로를 비춰 주는 아홉 개의 장면》 표지">
+        <figcaption>Opera · Musical</figcaption>
+      </figure>
+
+      <div class="hero-copy">
+        <p class="kicker"><span class="yr">2026</span><span class="dot" aria-hidden="true"></span>오페라와 뮤지컬 감상 입문서</p>
+        <h1 id="title">무대의<span class="l2">두 언어</span></h1>
+        <p class="sub">오페라와 뮤지컬,<br class="nw-br"> 서로를 비춰 주는 아홉 개의 장면</p>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="lead">
+          오페라와 뮤지컬을 따로 떼어 보지 않고, 한 쌍씩 나란히 놓고 읽습니다.
+          《라 보엠》과 《렌트》, 《나비부인》과 《미스 사이공》처럼 한 세기를 사이에 둔 두 작품을
+          겹쳐 놓으면, 19세기 오페라가 던진 질문을 20세기 뮤지컬이 어떻게 다시 던지는지가 보입니다.
+        </p>
+        <div class="cta">
+          <a class="btn" href="https://alexzine.upaper.kr" target="_blank" rel="noopener">
+            유페이퍼에서 만나보기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn ghost" href="#prologue">여는 글 먼저 읽기</a>
+        </div>
+        <ul class="meta">
+          <li><b>9,900원</b>유페이퍼 정가</li>
+          <li><b>12월 23일</b>출간 예정</li>
+          <li><b>3부 9장</b>작품 11편 · A5 80쪽</li>
+        </ul>
+        <p class="stores">교보문고 · 예스24 · 알라딘 · 크몽 <b>출간 준비 중</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 차별점 -->
+  <section class="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">Ⅰ</span>
+        <div>
+          <h2 class="sec-title" id="why-title">이 책이 다른 세 가지</h2>
+          <p class="sec-label">Why this book</p>
+        </div>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="points">
+        <article class="point">
+          <span class="no">01</span>
+          <h3>짝으로 읽는 구성</h3>
+          <p>
+            열한 편의 작품을 한 쌍씩 나란히 놓았습니다. 《라 보엠》과 《렌트》,
+            《나비부인》과 《미스 사이공》, 《세비야의 이발사》와 《피가로의 결혼》.
+            한 세기를 사이에 둔 두 무대를 겹쳐 놓으면, 서로가 서로의 거울이 됩니다.
+          </p>
+          <span class="quote">나란히 놓는 순간 두 작품은 서로의 거울이 된다.</span>
+        </article>
+
+        <article class="point">
+          <span class="no">02</span>
+          <h3>지휘자·성악가 시선의 노트</h3>
+          <p>
+            피트에서 바라본 가수의 등, 리허설에서 무너진 첫 화음, 첫 공연 전날 목을 감싸 쥐고
+            잠들지 못한 밤. 악보 위의 기호가 아니라 무대에서 몸으로 겪은 것들을
+            ‘지휘자의 노트’와 ‘성악가의 노트’로 끼워 넣었습니다.
+          </p>
+          <span class="quote">이론보다 오페라를 가까이 데려다주는 이야기들.</span>
+        </article>
+
+        <article class="point">
+          <span class="no">03</span>
+          <h3>공연장 들고 가는 부록 3종</h3>
+          <p>
+            작품 11편 한눈에 보기, 무대에서 쓰는 말들을 가나다순으로 모은 작은 사전,
+            삼백 년의 흐름을 한 줄씩 따라가는 연표. 공연 전에 한 장 넘겨 보고,
+            프로그램을 펼쳤을 때 모르는 단어를 찾아보라고 만들었습니다.
+          </p>
+          <span class="quote">책을 덮은 뒤에도 곁에 두고 쓰는 부록.</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 차례 -->
+  <section id="contents" aria-labelledby="toc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">Ⅱ</span>
+        <div>
+          <h2 class="sec-title" id="toc-title">차례 · 세 부, 아홉 장</h2>
+          <p class="sec-label">Contents</p>
+        </div>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <ul class="toc">
+        <li class="part">
+          <span class="pn">PART Ⅰ</span>
+          <h3>무대의 두 언어</h3>
+          <span class="thesis">같은 강에서 갈라져 나온 두 물줄기</span>
+          <ul class="chs">
+            <li><span class="cn">1</span><span>오페라란 무엇인가</span></li>
+            <li><span class="cn">2</span><span>뮤지컬의 탄생</span></li>
+            <li><span class="cn">3</span><span>두 언어의 문법</span></li>
+          </ul>
+        </li>
+        <li class="part">
+          <span class="pn">PART Ⅱ</span>
+          <h3>서로를 비추는 두 작품</h3>
+          <span class="thesis">한 세기를 사이에 둔 두 무대가 같은 질문을 던진다</span>
+          <ul class="chs">
+            <li><span class="cn">4</span><span>파리의 다락방, 뉴욕의 옥상</span></li>
+            <li><span class="cn">5</span><span>나비와 사이공</span></li>
+            <li><span class="cn">6</span><span>피가로는 두 번 늙는다</span></li>
+          </ul>
+        </li>
+        <li class="part">
+          <span class="pn">PART Ⅲ</span>
+          <h3>욕망의 초상</h3>
+          <span class="thesis">사랑이 사람을 부수는 방식은 달라도 부서지는 소리는 같다</span>
+          <ul class="chs">
+            <li><span class="cn">7</span><span>자유라는 이름의 파멸</span></li>
+            <li><span class="cn">8</span><span>추한 자들의 사랑</span></li>
+            <li><span class="cn">9</span><span>유명세라는 무대</span></li>
+          </ul>
+        </li>
+      </ul>
+
+      <p class="works">
+        <span class="k">작품 11편</span>
+        《라 보엠》 · 《렌트》 · 《나비부인》 · 《미스 사이공》 · 《세비야의 이발사》 · 《피가로의 결혼》 ·
+        《카르멘》 · 《리골렛토》 · 《노트르담 드 파리》 · 《오페라의 유령》 · 《시카고》
+      </p>
+    </div>
+  </section>
+
+  <!-- 여는 글 맛보기 -->
+  <section class="prologue" id="prologue" aria-labelledby="prologue-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">Ⅲ</span>
+        <div>
+          <h2 class="sec-title" id="prologue-title">여는 글 맛보기</h2>
+          <p class="sec-label">Prologue · Before the curtain rises</p>
+        </div>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="paper">
+        <div class="ph">
+          <p class="k">여는 글</p>
+          <h3>「커튼이 오르기 전에」</h3>
+        </div>
+
+        <p class="lead">나는 무대 아래에서 오페라를 배웠고, 무대 위에서 뮤지컬을 배웠다.</p>
+        <p>
+          정확히는 순서가 반대다. 어린 시절 라디오에서 흘러나오던 〈투우사의 노래〉를 따라 부르며 자랐고,
+          중학생 때 처음 본 뮤지컬 영화의 마지막 커튼콜에서는 손뼉이 아플 때까지 박수를 쳤다.
+          대중음악과 뮤지컬이 먼저였던 소년이 성악을 전공하고, 베이스로 오페라 무대에 서고,
+          나중에는 합창단과 오케스트라 앞에서 지휘봉을 드는 사람이 되었다.
+          무대 위와 무대 아래, 객석과 오케스트라 피트를 오가며 산 세월이 이 책의 재료다.
+        </p>
+        <p>
+          그동안 나는 강의실에서, 합창단 연습실에서, 예배당과 공연장에서 사람들에게 오페라와 뮤지컬을 설명해 왔다.
+          늘 같은 질문을 받는다. “오페라는 너무 어렵다던데요.” “뮤지컬은 그냥 노래하는 연극 아닌가요.”
+          “무엇부터 들어야 하나요.”
+        </p>
+        <p>이 책은 그 질문들에 대한 나의 대답이다.</p>
+
+        <details class="more">
+          <summary><span class="ic" aria-hidden="true"></span>여는 글 마저 읽기 — 「커튼이 오르기 전에」</summary>
+          <p>
+            오페라와 뮤지컬을 한 권에 담으려는 이유는 단순하다. 이 둘은 서로 다른 종이 아니라,
+            같은 강에서 갈라져 나온 두 물줄기이기 때문이다. 18세기 런던의 〈거지들의 오페라〉가
+            헨델의 오페라를 무대에서 밀어냈고, 그 인기가 19세기 파리와 비엔나의 오페레타로 이어졌으며,
+            그 형식이 대서양을 건너 브로드웨이에서 다시 태어났다. 모차르트의 《마술피리》는 대사를 말하다가
+            노래로 넘어가는 작품이고, 쿠어트 바일의 《서푼짜리 오페라》는 제목이 오페라인 뮤지컬이다.
+            경계는 늘 흐릿했고, 그 흐릿함이 곧 이 장르들의 생명력이었다.
+          </p>
+          <p>
+            그래서 이 책의 목차는 작품을 연대순으로 늘어놓지 않았다. 대신 작품과 작품 사이의 연결을 따라갔다.
+            푸치니의 《라 보엠》과 100년 뒤 브로드웨이의 《렌트》, 《나비부인》과 《미스 사이공》,
+            보마르셰의 이발사와 시종, 집시 여인 카르멘과 광대 리골렛토, 종지기 콰지모도와 오페라 극장의 유령.
+            한 쌍씩 나란히 놓고 보면, 19세기의 오페라가 던진 질문을 20세기의 뮤지컬이 어떻게 다시 던지는지가 보인다.
+            나란히 놓는 순간 두 작품은 서로의 거울이 된다.
+          </p>
+          <p>
+            각 장에는 세 가지를 담았다. 첫째, 그 작품이 무엇인지 — 작곡가와 초연, 시대 배경.
+            둘째, 무대에서 실제로 무슨 일이 벌어지는지 — 줄거리와 인물, 핵심 갈등.
+            셋째, 어떻게 들어야 하는지 — 대표 아리아와 넘버 두세 곡을 골라, 어디서 숨을 쉬고
+            어디서 오케스트라가 대신 말하는지를 짚었다. 작품을 소개하는 글은 많지만,
+            그 작품이 무대 위에서 어떻게 소리로 만들어지는지까지 따라가는 글은 드물다.
+            이 책이 그 자리를 메우려는 이유다.
+          </p>
+          <p>
+            그리고 곳곳에 ‘지휘자의 노트’와 ‘성악가의 노트’를 넣었다. 악보 위의 기호가 아니라
+            무대에서 몸으로 겪은 것들이다. 오케스트라 피트에서 바라본 가수의 등, 리허설에서 무너진 첫 화음,
+            첫 공연 전날 목을 감싸 쥐고 잠들지 못한 밤 같은 것들.
+            이런 이야기가 이론보다 오페라를 가까이 데려다줄 때가 많다.
+          </p>
+          <p>
+            이 책을 감상 입문서라고 부를 수 있다. 그러나 입문서에 머물고 싶지는 않다.
+            오페라와 뮤지컬을 처음 만나는 사람에게는 지도가 되고, 이미 좋아하는 사람에게는
+            다시 들을 이유가 되었으면 한다. 같은 아리아를 수십 번 들은 사람과 오늘 처음 들은 사람이,
+            이 책 한 권을 사이에 두고 같은 자리에 설 수 있다면 좋겠다.
+          </p>
+          <p>
+            이 책을 읽고 나서 실제로 한 편의 공연을 보러 가게 된다면, 그때 이 책은 임무를 다한 셈이다.
+            무대는 활자로 다 옮겨지지 않는 시간이니까. 다만 어둠이 내려앉고 지휘자가 오케스트라를 향해
+            두 팔을 드는 그 몇 초, 이 책의 문장 하나가 문득 떠오른다면 더 바랄 것이 없다.
+          </p>
+          <p class="sig">
+            <span>2026년 12월, 과천의 서재에서</span>
+            정형진
+          </p>
+        </details>
+      </div>
+
+      <p class="peek-foot">
+        여는 글은 여기까지입니다. 이어지는 아홉 개의 장과 부록 세 가지는 책에서 읽으실 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 지은이 -->
+  <section id="author" aria-labelledby="author-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">Ⅳ</span>
+        <div>
+          <h2 class="sec-title" id="author-title">지은이</h2>
+          <p class="sec-label">About the author</p>
+        </div>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="author-in">
+        <div>
+          <h3 class="author-name">
+            정형진
+            <span class="en">Alex-Zine</span>
+          </h3>
+          <ul class="creds">
+            <li><span class="k">데뷔</span><span>2006년 오페라 《마술피리》 자라스트로 역으로 유럽 무대 데뷔</span></li>
+            <li><span class="k">현재</span><span>강원도 화천군립합창단 지휘자</span></li>
+            <li><span class="k"></span><span>충청북도교육청 청소년합창단 지휘자</span></li>
+            <li><span class="k"></span><span>관악만돌린오케스트라 지휘자</span></li>
+            <li><span class="k"></span><span>방송미디어통신위원회 사내 합창단 지휘자</span></li>
+          </ul>
+        </div>
+
+        <div class="author-body">
+          <p>
+            베이스 성악가이자 합창·오케스트라 지휘자. 오페라와 뮤지컬, 합창, 오케스트라를 넘나들며
+            무대와 강단에서 활동해 왔고, 다수의 강의와 합창단 지도로 오페라와 뮤지컬을
+            대중에게 소개하는 일을 이어 가고 있습니다.
+          </p>
+          <p>
+            ‘Alex-Zine’과 ‘ITHACA EFFECT’라는 이름으로 작곡하고 자기 음반을 내는 싱어송라이터이기도 합니다.
+            클래식 성악의 훈련과 대중음악의 감각을 함께 쓰는 작업을 꾸준히 해 왔고,
+            유튜브 채널 ‘10분 역사극장’, ‘A-Z’s Mood Archive’와 CCM 채널 ‘A-Z’s Grace Note’를 운영하며
+            음악과 이야기를 영상으로 옮기는 일도 하고 있습니다.
+          </p>
+          <p>
+            무대 아래에서 오케스트라를 이끌고, 무대 위에서 노래하는 사람으로서 —
+            이 책은 두 세계를 모두 겪은 자리의 기록입니다.
+          </p>
+          <a class="author-link" href="https://cauvocal-debug.github.io/">
+            정형진 공식 홈페이지
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 마지막 초대 -->
+  <section class="invite" aria-labelledby="invite-title">
+    <div class="wrap">
+      <svg class="ornament" viewBox="0 0 120 12" aria-hidden="true">
+        <path d="M0 6h42" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M78 6h42" stroke="currentColor" stroke-width="1" fill="none"/>
+        <polygon points="60,1.6 64.5,6 60,10.4 55.5,6" fill="currentColor"/>
+      </svg>
+      <p class="sec-label">2026 · 12 · 23</p>
+      <h2 id="invite-title">어둠이 내려앉고<br>지휘자가 두 팔을 드는 몇 초</h2>
+      <p class="body">
+        이 책의 문장 하나가 문득 떠오른다면 더 바랄 것이 없습니다.
+        《무대의 두 언어》는 12월 23일, 유페이퍼에서 전자책(PDF)으로 출간됩니다.
+      </p>
+      <div class="cta">
+        <a class="btn" href="https://alexzine.upaper.kr" target="_blank" rel="noopener">
+          유페이퍼에서 만나보기 · 9,900원
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <p class="fine">교보문고 · 예스24 · 알라딘 · 크몽에는 출간을 신청해 두었습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="f-brand">정형진 <b>·</b> Alex-Zine</span>
+    <span class="f-copy">© 2026 정형진. 사진과 음원의 저작권은 정형진에게 있습니다. · <a href="mailto:cauvocal@gmail.com">cauvocal@gmail.com</a></span>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 버튼 -->
+<div class="bar" id="bar" aria-hidden="true">
+  <div class="t">
+    <b>《무대의 두 언어》</b>
+    <span>9,900원 · 12월 23일 출간</span>
+  </div>
+  <a class="btn" href="https://alexzine.upaper.kr" target="_blank" rel="noopener" tabindex="-1">유페이퍼</a>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "무대의 두 언어",
+  "alternateName": "오페라와 뮤지컬, 서로를 비춰 주는 아홉 개의 장면",
+  "author": { "@type": "Person", "name": "정형진", "alternateName": "Alex-Zine", "url": "https://cauvocal-debug.github.io/" },
+  "inLanguage": "ko",
+  "numberOfPages": 80,
+  "bookFormat": "https://schema.org/EBook",
+  "image": "https://cauvocal-debug.github.io/assets/stage-two-languages-cover.jpg",
+  "url": "https://cauvocal-debug.github.io/two-languages/",
+  "description": "오페라와 뮤지컬을 따로 떼어 보지 않고 한 쌍씩 나란히 놓고 읽는 감상 입문서. 3부 9장, 작품 11편, 공연장에서 쓰는 부록 3종 수록.",
+  "datePublished": "2026-12-23",
+  "offers": {
+    "@type": "Offer",
+    "price": "9900",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/PreOrder",
+    "url": "https://alexzine.upaper.kr"
+  }
+}
+</script>
+
+<script>
+(function () {
+  var bar = document.getElementById('bar');
+  var hero = document.querySelector('.hero');
+  var invite = document.querySelector('.invite');
+  if (!bar || !hero) return;
+
+  var pastHero = false, atInvite = false;
+
+  function paint() {
+    var on = pastHero && !atInvite;
+    bar.classList.toggle('on', on);
+    bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    var b = bar.querySelector('a');
+    if (b) b.tabIndex = on ? 0 : -1;
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      pastHero = !es[0].isIntersecting;
+      paint();
+    }, { rootMargin: '-40% 0px 0px 0px' }).observe(hero);
+
+    if (invite) {
+      new IntersectionObserver(function (es) {
+        atInvite = es[0].isIntersecting;
+        paint();
+      }, { threshold: 0.15 }).observe(invite);
+    }
+  } else {
+    pastHero = true;
+    paint();
+  }
+})();
+</script>
+</body>
+</html>
