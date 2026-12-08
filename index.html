@@ -330,6 +330,11 @@ a.sleeve:hover img{transform:scale(1.035)}
 
 /* ── 에세이집 ─────────────────────────────────────────── */
 .book{display:grid; gap:clamp(24px,4.4vw,40px); grid-template-columns:minmax(0,1fr)}
+.book-sep{margin-top:clamp(46px,8vw,74px); display:flex; align-items:center; gap:clamp(10px,2vw,16px); padding-top:clamp(20px,3.4vw,26px); border-top:1px solid var(--line)}
+.book-sep .k{font-family:var(--serif-l); font-size:.72rem; letter-spacing:.22em; color:var(--gold); white-space:nowrap}
+.book-sep .t{font-family:var(--serif-k); font-size:.86rem; letter-spacing:.07em; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.book-sep .r{flex:1; height:1px; background:var(--line-2); min-width:18px}
+.book-sep + .book{margin-top:clamp(24px,4.4vw,40px)}
 @media (min-width:820px){
   .book{grid-template-columns:minmax(0,.4fr) minmax(0,.6fr); align-items:start; gap:clamp(28px,4vw,54px)}
 }
@@ -391,6 +396,7 @@ a.sleeve:hover img{transform:scale(1.035)}
 .toc .chs{list-style:none; margin:10px 0 0; padding:0}
 .toc .chs li{display:grid; grid-template-columns:2.4em minmax(0,1fr); font-size:.82rem; color:var(--ink-2); line-height:1.62; padding:3px 0}
 .toc .chs .cn{font-family:var(--serif-l); font-size:.72rem; letter-spacing:.04em; color:var(--gold); padding-top:.3em}
+.toc .chs .cs{display:block; margin-top:1px; font-size:.72rem; color:var(--ink-3); line-height:1.55}
 .works{margin-top:clamp(14px,2.4vw,18px); font-size:.78rem; color:var(--ink-2); line-height:1.9}
 .works .k{
   display:inline-block; margin-right:10px; font-size:.64rem; letter-spacing:.2em;
@@ -840,8 +846,8 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
       <div class="sec-head">
         <span class="sec-num">Ⅴ</span>
         <div>
-          <h2 class="sec-title">출간 도서 · 《무대의 두 언어》</h2>
-          <p class="sec-label">New Book · The Two Languages of the Stage</p>
+          <h2 class="sec-title">출간 도서</h2>
+          <p class="sec-label">Two Books · 《무대의 두 언어》 · 《땅 끝의 두 빛》</p>
         </div>
         <span class="sec-rule" aria-hidden="true"></span>
       </div>
@@ -883,6 +889,7 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
               유페이퍼 작가 서재 바로가기
             </a>
+            <a class="btn ghost" href="two-languages/">책 소개 페이지</a>
             <span class="soon">교보문고 · 예스24 · 알라딘 · 크몽 <b>출간 준비 중</b></span>
           </div>
           <p class="buy-note">
@@ -943,6 +950,112 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
         </div>
       </details>
       <p class="peek-foot">여는 글은 여기까지입니다. 이어지는 아홉 개의 장과 부록 세 가지는 책에서 읽으실 수 있습니다.</p>
+
+      <div class="book-sep">
+        <span class="k">2권</span>
+        <span class="t">세계문화기행 · 이베리아 반도</span>
+        <span class="r" aria-hidden="true"></span>
+        <span class="k">2026. 12. 23</span>
+      </div>
+
+      <div class="book">
+        <figure class="book-cover">
+          <img src="assets/two-lights-cover.jpg" width="900" height="1273" alt="전자책 《땅 끝의 두 빛 — 이베리아 반도, 스페인과 포르투갈을 읽는 열한 개의 장면》 표지">
+        </figure>
+
+        <div class="book-body">
+          <p class="book-kicker">2026 · 이베리아 반도 여행 교양서</p>
+          <h3 class="book-title">땅 끝의 두 빛</h3>
+          <p class="book-sub">이베리아 반도, 스페인과 포르투갈을 읽는 열한 개의 장면</p>
+          <p class="book-byline">정형진 (Alex-Zine) 지음 · A5 83쪽</p>
+          <p class="book-lead">
+            이베리아 반도는 유럽의 끝이 아니라 입구였습니다. 지중해의 배가 대서양으로 나가려면
+            이 반도의 해협을 지나야 했고, 아프리카의 군대가 유럽으로 건너오려면 같은 해협을 건너야 했습니다.
+            로마의 군단, 베르베르의 기병, 카스티야의 기사, 리스본의 선원이 모두 같은 물길을 이용했습니다.
+          </p>
+          <p class="book-lead">
+            도시와 유적을 목록으로 늘어놓지 않고, 세 겹으로 읽습니다. 그 땅이 어떤 시간을 통과했는지,
+            그 시간이 무엇으로 남았는지, 그 남은 것 앞에 서면 무엇을 보아야 하는지.
+            지휘자이자 베이스 성악가로 무대에 선 사람의 시선을 담은 ‘음악가의 노트’도 곳곳에 넣었습니다.
+          </p>
+          <blockquote class="book-quote">
+            끝이라 불리는 땅이 사실은 온 세상이 서로를 만나던 회전문이었던 셈이다.
+            <cite>「여는 글 · 땅 끝에서 시작된 수업」에서</cite>
+          </blockquote>
+          <ul class="book-meta">
+            <li><b>3부 11장</b>부록 3종</li>
+            <li><b>A5 · 83쪽</b>전자책</li>
+            <li><b>9,900원</b>유페이퍼 정가</li>
+            <li><b>2026.12.23</b>출간 예정</li>
+          </ul>
+          <div class="book-cta">
+            <a class="btn" href="https://alexzine.upaper.kr" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              유페이퍼 작가 서재 바로가기
+            </a>
+            <a class="btn ghost" href="two-lights/">책 소개 페이지</a>
+            <span class="soon">교보문고 · 예스24 · 알라딘 · 크몽 <b>출간 준비 중</b></span>
+          </div>
+          <p class="buy-note">
+            유페이퍼에서 <b>9,900원</b>으로 출간하는 전자책(PDF)입니다. 검수를 거쳐 <b>12월 23일</b>부터 판매하며,
+            교보문고·예스24·알라딘과 크몽에는 출간을 신청해 두었습니다.
+            이 책은 무료 PDF를 제공하지 않습니다. 아래에 여는 글까지만 맛보기로 실었습니다.
+          </p>
+        </div>
+      </div>
+
+      <p class="list-label" style="margin-top:clamp(28px,4.6vw,40px)">차례 · 세 부, 열한 장</p>
+      <ul class="toc">
+        <li>
+          <div class="p"><span class="r">Ⅰ</span><span class="pt">역사의 지층</span></div>
+          <span class="thesis">이 땅은 지워지지 않는다. 위에 겹쳐 쌓일 뿐이다</span>
+          <ul class="chs">
+            <li><span class="cn">1</span><span>땅 끝의 반도<span class="cs">두 바다가 만나는 유럽의 관문</span></span></li>
+            <li><span class="cn">2</span><span>로마의 문법<span class="cs">길과 법과 언어를 남긴 제국</span></span></li>
+            <li><span class="cn">3</span><span>800년의 공존<span class="cs">무어인이 남긴 것과 남기지 못한 것</span></span></li>
+            <li><span class="cn">4</span><span>재정복이라는 이름<span class="cs">레콩키스타와 근대의 문턱</span></span></li>
+          </ul>
+        </li>
+        <li>
+          <div class="p"><span class="r">Ⅱ</span><span class="pt">돌과 소리의 예술</span></div>
+          <span class="thesis">같은 햇빛 아래서 돌은 노래가 되고 노래는 건축이 된다</span>
+          <ul class="chs">
+            <li><span class="cn">5</span><span>스페인의 눈<span class="cs">네 사람의 시선으로 본 스페인 미술</span></span></li>
+            <li><span class="cn">6</span><span>포르투갈의 벽<span class="cs">흰 벽과 푸른 타일의 건축</span></span></li>
+            <li><span class="cn">7</span><span>소리의 반도<span class="cs">플라멩코와 파두, 그리고 그 사이의 노래들</span></span></li>
+          </ul>
+        </li>
+        <li>
+          <div class="p"><span class="r">Ⅲ</span><span class="pt">땅과 식탁의 표정</span></div>
+          <span class="thesis">무엇을 먹고 무엇을 기다리며 사는가</span>
+          <ul class="chs">
+            <li><span class="cn">8</span><span>스페인의 식탁<span class="cs">빵과 기름과 시간의 요리</span></span></li>
+            <li><span class="cn">9</span><span>포르투갈의 식탁<span class="cs">바다와 빵과 달콤함</span></span></li>
+            <li><span class="cn">10</span><span>자연의 조각품<span class="cs">산과 강과 해안, 그리고 빛</span></span></li>
+            <li><span class="cn">11</span><span>축제의 달력<span class="cs">일 년을 채우는 열두 개의 장면</span></span></li>
+          </ul>
+        </li>
+      </ul>
+      <p class="works"><span class="k">부록 3종</span>도시·유산 22곳 한눈에 · 가나다 용어 사전 29항목 · 이베리아 연표 29줄 · 음악가의 노트 10편</p>
+
+      <details class="peek">
+        <summary>
+          <span class="k">여는 글 맛보기</span>
+          <span class="t">「땅 끝에서 시작된 수업」</span>
+          <svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M1.5 7h11"/></svg>
+        </summary>
+        <div class="peek-body">
+          <p class="lead">강의실에 세계지도를 펼치면 늘 비슷한 질문이 먼저 온다. “선생님, 유럽의 끝이 어디예요?” 손끝이 스페인과 포르투갈이 나란히 앉은 자리로 미끄러진다. 대서양 쪽으로 뾰족하게 튀어나온 그 땅, 이베리아 반도다. 누군가는 그 자리에서 고개를 갸웃한다. “여기까지 오면 더 갈 데가 없는 거네요.”</p>
+          <p>그 말이 이 수업의 출발점이 되곤 했다. 더 갈 데가 없는 땅에서 사람들은 무엇을 했을까. 실제로는 정반대였다. 이베리아 반도는 끝이 아니라 입구였다. 지중해의 배들이 대서양으로 나가려면 이 반도의 해협을 지나야 했고, 아프리카의 군대가 유럽으로 건너오려면 이 해협을 건너야 했다. 로마의 군단, 베르베르의 기병, 카스티야의 기사, 리스본의 선원이 모두 같은 물길을 이용했다. 끝이라 불리는 땅이 사실은 온 세상이 서로를 만나던 회전문이었던 셈이다.</p>
+          <p>한 학기 동안 나는 이 반도를 열한 번의 수업으로 나누어 이야기했다. 지리와 고대, 무어인과 레콩키스타, 회화와 건축, 음악과 음식, 자연과 축제. 수업이 끝나고 참가자들이 남긴 질문은 예상과 달랐다. “구조가 어떻게 그렇게 다른가요?”보다 “사람들은 거기서 어떻게 살아왔나요?”에 가까웠다. 대성당의 양식 이름보다, 그 대성당 앞 광장에서 아이들이 무엇을 먹고 자랐는지가 궁금했다.</p>
+          <p>이 책은 그 질문에 대한 대답이다. 문화유산 목록을 외우게 하려는 책이 아니다. 스페인의 예술과 포르투갈의 예술이 왜 이렇게 다르게 자랐는지, 왜 같은 반도에서 한쪽은 돌을 깎아 하늘로 올리고 다른 쪽은 벽을 푸른 타일로 덮었는지, 왜 한쪽 노래는 발을 구르고 다른 쪽 노래는 숨을 죽이는지를 따라가려는 책이다.</p>
+          <p>제목의 ‘두 빛’은 그런 뜻이다. 이베리아 반도에는 빛이 두 갈래로 들어온다. 지중해에서 오는 빛은 눈부시게 하얗고 건조하며, 대서양에서 오는 빛은 물기를 머금고 부드럽다. 같은 태양인데도 산을 넘고 바다를 건널 때마다 색이 달라진다. 스페인과 포르투갈이라는 두 나라가 한 반도에서 서로 다른 얼굴을 갖게 된 것도 이 두 빛의 차이와 무관하지 않다.</p>
+          <p>각 장에는 세 가지를 담았다. 첫째, 그 지역이 어떤 땅이고 어떤 시간을 통과했는지. 둘째, 그 시간이 무엇으로 남았는지 — 건축과 그림, 노래와 음식으로. 셋째, 그 남은 것 앞에 서면 무엇을 보아야 하는지. 여행지 정보를 나열하는 대신, 그 장소에 도착했을 때 눈과 귀가 어디를 향해야 하는지를 적으려 했다.</p>
+          <p>중간중간 ‘음악가의 노트’를 넣었다. 지휘자이자 성악가로 무대에 서는 사람으로서, 이 반도의 소리를 들을 때 늘 떠오르는 것들이다. 플라멩코의 콤파스를 세다가 오케스트라의 박자를 세던 습관이 튀어나오기도 하고, 파두의 숨소리에서 성악 레슨의 첫 시간이 떠오르기도 한다. 음악을 전공하지 않은 독자에게는 조금 다른 창이 되어 줄 것이다.</p>
+          <p class="sig"><span>2026년 12월, 과천의 서재에서</span>정형진</p>
+        </div>
+      </details>
+      <p class="peek-foot">여는 글은 여기까지입니다. 열한 개의 장과 부록 세 가지, 그리고 전용 소개 페이지는 <a href="two-lights/" style="color:var(--gold); border-bottom:1px solid var(--line)">《땅 끝의 두 빛》 책 소개</a>에서 이어집니다.</p>
     </div>
   </section>
 
