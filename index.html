@@ -338,7 +338,7 @@ a.sleeve:hover img{transform:scale(1.035)}
   content:""; position:absolute; inset:10px -10px -10px 10px; border:1px solid var(--gold-2);
   opacity:.55; z-index:-1; pointer-events:none;
 }
-.book-cover img{width:100%; border:1px solid var(--line); background:var(--surface-2); box-shadow:var(--shadow)}
+.book-cover img{width:100%; height:auto; border:1px solid var(--line); background:var(--surface-2); box-shadow:var(--shadow)}
 .book-kicker{font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold)}
 .book-title{margin:10px 0 0; font-family:var(--serif-k); font-weight:400; font-size:clamp(1.62rem,5.4vw,2.1rem); letter-spacing:.1em; line-height:1.3}
 .book-sub{margin-top:7px; font-family:var(--serif-k); font-size:clamp(.9rem,2.8vw,1rem); letter-spacing:.05em; color:var(--ink-2); line-height:1.6}
@@ -365,6 +365,52 @@ a.sleeve:hover img{transform:scale(1.035)}
 .book-parts .r{font-family:var(--serif-l); font-size:.8rem; letter-spacing:.1em; color:var(--gold)}
 .book-parts .t{font-family:var(--serif-k); font-size:.92rem; letter-spacing:.04em; line-height:1.5}
 .book-parts .c{font-size:.7rem; letter-spacing:.06em; color:var(--ink-3); white-space:nowrap}
+
+/* ── 출간 도서 · 구매 ────────────────────────────────── */
+.book-cta{display:flex; flex-wrap:wrap; align-items:center; gap:12px 14px; margin-top:clamp(20px,3.4vw,26px)}
+.book-cta .btn{margin-top:0}
+.soon{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:7px 12px; border:1px dashed var(--line);
+  font-size:.7rem; letter-spacing:.02em; color:var(--ink-3); line-height:1.5;
+}
+.soon b{font-weight:500; color:var(--ink-2)}
+.buy-note{margin-top:12px; max-width:38em; font-size:.72rem; color:var(--ink-3); line-height:1.72}
+.buy-note b{font-weight:500; color:var(--ink-2)}
+.nw{white-space:nowrap}
+
+/* 차례 · 세 부 아홉 장 */
+.toc{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+@media (min-width:760px){.toc{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:clamp(22px,3.6vw,42px)}}
+.toc>li{padding:14px 0 16px; border-bottom:1px solid var(--line-2)}
+.toc .p{display:flex; align-items:baseline; gap:9px}
+.toc .p .r{font-family:var(--serif-l); font-size:.8rem; letter-spacing:.1em; color:var(--gold)}
+.toc .p .pt{font-family:var(--serif-k); font-size:.98rem; letter-spacing:.04em; line-height:1.5}
+.toc .thesis{display:block; margin-top:3px; font-size:.74rem; color:var(--ink-3); line-height:1.6}
+.toc .chs{list-style:none; margin:10px 0 0; padding:0}
+.toc .chs li{display:grid; grid-template-columns:2.4em minmax(0,1fr); font-size:.82rem; color:var(--ink-2); line-height:1.62; padding:3px 0}
+.toc .chs .cn{font-family:var(--serif-l); font-size:.72rem; letter-spacing:.04em; color:var(--gold); padding-top:.3em}
+.works{margin-top:clamp(14px,2.4vw,18px); font-size:.78rem; color:var(--ink-2); line-height:1.9}
+.works .k{
+  display:inline-block; margin-right:10px; font-size:.64rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--gold);
+}
+
+/* 여는 글 맛보기 */
+.peek{margin-top:clamp(30px,5vw,44px); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.peek>summary{display:flex; align-items:baseline; gap:14px; padding:16px 2px 17px; cursor:pointer; list-style:none}
+.peek>summary::-webkit-details-marker{display:none}
+.peek .k{flex:none; font-size:.64rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold)}
+.peek .t{font-family:var(--serif-k); font-size:.98rem; letter-spacing:.04em; line-height:1.5}
+.peek .ic{width:14px; height:14px; flex:none; align-self:center; margin-left:auto; color:var(--gold-2); transition:transform .22s ease}
+.peek .ic path{fill:none; stroke:currentColor; stroke-width:1.3}
+.peek[open] .ic{transform:rotate(45deg)}
+.peek-body{max-width:36em; padding:2px 0 clamp(26px,4.4vw,36px)}
+.peek-body p{margin:0 0 1.1em; font-size:.9rem; line-height:1.95; color:var(--ink-2)}
+.peek-body p.lead{font-family:var(--serif-k); font-size:.96rem; letter-spacing:.02em; color:var(--ink)}
+.peek-body .sig{margin:1.9em 0 0; font-family:var(--serif-k); font-size:.9rem; color:var(--ink-2); line-height:1.75; text-align:right}
+.peek-body .sig span{display:block; font-family:var(--sans); font-size:.76rem; color:var(--ink-3)}
+.peek-foot{margin-top:14px; font-size:.72rem; color:var(--ink-3); line-height:1.7}
 
 /* ── 채널 ─────────────────────────────────────────────── */
 .channels{margin-top:clamp(34px,5.6vw,52px)}
@@ -449,6 +495,7 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
       <a class="ko" href="#bio">이력</a>
       <a class="ko" href="#music">음반</a>
       <a class="ko" href="#essay">에세이</a>
+      <a class="ko" href="#books">도서</a>
       <a class="ko" href="#contact">문의</a>
     </nav>
   </div>
@@ -783,6 +830,120 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
         <li><span class="r">Ⅲ</span><span class="t">어른이 되어가는 자리</span><span class="c">6편</span></li>
         <li><span class="r">Ⅳ</span><span class="t">스크린과 활자 너머의 사유</span><span class="c">9편</span></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- Ⅴ 출간 도서 · 무대의 두 언어 -->
+  <section id="books">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">Ⅴ</span>
+        <div>
+          <h2 class="sec-title">출간 도서 · 《무대의 두 언어》</h2>
+          <p class="sec-label">New Book · The Two Languages of the Stage</p>
+        </div>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="book">
+        <figure class="book-cover">
+          <img src="assets/stage-two-languages-cover.jpg" width="900" height="1276" loading="lazy" alt="전자책 《무대의 두 언어 — 오페라와 뮤지컬, 서로를 비춰 주는 아홉 개의 장면》 표지">
+        </figure>
+
+        <div class="book-body">
+          <p class="book-kicker">2026 · 오페라와 뮤지컬 감상 입문서</p>
+          <h3 class="book-title">무대의 두 언어</h3>
+          <p class="book-sub">오페라와 뮤지컬, 서로를 비춰 주는 아홉 개의 장면</p>
+          <p class="book-lead">
+            오페라와 뮤지컬을 따로 배우지 않고, 한 쌍씩 나란히 놓고 읽습니다.
+            푸치니의 <span class="nw">《라 보엠》</span>(1896)과 백 년 뒤 브로드웨이의 <span class="nw">《렌트》</span>(1996),
+            <span class="nw">《나비부인》</span>(1904)과 <span class="nw">《미스 사이공》</span>(1989), <span class="nw">《세비야의 이발사》</span>(1816)와
+            <span class="nw">《피가로의 결혼》</span>(1786)처럼 한 세기를 사이에 둔 두 작품을 겹쳐 놓으면,
+            19세기 오페라가 던진 질문을 20세기 뮤지컬이 어떻게 다시 던지는지가 보입니다.
+          </p>
+          <p class="book-lead">
+            각 장은 작품이 무엇인지, 무대에서 실제로 무슨 일이 벌어지는지,
+            어떻게 들어야 하는지를 차례로 짚고, 지휘자와 성악가로 섰던 자리에서 겪은 것을
+            ‘지휘자의 노트’와 ‘성악가의 노트’로 끼워 넣었습니다.
+          </p>
+          <blockquote class="book-quote">
+            무대는 활자로 다 옮겨지지 않는 시간이니까.
+            <cite>「여는 글 · 커튼이 오르기 전에」에서</cite>
+          </blockquote>
+          <ul class="book-meta">
+            <li><b>3부 9장</b>작품 11편</li>
+            <li><b>A5 · 80쪽</b>전자책</li>
+            <li><b>9,900원</b>유페이퍼 정가</li>
+            <li><b>2026.12</b>출간</li>
+          </ul>
+          <div class="book-cta">
+            <a class="btn" href="https://alexzine.upaper.kr" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              유페이퍼 작가 서재 바로가기
+            </a>
+            <span class="soon">교보문고 · 예스24 · 알라딘 · 크몽 <b>출간 준비 중</b></span>
+          </div>
+          <p class="buy-note">
+            유페이퍼에서 <b>9,900원</b>으로 출간하는 전자책(PDF)입니다. 검수를 거쳐 <b>12월 23일</b>부터 판매하며,
+            교보문고·예스24·알라딘과 크몽에는 출간을 신청해 두었습니다.
+            이 페이지에서는 책 전체를 내려받을 수 없고, 아래에 여는 글까지만 맛보기로 실었습니다.
+          </p>
+        </div>
+      </div>
+
+      <p class="list-label" style="margin-top:clamp(28px,4.6vw,40px)">차례 · 세 부, 아홉 장</p>
+      <ul class="toc">
+        <li>
+          <div class="p"><span class="r">Ⅰ</span><span class="pt">무대의 두 언어</span></div>
+          <span class="thesis">같은 강에서 갈라져 나온 두 물줄기</span>
+          <ul class="chs">
+            <li><span class="cn">1</span><span>오페라란 무엇인가</span></li>
+            <li><span class="cn">2</span><span>뮤지컬의 탄생</span></li>
+            <li><span class="cn">3</span><span>두 언어의 문법</span></li>
+          </ul>
+        </li>
+        <li>
+          <div class="p"><span class="r">Ⅱ</span><span class="pt">서로를 비추는 두 작품</span></div>
+          <span class="thesis">한 세기를 사이에 둔 두 무대가 같은 질문을 던진다</span>
+          <ul class="chs">
+            <li><span class="cn">4</span><span>파리의 다락방, 뉴욕의 옥상</span></li>
+            <li><span class="cn">5</span><span>나비와 사이공</span></li>
+            <li><span class="cn">6</span><span>피가로는 두 번 늙는다</span></li>
+          </ul>
+        </li>
+        <li>
+          <div class="p"><span class="r">Ⅲ</span><span class="pt">욕망의 초상</span></div>
+          <span class="thesis">사랑이 사람을 부수는 방식은 달라도 부서지는 소리는 같다</span>
+          <ul class="chs">
+            <li><span class="cn">7</span><span>자유라는 이름의 파멸</span></li>
+            <li><span class="cn">8</span><span>추한 자들의 사랑</span></li>
+            <li><span class="cn">9</span><span>유명세라는 무대</span></li>
+          </ul>
+        </li>
+      </ul>
+      <p class="works"><span class="k">작품 11편</span>《라 보엠》 · 《렌트》 · 《나비부인》 · 《미스 사이공》 · 《세비야의 이발사》 · 《피가로의 결혼》 · 《카르멘》 · 《리골렛토》 · 《노트르담 드 파리》 · 《오페라의 유령》 · 《시카고》</p>
+
+      <details class="peek">
+        <summary>
+          <span class="k">여는 글 맛보기</span>
+          <span class="t">「커튼이 오르기 전에」</span>
+          <svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M1.5 7h11"/></svg>
+        </summary>
+        <div class="peek-body">
+          <p class="lead">나는 무대 아래에서 오페라를 배웠고, 무대 위에서 뮤지컬을 배웠다.</p>
+          <p>정확히는 순서가 반대다. 어린 시절 라디오에서 흘러나오던 〈투우사의 노래〉를 따라 부르며 자랐고, 중학생 때 처음 본 뮤지컬 영화의 마지막 커튼콜에서는 손뼉이 아플 때까지 박수를 쳤다. 대중음악과 뮤지컬이 먼저였던 소년이 성악을 전공하고, 베이스로 오페라 무대에 서고, 나중에는 합창단과 오케스트라 앞에서 지휘봉을 드는 사람이 되었다. 무대 위와 무대 아래, 객석과 오케스트라 피트를 오가며 산 세월이 이 책의 재료다.</p>
+          <p>그동안 나는 강의실에서, 합창단 연습실에서, 예배당과 공연장에서 사람들에게 오페라와 뮤지컬을 설명해 왔다. 늘 같은 질문을 받는다. “오페라는 너무 어렵다던데요.” “뮤지컬은 그냥 노래하는 연극 아닌가요?” “무엇부터 들어야 하나요?”</p>
+          <p>이 책은 그 질문들에 대한 나의 대답이다.</p>
+          <p>오페라와 뮤지컬을 한 권에 담으려는 이유는 단순하다. 이 둘은 서로 다른 종이 아니라, 같은 강에서 갈라져 나온 두 물줄기이기 때문이다. 18세기 런던의 〈거지들의 오페라〉가 헨델의 오페라를 무대에서 밀어냈고, 그 인기가 19세기 파리와 비엔나의 오페레타로 이어졌으며, 그 형식이 대서양을 건너 브로드웨이에서 다시 태어났다. 모차르트의 《마술피리》는 대사를 말하다가 노래로 넘어가는 작품이고, 쿠어트 바일의 《서푼짜리 오페라》는 제목이 오페라인 뮤지컬이다. 경계는 늘 흐릿했고, 그 흐릿함이 곧 이 장르들의 생명력이었다.</p>
+          <p>그래서 이 책의 목차는 작품을 연대순으로 늘어놓지 않았다. 대신 작품과 작품 사이의 연결을 따라갔다. 푸치니의 《라 보엠》과 100년 뒤 브로드웨이의 《렌트》, 《나비부인》과 《미스 사이공》, 보마르셰의 이발사와 시종, 집시 여인 카르멘과 광대 리골렛토, 종지기 콰지모도와 오페라 극장의 유령. 한 쌍씩 나란히 놓고 보면, 19세기의 오페라가 던진 질문을 20세기의 뮤지컬이 어떻게 다시 던지는지가 보인다. 나란히 놓는 순간 두 작품은 서로의 거울이 된다.</p>
+          <p>각 장에는 세 가지를 담았다. 첫째, 그 작품이 무엇인지 — 작곡가와 초연, 시대 배경. 둘째, 무대에서 실제로 무슨 일이 벌어지는지 — 줄거리와 인물, 핵심 갈등. 셋째, 어떻게 들어야 하는지 — 대표 아리아와 넘버 두세 곡을 골라, 어디서 숨을 쉬고 어디서 오케스트라가 대신 말하는지를 짚었다. 작품을 소개하는 글은 많지만, 그 작품이 무대 위에서 어떻게 소리로 만들어지는지까지 따라가는 글은 드물다. 이 책이 그 자리를 메우려는 이유다.</p>
+          <p>그리고 곳곳에 ‘지휘자의 노트’와 ‘성악가의 노트’를 넣었다. 악보 위의 기호가 아니라 무대에서 몸으로 겪은 것들이다. 오케스트라 피트에서 바라본 가수의 등, 리허설에서 무너진 첫 화음, 첫 공연 전날 목을 감싸 쥐고 잠들지 못한 밤 같은 것들. 이런 이야기가 이론보다 오페라를 가까이 데려다줄 때가 많다.</p>
+          <p>이 책을 감상 입문서라고 부를 수 있다. 그러나 입문서에 머물고 싶지는 않다. 오페라와 뮤지컬을 처음 만나는 사람에게는 지도가 되고, 이미 좋아하는 사람에게는 다시 들을 이유가 되었으면 한다. 같은 아리아를 수십 번 들은 사람과 오늘 처음 들은 사람이, 이 책 한 권을 사이에 두고 같은 자리에 설 수 있다면 좋겠다.</p>
+          <p>이 책을 읽고 나서 실제로 한 편의 공연을 보러 가게 된다면, 그때 이 책은 임무를 다한 셈이다. 무대는 활자로 다 옮겨지지 않는 시간이니까. 다만 어둠이 내려앉고 지휘자가 오케스트라를 향해 두 팔을 드는 그 몇 초, 이 책의 문장 하나가 문득 떠오른다면 더 바랄 것이 없다.</p>
+          <p class="sig"><span>2026년 12월, 과천의 서재에서</span>정형진</p>
+        </div>
+      </details>
+      <p class="peek-foot">여는 글은 여기까지입니다. 이어지는 아홉 개의 장과 부록 세 가지는 책에서 읽으실 수 있습니다.</p>
     </div>
   </section>
 
