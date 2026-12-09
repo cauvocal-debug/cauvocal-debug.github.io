@@ -17,7 +17,9 @@
   const p = new URLSearchParams(location.search);
   const m = parseInt(p.get('m') || '0', 10);
   const z = parseFloat(p.get('z') || '1');
+  const v = p.get('v');
   const f = document.getElementById('f');
+  if (v) { f.src = '../links/?v=' + encodeURIComponent(v); }
   if (z !== 1) { f.style.zoom = z; f.style.height = (844 * z) + 'px'; }
   if (m) { f.style.marginTop = (-m) + 'px'; }
 </script>
