@@ -8,21 +8,21 @@
 <meta name="description" content="합창·오케스트라 지휘자, 베이스 성악가 정형진 · Alex-Zine의 링크 모음 — 홈페이지, 다음 무대, 전자책, 음원, 유튜브, 블로그">
 <meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#100E0D" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://cauvocal-debug.github.io/links/">
+<link rel="canonical" href="https://cauvocal.com/links/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="정형진 · Alex-Zine">
-<meta property="og:url" content="https://cauvocal-debug.github.io/links/">
+<meta property="og:url" content="https://cauvocal.com/links/">
 <meta property="og:title" content="정형진 | Alex-Zine — 링크">
 <meta property="og:description" content="합창·오케스트라 지휘자, 베이스 성악가, Alex-Zine. 무대와 책, 음악으로 이야기를 전합니다.">
-<meta property="og:image" content="https://cauvocal-debug.github.io/links/avatar.jpg">
+<meta property="og:image" content="https://cauvocal.com/links/avatar.jpg">
 <meta property="og:image:width" content="480">
 <meta property="og:image:height" content="480">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="정형진 | Alex-Zine — 링크">
 <meta name="twitter:description" content="합창·오케스트라 지휘자, 베이스 성악가, Alex-Zine. 무대와 책, 음악으로 이야기를 전합니다.">
-<meta name="twitter:image" content="https://cauvocal-debug.github.io/links/avatar.jpg">
+<meta name="twitter:image" content="https://cauvocal.com/links/avatar.jpg">
 
 <link rel="icon" href="avatar.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="avatar.jpg">
@@ -213,6 +213,40 @@ ul.cards{list-style:none; margin:0; padding:0; display:grid; gap:9px}
 .card.lead:hover{background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.05)), var(--wine-deep); border-color:transparent}
 .card.lead:hover .arrow{color:#fff}
 
+/* 음반 타일 */
+.shelf{list-style:none; margin:9px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,3vw,14px)}
+.tile{display:block; min-width:0; text-decoration:none}
+.tile .art{
+  position:relative; display:block; aspect-ratio:1; overflow:hidden; border-radius:2px;
+  background:var(--surface-2);
+  box-shadow:0 1px 2px rgba(60,30,20,.16), 0 10px 22px -16px rgba(60,30,20,.5), 0 0 0 1px var(--line-2);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.tile .art img{width:100%; height:100%; object-fit:cover; transition:transform .3s ease}
+.tile:hover .art{
+  transform:translateY(-2px);
+  box-shadow:0 2px 4px rgba(60,30,20,.2), 0 16px 26px -16px rgba(60,30,20,.55), 0 0 0 1px var(--line);
+}
+.tile:hover .art img{transform:scale(1.03)}
+.tile .art-txt{
+  display:grid; place-items:center; text-align:center; padding:8px;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(214,188,138,.2), transparent 62%),
+    linear-gradient(155deg, var(--wine), var(--wine-deep));
+}
+.tile .art-txt b{
+  font-family:var(--serif-k); font-weight:400; font-style:normal;
+  font-size:clamp(.7rem,3vw,.88rem); line-height:1.45; letter-spacing:.02em; color:var(--gold-2);
+}
+.tile .art-txt b.en{font-family:var(--serif-l); font-style:italic; font-size:clamp(.82rem,3.6vw,1.05rem); line-height:1.22; letter-spacing:.05em}
+.tile .cap{display:block; margin-top:8px; font-size:.75rem; font-weight:600; line-height:1.45; letter-spacing:.005em; color:var(--ink)}
+.tile .cap i{display:block; margin-top:2px; font-style:normal; font-weight:400; font-size:.66rem; line-height:1.45; letter-spacing:.01em; color:var(--ink-3)}
+@media (prefers-reduced-motion: reduce){
+  .tile .art,.tile .art img{transition:none}
+  .tile:hover .art{transform:none}
+  .tile:hover .art img{transform:none}
+}
+
 /* 표지 썸네일이 있는 카드 */
 .card.thumb-card{grid-template-columns:26px minmax(0,1fr) 18px}
 .card .thumb{
@@ -268,7 +302,7 @@ footer{
       <div class="sec-head"><span class="k">홈</span><span class="rule"></span></div>
       <ul class="cards">
         <li>
-          <a class="card lead" href="https://cauvocal-debug.github.io/">
+          <a class="card lead" href="/">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.2 10.6 12 3.4l8.8 7.2"/><path d="M5.2 9.6V20.4h13.6V9.6"/><path d="M9.7 20.4v-5.6h4.6v5.6"/></svg></span>
             <span class="txt">
               <span class="t">공식 홈페이지</span>
@@ -284,7 +318,7 @@ footer{
       <div class="sec-head"><span class="k">무대</span><span class="rule"></span></div>
       <ul class="cards">
         <li>
-          <a class="card" href="https://cauvocal-debug.github.io/#stage">
+          <a class="card" href="/#stage">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.4l2.5 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.8l-5.2 2.8 1.1-5.9L3.6 9.6l5.9-.8z"/></svg></span>
             <span class="txt">
               <span class="t">다음 무대 · 〈Paris Noël〉<span class="chip">송년 디너</span></span>
@@ -300,7 +334,7 @@ footer{
       <div class="sec-head"><span class="k">책</span><span class="rule"></span></div>
       <ul class="cards">
         <li>
-          <a class="card thumb-card" href="https://cauvocal-debug.github.io/two-lights/">
+          <a class="card thumb-card" href="/two-lights/">
             <img class="thumb" src="../assets/two-lights-cover.jpg" width="26" height="38" alt="" loading="lazy">
             <span class="txt">
               <span class="t">《땅 끝의 두 빛》</span>
@@ -310,7 +344,7 @@ footer{
           </a>
         </li>
         <li>
-          <a class="card thumb-card" href="https://cauvocal-debug.github.io/two-languages/">
+          <a class="card thumb-card" href="/two-languages/">
             <img class="thumb" src="../assets/stage-two-languages-cover.jpg" width="26" height="38" alt="" loading="lazy">
             <span class="txt">
               <span class="t">《무대의 두 언어》</span>
@@ -320,7 +354,7 @@ footer{
           </a>
         </li>
         <li>
-          <a class="card thumb-card" href="https://cauvocal-debug.github.io/books/after-the-applause.pdf">
+          <a class="card thumb-card" href="/books/after-the-applause.pdf">
             <img class="thumb" src="../assets/after-the-applause-cover.jpg" width="26" height="38" alt="" loading="lazy">
             <span class="txt">
               <span class="t">무료 에세이집 《박수가 그친 뒤》</span>
@@ -333,18 +367,117 @@ footer{
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="k">음악</span><span class="rule"></span></div>
+      <div class="sec-head"><span class="k">음반</span><span class="rule"></span></div>
       <ul class="cards">
         <li>
           <a class="card" href="https://lnkpie.com/@alexzine">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.6V6.2l9.4-1.9v11.3"/><circle cx="6.4" cy="17.8" r="2.6"/><circle cx="15.8" cy="15.6" r="2.6"/></svg></span>
             <span class="txt">
-              <span class="t">음원 스트리밍 모음</span>
-              <span class="s">Spotify · Apple Music · FLO · YouTube</span>
+              <span class="t">링크파이 · @alexzine</span>
+              <span class="s">전체 음반과 스트리밍 링크를 한곳에</span>
             </span>
             <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
           </a>
         </li>
+      </ul>
+
+      <ul class="shelf" aria-label="음반 목록">
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/----2">
+            <span class="art art-txt" aria-hidden="true"><b>새 하늘과<br>새 땅</b></span>
+            <span class="cap">《새 하늘과 새 땅》<i>싱글 · 2026.08</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/puzzle">
+            <span class="art art-txt" aria-hidden="true"><b class="en">Puzzle</b></span>
+            <span class="cap">《Puzzle》<i>싱글</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/paper-universe">
+            <span class="art"><img src="../images/cover-paper-universe.jpg" alt="《Paper Universe》 앨범 커버" loading="lazy"></span>
+            <span class="cap">《Paper Universe》<i>정규 · 10곡 · 2026.07</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/still-i-will-praise">
+            <span class="art art-txt" aria-hidden="true"><b class="en">STILL,<br>I WILL<br>PRAISE</b></span>
+            <span class="cap">《STILL, I WILL PRAISE》<i>싱글</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/-----ost-fan-made-track">
+            <span class="art art-txt" aria-hidden="true"><b>무가치함<br>OST</b></span>
+            <span class="cap">《모두가 자신의 무가치함과 싸우고 있다》<i>OST · 9곡</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/spring-overture">
+            <span class="art art-txt" aria-hidden="true"><b class="en">SPRING<br>OVERTURE</b></span>
+            <span class="cap">《SPRING OVERTURE》<i>2곡</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/time--space">
+            <span class="art"><img src="../images/cover-timespace.jpg" alt="《TIME &amp; SPACE》 앨범 커버" loading="lazy"></span>
+            <span class="cap">《TIME &amp; SPACE》<i>정규 · 16곡</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/------">
+            <span class="art"><img src="../images/cover-cafe.jpg" alt="《카페, 요가, 필라테스》 앨범 커버" loading="lazy"></span>
+            <span class="cap">《카페 · 요가 · 필라테스》<i>매장 음악모음 · 16곡</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/ithacaeffect/serendipity--">
+            <span class="art"><img src="../images/cover-serendipity.jpg" alt="《SERENDIPITY》 앨범 커버" loading="lazy"></span>
+            <span class="cap">《SERENDIPITY》<i>ITHACA EFFECT · 10곡</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/ithacaeffect/urquinaona-11">
+            <span class="art"><img src="../images/cover-urquinaona.jpg" alt="《URQUINAONA 11》 앨범 커버" loading="lazy"></span>
+            <span class="cap">《URQUINAONA 11》<i>ITHACA EFFECT · 13곡</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/ithacaeffect/404-dream-not-found">
+            <span class="art art-txt" aria-hidden="true"><b class="en">404<br>DREAM<br>NOT FOUND</b></span>
+            <span class="cap">《404 Dream Not Found》<i>ITHACA EFFECT · 13곡</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/vanishingpoint3/rainy-latte-1">
+            <span class="art art-txt" aria-hidden="true"><b class="en">Rainy<br>Latte 1</b></span>
+            <span class="cap">《Rainy Latte 1》<i>Vanishing Point · 13곡</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/endless-story-blue-hour-project-1st">
+            <span class="art art-txt" aria-hidden="true"><b class="en">ENDLESS<br>STORY</b></span>
+            <span class="cap">《ENDLESS STORY》<i>Blue Hour Project 1st · 9곡</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/el-viaje">
+            <span class="art art-txt" aria-hidden="true"><b class="en">EL VIAJE</b></span>
+            <span class="cap">《EL VIAJE》<i>9곡</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/---">
+            <span class="art art-txt" aria-hidden="true"><b>나의 나<br>된 것은</b></span>
+            <span class="cap">《나의 나 된 것은》<i>6곡</i></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><span class="k">음악</span><span class="rule"></span></div>
+      <ul class="cards">
         <li>
           <a class="card" href="https://www.youtube.com/@Alex-Zine">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.4" y="5.2" width="19.2" height="13.6" rx="4.2"/><path class="fill" d="M9.9 7.7 17 12l-7.1 4.3z"/></svg></span>
@@ -423,6 +556,16 @@ footer{
             <span class="txt">
               <span class="t">인스타그램</span>
               <span class="s">@cauvocal</span>
+            </span>
+            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://www.instagram.com/ithaca_effect/">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.1" cy="6.9" r="1.1"/></svg></span>
+            <span class="txt">
+              <span class="t">인스타그램 · 음악</span>
+              <span class="s">@ithaca_effect</span>
             </span>
             <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
           </a>
