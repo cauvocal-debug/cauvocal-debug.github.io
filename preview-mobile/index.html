@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>mobile preview</title>
+<style>
+  html,body{margin:0;background:#fff;font-family:sans-serif}
+  #f{width:390px;height:844px;border:0;display:block;margin:0 auto}
+</style>
+</head>
+<body>
+<iframe id="f" src="../links/" title="links preview"></iframe>
+<script>
+  const p = new URLSearchParams(location.search);
+  const y = parseInt(p.get('s') || '0', 10);
+  const f = document.getElementById('f');
+  f.addEventListener('load', function(){ if (y) f.contentWindow.scrollTo(0, y); });
+</script>
+</body>
+</html>
