@@ -15,7 +15,9 @@
 <script>
   const p = new URLSearchParams(location.search);
   const y = parseInt(p.get('s') || '0', 10);
+  const z = parseFloat(p.get('z') || '1');
   const f = document.getElementById('f');
+  if (z !== 1) { f.style.zoom = z; f.style.height = (844 * z) + 'px'; }
   f.addEventListener('load', function(){ if (y) f.contentWindow.scrollTo(0, y); });
 </script>
 </body>
