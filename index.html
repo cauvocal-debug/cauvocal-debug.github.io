@@ -266,6 +266,17 @@ section{padding-block:clamp(8px,2vw,16px) clamp(46px,8vw,80px); scroll-margin-to
 .shows .role{display:block; font-size:.66rem; letter-spacing:.14em; color:var(--gold); text-transform:uppercase; margin-top:7px; opacity:.9}
 .stage-photo img{width:100%; aspect-ratio:5/4; object-fit:cover; object-position:50% 40%; border:1px solid var(--line)}
 
+/* ── 다음 일정 (방송·무대) ────────────────────────────── */
+.next-show{
+  margin-bottom:clamp(24px,4vw,34px);
+  padding:clamp(14px,2.4vw,18px) clamp(16px,2.8vw,24px) clamp(8px,1.6vw,12px);
+  background:var(--surface); border:1px solid var(--line); border-left:2px solid var(--gold);
+}
+.next-show .list-label{padding-bottom:9px; border-bottom:1px solid var(--line-2); margin-bottom:0}
+.next-show .shows li{grid-template-columns:78px minmax(0,1fr); padding:13px 0; border-bottom:0}
+.next-show .shows li + li{border-top:1px solid var(--line-2)}
+.next-show .shows .t{font-size:1.02rem}
+
 
 
 /* ── 탭 ───────────────────────────────────────────────── */
@@ -583,6 +594,20 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
         </div>
       </div>
 
+      <div class="next-show">
+        <p class="list-label">다음 일정 · Upcoming Broadcast</p>
+        <ul class="shows">
+          <li>
+            <span class="d">12.22<small>TUE 14:05</small></span>
+            <span>
+              <span class="t">CBS JOY4U 《박요한의 가스펠아워》 생방송 출연</span>
+              <span class="m">14:05–16:00 생방송 · 목동 CBS 방송국<span style="display:block">보이는 라디오(유튜브 조이포유) · 표준FM 일부 지역 동시 송출</span></span>
+              <span class="role">라디오 출연</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
       <div class="stage-grid">
         <div>
           <p class="list-label">최근 무대</p>
@@ -789,6 +814,27 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
             </a>
           </li>
           <li>
+            <a href="https://www.instagram.com/cauvocal/" target="_blank" rel="noopener">
+              <span class="k">Instagram</span>
+              <span class="n">@cauvocal <span>무대·일상</span></span>
+              <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@cauvocal" target="_blank" rel="noopener">
+              <span class="k">TikTok</span>
+              <span class="n">@cauvocal <span>짧은 음악 영상</span></span>
+              <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/cauvocal" target="_blank" rel="noopener">
+              <span class="k">Facebook</span>
+              <span class="n">정형진 <span>@cauvocal</span></span>
+              <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </li>
+          <li>
             <a href="https://ithaca-archive.tistory.com/" target="_blank" rel="noopener">
               <span class="k">Tistory</span>
               <span class="n">이타카 아카이브 <span>공연장과 여행 기록</span></span>
@@ -869,7 +915,7 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
         <span class="sec-num">Ⅴ</span>
         <div>
           <h2 class="sec-title">출간 도서</h2>
-          <p class="sec-label">Three Books · 《무대의 두 언어》 · 《땅 끝의 두 빛》 · 《태양과 비의 시편》</p>
+          <p class="sec-label">Four Books · 《무대의 두 언어》 · 《땅 끝의 두 빛》 · 《태양과 비의 시편》 · 《지휘자 몰래 보는 합창 생존 백서》</p>
         </div>
         <span class="sec-rule" aria-hidden="true"></span>
       </div>
@@ -1195,6 +1241,116 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
         </div>
       </details>
       <p class="peek-foot">여는 글은 여기까지입니다. 스무 편의 시와 해설, 두 시인의 연대기, 내지 미리보기와 역자 소개는 <a href="psalms-of-sun-and-rain/" style="color:var(--gold); border-bottom:1px solid var(--line)">《태양과 비의 시편》 책 소개</a>에서 이어집니다.</p>
+
+      <div class="book-sep">
+        <span class="k">4권</span>
+        <span class="t">합창 실용서 · 성가대와 아마추어 합창</span>
+        <span class="r" aria-hidden="true"></span>
+        <span class="k">2026. 12</span>
+      </div>
+
+      <div class="book">
+        <figure class="book-cover">
+          <img src="assets/choir-survival-cover.jpg" width="900" height="1276" alt="전자책 《지휘자 몰래 보는 합창 생존 백서 — 오늘도 옆 사람 눈치 보며 부르셨나요?》 표지">
+        </figure>
+
+        <div class="book-body">
+          <p class="book-kicker">2026 · 성가대·아마추어 합창 발성 실용서</p>
+          <h3 class="book-title">지휘자 몰래 보는 합창 생존 백서</h3>
+          <p class="book-sub">오늘도 옆 사람 눈치 보며 부르셨나요?</p>
+          <p class="book-byline">정형진 (Alex-Zine) 지음 · A5 56쪽</p>
+          <p class="book-lead">
+            “배에 힘을 주라는데 배가 아파요.” “고음만 나오면 목이 잠겨요.” “제 소리만 들린대요.”
+            연습이 끝나고 악보를 접을 무렵이면 지휘대 아래로 단원들이 하나둘 모여듭니다.
+            이 책은 성악을 전공한 사람을 위한 발성 책이 아니라, 주일 아침을 위해 토요일 저녁에 악보를 펴는 사람들을 위해 썼습니다.
+          </p>
+          <p class="book-lead">
+            “머리로 소리를 띄워라” 대신 손을 어디에 대고 무엇이 움직이는지를, “배에 힘을 줘라” 대신 어느 순간에
+            어느 방향으로 버티는지를 이야기합니다. 각 강은 연습실에서 흔히 겪는 오해로 시작해 몸과 소리의 원리를
+            풀어 내고, 1분에서 3분 사이에 따라 할 수 있는 연습과 합창단·성가대 자리에서 바로 쓰는 법으로 끝납니다.
+          </p>
+          <blockquote class="book-quote">
+            몸이 먼저 알아야 귀가 따라옵니다.
+            <cite>「여는 글 · 지휘대에서 가장 많이 받는 질문」에서</cite>
+          </blockquote>
+          <ul class="book-meta">
+            <li><b>4부 12강</b>부록 Q&amp;A</li>
+            <li><b>A5 · 56쪽</b>전자책</li>
+            <li><b>9,900원</b>유페이퍼 정가</li>
+            <li><b>2026.12</b>출간 예정</li>
+          </ul>
+          <div class="book-cta">
+            <a class="btn" href="https://alexzine.upaper.kr" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              유페이퍼 작가 서재 바로가기
+            </a>
+            <span class="soon">유페이퍼 · 크몽 <b>출간 접수 중</b></span>
+          </div>
+          <p class="buy-note">
+            유페이퍼에서 <b>9,900원</b>, 크몽에서 <b>12,000원</b>으로 출간을 접수한 전자책입니다.
+            심사를 거쳐 <b>12월 말</b> 출간을 목표로 합니다.
+            이 페이지에서는 책 전체를 내려받을 수 없고, 아래에 차례와 여는 글까지만 맛보기로 실었습니다.
+          </p>
+        </div>
+      </div>
+
+      <p class="list-label" style="margin-top:clamp(28px,4.6vw,40px)">차례 · 네 부, 열두 강</p>
+      <ul class="toc toc-2">
+        <li>
+          <div class="p"><span class="r">Ⅰ</span><span class="pt">무너지지 않는 호흡과 자세</span></div>
+          <span class="thesis">소리는 목에서 시작되지 않습니다. 몸이 세워지고 숨이 배분될 때 목은 비로소 제 일을 합니다</span>
+          <ul class="chs">
+            <li><span class="cn">1</span><span>배로 숨 쉬라는 말, 대체 무슨 뜻일까</span></li>
+            <li><span class="cn">2</span><span>악보 들고 서는 1시간, 목이 안 쉬는 자세 세팅</span></li>
+            <li><span class="cn">3</span><span>숨이 딸려 마지막 마디가 무너질 때 쓰는 3초 호흡 팁</span></li>
+          </ul>
+        </li>
+        <li>
+          <div class="p"><span class="r">Ⅱ</span><span class="pt">내 소리를 키우고 다듬는 발성</span></div>
+          <span class="thesis">목을 조이는 대신 공간을 열고, 힘을 빼는 대신 균형을 잡습니다</span>
+          <ul class="chs">
+            <li><span class="cn">4</span><span>목에 힘 빼고 공명 열기 — 하품과 콧노래의 원리</span></li>
+            <li><span class="cn">5</span><span>고음만 나오면 턱이 들리고 목이 조이는 이유</span></li>
+            <li><span class="cn">6</span><span>파트별 고민 해결 — 소프라노·알토·테너·베이스</span></li>
+          </ul>
+        </li>
+        <li>
+          <div class="p"><span class="r">Ⅲ</span><span class="pt">합창과 성가대에서 빛나는 소리</span></div>
+          <span class="thesis">혼자 잘 부르는 것과 함께 잘 부르는 것은 다른 기술입니다</span>
+          <ul class="chs">
+            <li><span class="cn">7</span><span>내 소리만 튀지 않고 옆 사람과 섞이는 블렌딩 법칙</span></li>
+            <li><span class="cn">8</span><span>가사가 또렷하게 들리는 한국어 자음·모음 처리</span></li>
+            <li><span class="cn">9</span><span>지휘자의 손끝과 눈빛을 읽는 요령</span></li>
+          </ul>
+        </li>
+        <li>
+          <div class="p"><span class="r">Ⅳ</span><span class="pt">오래 노래하기 위한 루틴과 목 관리</span></div>
+          <span class="thesis">잘 부르는 것보다 오래, 꾸준히 부르는 것이 성가대의 실력입니다</span>
+          <ul class="chs">
+            <li><span class="cn">10</span><span>연습실 가기 전 5분, 차 안에서 끝내는 워밍업</span></li>
+            <li><span class="cn">11</span><span>감기·미세먼지·컨디션 난조에서 무대를 버티는 법</span></li>
+            <li><span class="cn">12</span><span>한 곡을 완성하는 4주 연습 달력</span></li>
+          </ul>
+        </li>
+      </ul>
+      <p class="works"><span class="k">함께 실린 것</span>여는 글 「지휘대에서 가장 많이 받는 질문」 · 급할 때 찾아 읽는 길잡이 · 3주 따라 하기 표 · 부록 「지휘자가 꼽은 자주 묻는 질문」</p>
+
+      <details class="peek">
+        <summary>
+          <span class="k">여는 글 맛보기</span>
+          <span class="t">「지휘대에서 가장 많이 받는 질문」</span>
+          <svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M1.5 7h11"/></svg>
+        </summary>
+        <div class="peek-body">
+          <p class="lead">연습이 끝나고 악보를 접을 무렵, 단원들이 지휘대 아래로 하나둘 모여듭니다. 그때 가장 자주 나오는 말은 생각보다 거창하지 않습니다. “선생님, 배에 힘을 주라는데 배가 아파요.” “고음만 나오면 목이 잠겨요.” “제 소리가 안 들린대요. 그런데 또 어떤 날은 제 소리만 들린대요.” “마지막 마디에서 숨이 딸려서 늘 무너져요.”</p>
+          <p>성악을 전공한 사람을 위한 발성 책은 서점에 얼마든지 있습니다. 그런데 주일 아침 예배를 위해 토요일 저녁에 악보를 펴고, 수요일 저녁 퇴근 후 연습실로 달려오는 분들을 위한 책은 그리 많지 않습니다. 이 책은 그 자리를 위해 썼습니다. 하루 한 시간을 낼 수 없는 사람, 전공자가 아니어서 “성대를 닫는다” 같은 말이 어렵게 느껴지는 사람, 그래도 다음 주일에는 지금보다 조금 더 편안하게 노래하고 싶은 사람 말입니다.</p>
+          <p>발성이란 결국 무엇일까요. 마이크 없이, 육성으로 공간을 울려 소리를 멀리 보내는 기술입니다. 악기를 새로 사는 것이 아니라 내 몸이라는 악기를 증폭시키는 일입니다. 솔리스트의 발성과 합창의 발성은 기본 원리가 같습니다. 다만 솔리스트가 자기 소리를 가장 아름답게 만드는 데 목적이 있다면, 합창은 백 명이 모여도 한 사람이 노래하는 것처럼 들리도록 소리를 맞추는 데 목적이 있습니다. 그래서 합창 발성은 혼자 잘 부르는 기술보다, 함께 잘 울리는 기술에 가깝습니다.</p>
+          <p>저는 지휘자로 단원들을 마주하면서 늘 같은 것을 봅니다. 소리가 안 되는 이유의 절반은 목이 아니라 몸의 정렬과 호흡의 배분에 있고, 나머지 절반의 상당 부분은 지금 자기 몸에서 무슨 일이 일어나는지 모르기 때문에 생깁니다. 그래서 이 책에서는 추상적인 표현을 되도록 쓰지 않으려 합니다. “머리로 소리를 띄워라” 대신 손을 어디에 대고 무엇이 움직이는지, “배에 힘을 줘라” 대신 어느 순간에 어느 방향으로 버티는지를 이야기합니다.</p>
+          <p>각 강은 같은 순서로 흘러갑니다. 먼저 연습실에서 흔히 겪는 상황과 오해를 짚고, 그다음 그 바탕에 있는 몸과 소리의 원리를 비유로 풀어 냅니다. 그리고 실제로 1분에서 3분 사이에 따라 할 수 있는 연습을 제시합니다. 마지막으로 그 감각을 합창단·성가대 자리와 연습에 어떻게 옮길지 정리합니다. 읽기만 하고 덮으면 남는 것이 없습니다. 책을 옆에 두고, 한 강을 읽은 그날 연습실에서 딱 하나만 해 보십시오.</p>
+          <p class="sig"><span>2026년 12월, 과천의 서재에서</span>정형진</p>
+        </div>
+      </details>
+      <p class="peek-foot">여는 글은 여기까지입니다. 열두 강의 연습과 체크포인트, 부록의 질문 열두 가지는 책에서 읽으실 수 있습니다.</p>
     </div>
   </section>
 
