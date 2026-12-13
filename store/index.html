@@ -53,7 +53,7 @@ body{
   font-family:var(--sans); font-size:16px; line-height:1.65;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
-img{max-width:100%; display:block}
+img{max-width:100%; height:auto; display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif); font-weight:500; letter-spacing:-.015em; margin:0}
 p{margin:0}
@@ -95,8 +95,8 @@ p{margin:0}
 .hero h1 em{font-style:italic; color:var(--gold-d)}
 .hero .lede{max-width:47ch; margin-top:18px; color:var(--soft); font-size:clamp(15px,1.6vw,17.5px); font-weight:300}
 .price-row{display:flex; align-items:baseline; gap:12px; margin-top:26px}
-.price{font-family:var(--serif); font-size:40px; line-height:1}
-.price-was{color:var(--mute); font-size:17px; text-decoration:line-through}
+.price{font-family:var(--sans); font-weight:600; font-size:38px; line-height:1; letter-spacing:-.01em; font-variant-numeric:lining-nums}
+.price-was{color:var(--mute); font-family:var(--sans); font-size:16px; text-decoration:line-through}
 .price-tag{font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-d);
   border:1px solid rgba(178,143,86,.5); border-radius:99px; padding:4px 10px; background:rgba(255,255,255,.6)}
 .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
@@ -117,18 +117,10 @@ p{margin:0}
 .hero-facts svg{width:14px; height:14px; color:var(--sage-d)}
 
 .hero-art{position:relative}
-.hero-art img{border-radius:6px; box-shadow:0 30px 60px -30px rgba(70,45,25,.45), 0 2px 6px rgba(70,45,25,.08)}
-.art-badge{
-  position:absolute; left:-14px; bottom:22px; background:rgba(255,253,249,.94);
-  border:1px solid var(--line); border-radius:12px; padding:12px 16px;
-  box-shadow:0 14px 30px -20px rgba(70,45,25,.5); backdrop-filter:blur(6px);
-}
-.art-badge b{display:block; font-family:var(--serif); font-size:20px; line-height:1.1}
-.art-badge span{font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--mute)}
+.hero-art img{width:100%; border-radius:6px; border:1px solid rgba(178,143,86,.28); box-shadow:0 30px 60px -30px rgba(70,45,25,.45), 0 2px 6px rgba(70,45,25,.08)}
 @media (max-width:860px){
   .hero-in{grid-template-columns:1fr; gap:30px}
-  .hero-art{order:-1; max-width:400px}
-  .art-badge{left:auto; right:-6px; bottom:-14px}
+  .hero-art{order:-1; max-width:300px; margin:0 auto}
 }
 
 /* ── trust strip ─────────────────────────────── */
@@ -222,6 +214,8 @@ section{scroll-margin-top:72px}
 .tl tbody tr:hover{background:#FEFAF5}
 .tl .num{color:var(--mute); font-variant-numeric:tabular-nums; width:44px}
 .tl .t{font-weight:500; color:var(--ink); white-space:nowrap}
+.tl .t > span{display:inline-block; vertical-align:middle}
+.tl-play{margin-left:8px; vertical-align:middle}
 .tl .m{color:var(--soft); font-size:13.5px}
 .tl .c{color:var(--mute); font-size:12.5px; white-space:nowrap}
 .tl .d{text-align:right; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap}
@@ -229,14 +223,18 @@ section{scroll-margin-top:72px}
 .tl tr[hidden]{display:none}
 .tl-play{
   border:1px solid var(--line); background:#fff; color:var(--gold-d); border-radius:99px;
-  font-size:11px; padding:3px 9px; cursor:pointer; font-family:var(--sans);
+  width:24px; height:24px; padding:0; cursor:pointer; display:inline-grid; place-items:center;
 }
+.tl-play svg{width:11px; height:11px; margin-left:1px}
 .tl-play:hover{border-color:var(--gold); background:#FEF8F0}
+.tl-play:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
 @media (max-width:760px){
-  .tl .m{display:none}
-  .tl .b{display:none}
-  .tl thead th.mh,.tl thead th.bh{display:none}
-  .tl td,.tl thead th{padding-left:10px; padding-right:10px}
+  .tl{overflow-x:auto}
+  .tl table{min-width:0}
+  .tl .m,.tl .b,.tl .c{display:none}
+  .tl thead th.mh,.tl thead th.bh,.tl thead th.uh{display:none}
+  .tl td,.tl thead th{padding-left:10px; padding-right:10px; font-size:13.5px}
+  .tl .num{width:34px}
   .tl .t{white-space:normal}
 }
 .tl-foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:14px; font-size:12.5px; color:var(--mute)}
@@ -250,7 +248,7 @@ section{scroll-margin-top:72px}
 .buy-l{padding:clamp(24px,4vw,40px)}
 .buy-r{padding:clamp(24px,4vw,40px); background:linear-gradient(180deg,#FDF7EE,#FBF0E3); border-left:1px solid var(--line)}
 .buy h2{font-size:clamp(26px,3.4vw,34px); line-height:1.16}
-.buy .price{font-size:52px}
+.buy .price{font-size:48px}
 .buy-note{font-size:13px; color:var(--mute); margin-top:10px}
 .buy-actions{display:flex; flex-direction:column; gap:10px; margin-top:22px}
 .btn-soon{background:#EFE4D3; color:#8B7454; cursor:default; border:1px dashed #D9C4A6}
@@ -311,10 +309,11 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
   <div class="wrap nav-in">
     <a class="brand" href="https://cauvocal.com/">ALEX-ZINE<span>Conductor · Bass</span></a>
     <nav class="nav-links" aria-label="Site">
+      <a class="on" href="/store/" aria-current="page">Store</a>
       <a href="#listen">Listen</a>
       <a class="hide-s" href="#tracks">Tracks</a>
       <a href="#license">License</a>
-      <a class="on" href="/pitch/">Pitch tool</a>
+      <a class="hide-s" href="/pitch/">Pitch tool</a>
       <a class="hide-s" href="/links/">Links</a>
     </nav>
   </div>
@@ -357,7 +356,6 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
 
     <div class="hero-art">
       <img src="cover-global-bgm.jpg" width="900" height="900" alt="Alex-Zine Royalty-Free BGM Pack cover — 20 tracks, 63 minutes" fetchpriority="high">
-      <div class="art-badge"><b>20 tracks</b><span>63 minutes · 320 kbps</span></div>
     </div>
   </div>
 </section>
@@ -537,21 +535,21 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
             <th scope="col" class="mh">Mood</th>
             <th scope="col" class="bh">BPM</th>
             <th scope="col" style="text-align:right">Length</th>
-            <th scope="col">Use</th>
+            <th scope="col" class="uh">Use</th>
           </tr>
         </thead>
         <tbody>
           <tr data-cat="Cafe">
             <td class="num">01</td>
-            <td class="t">Pg. de Gracia</td>
+            <td class="t"><span>Pg. de Gracia</span><button class="tl-play" type="button" data-preview="1" aria-label="Play the preview of Pg. de Gracia"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.2v11.6L17.6 12z"/></svg></button></td>
             <td class="m">Bright city stroll, buoyant piano</td>
             <td class="b">99</td>
             <td class="d">2:58</td>
-            <td class="c">Café &amp; shop <button class="tl-play" type="button" data-preview="1" aria-label="Play the preview of Pg. de Gracia">▶</button></td>
+            <td class="c">Café &amp; shop</td>
           </tr>
           <tr data-cat="Cafe">
             <td class="num">02</td>
-            <td class="t">Urquinaona 11</td>
+            <td class="t"><span>Urquinaona 11</span></td>
             <td class="m">Warm afternoon piano</td>
             <td class="b">66</td>
             <td class="d">3:27</td>
@@ -559,7 +557,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Cafe">
             <td class="num">03</td>
-            <td class="t">Hostafrancs</td>
+            <td class="t"><span>Hostafrancs</span></td>
             <td class="m">Quiet warmth of a side street</td>
             <td class="b">66</td>
             <td class="d">3:06</td>
@@ -567,15 +565,15 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Cafe">
             <td class="num">04</td>
-            <td class="t">Lilac Afternoon</td>
+            <td class="t"><span>Lilac Afternoon</span><button class="tl-play" type="button" data-preview="4" aria-label="Play the preview of Lilac Afternoon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.2v11.6L17.6 12z"/></svg></button></td>
             <td class="m">Spring air, tender melody</td>
             <td class="b">129</td>
             <td class="d">2:57</td>
-            <td class="c">Café &amp; shop <button class="tl-play" type="button" data-preview="4" aria-label="Play the preview of Lilac Afternoon">▶</button></td>
+            <td class="c">Café &amp; shop</td>
           </tr>
           <tr data-cat="Cafe">
             <td class="num">05</td>
-            <td class="t">Sunlight on My Shoulder</td>
+            <td class="t"><span>Sunlight on My Shoulder</span></td>
             <td class="m">Gentle warmth, short intro</td>
             <td class="b">66</td>
             <td class="d">1:53</td>
@@ -583,7 +581,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Cafe">
             <td class="num">06</td>
-            <td class="t">Diary in Feeling</td>
+            <td class="t"><span>Diary in Feeling</span></td>
             <td class="m">Quiet reflection, soft piano</td>
             <td class="b">108</td>
             <td class="d">3:04</td>
@@ -591,7 +589,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Cafe">
             <td class="num">07</td>
-            <td class="t">Calm Order</td>
+            <td class="t"><span>Calm Order</span></td>
             <td class="m">Minimal, composed piano</td>
             <td class="b">129</td>
             <td class="d">3:19</td>
@@ -599,7 +597,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Yoga">
             <td class="num">08</td>
-            <td class="t">Where the Breath Rests</td>
+            <td class="t"><span>Where the Breath Rests</span></td>
             <td class="m">Slow breath, meditation</td>
             <td class="b">117</td>
             <td class="d">3:23</td>
@@ -607,15 +605,15 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Yoga">
             <td class="num">09</td>
-            <td class="t">Walk on Clouds</td>
+            <td class="t"><span>Walk on Clouds</span><button class="tl-play" type="button" data-preview="9" aria-label="Play the preview of Walk on Clouds"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.2v11.6L17.6 12z"/></svg></button></td>
             <td class="m">Weightless, healing</td>
             <td class="b">112</td>
             <td class="d">2:44</td>
-            <td class="c">Yoga &amp; healing <button class="tl-play" type="button" data-preview="9" aria-label="Play the preview of Walk on Clouds">▶</button></td>
+            <td class="c">Yoga &amp; healing</td>
           </tr>
           <tr data-cat="Yoga">
             <td class="num">10</td>
-            <td class="t">Breaking Sunlight</td>
+            <td class="t"><span>Breaking Sunlight</span></td>
             <td class="m">Warm expansion, yoga flow</td>
             <td class="b">129</td>
             <td class="d">3:38</td>
@@ -623,7 +621,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Yoga">
             <td class="num">11</td>
-            <td class="t">Faint Longing</td>
+            <td class="t"><span>Faint Longing</span></td>
             <td class="m">Still longing, first light</td>
             <td class="b">108</td>
             <td class="d">2:49</td>
@@ -631,7 +629,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Yoga">
             <td class="num">12</td>
-            <td class="t">Poet's Confession</td>
+            <td class="t"><span>Poet's Confession</span></td>
             <td class="m">Deep stillness, long lines</td>
             <td class="b">117</td>
             <td class="d">4:27</td>
@@ -639,7 +637,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Yoga">
             <td class="num">13</td>
-            <td class="t">Sagrada Familia</td>
+            <td class="t"><span>Sagrada Familia</span></td>
             <td class="m">Sacred resonance, spacious</td>
             <td class="b">99</td>
             <td class="d">3:48</td>
@@ -647,7 +645,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Yoga">
             <td class="num">14</td>
-            <td class="t">Montserrat</td>
+            <td class="t"><span>Montserrat</span></td>
             <td class="m">Calm of the mountain</td>
             <td class="b">99</td>
             <td class="d">3:43</td>
@@ -655,7 +653,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Vlog">
             <td class="num">15</td>
-            <td class="t">Garden of Stars</td>
+            <td class="t"><span>Garden of Stars</span></td>
             <td class="m">Dreamy, emotive vlog</td>
             <td class="b">74</td>
             <td class="d">3:09</td>
@@ -663,15 +661,15 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Vlog">
             <td class="num">16</td>
-            <td class="t">Waiting for the First Train</td>
+            <td class="t"><span>Waiting for the First Train</span><button class="tl-play" type="button" data-preview="16" aria-label="Play the preview of Waiting for the First Train"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.2v11.6L17.6 12z"/></svg></button></td>
             <td class="m">Dawn, cinematic</td>
             <td class="b">76</td>
             <td class="d">2:58</td>
-            <td class="c">Vlog &amp; film <button class="tl-play" type="button" data-preview="16" aria-label="Play the preview of Waiting for the First Train">▶</button></td>
+            <td class="c">Vlog &amp; film</td>
           </tr>
           <tr data-cat="Vlog">
             <td class="num">17</td>
-            <td class="t">Wind at the Window</td>
+            <td class="t"><span>Wind at the Window</span></td>
             <td class="m">Quiet storytelling, documentary</td>
             <td class="b">81</td>
             <td class="d">2:48</td>
@@ -679,7 +677,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Vlog">
             <td class="num">18</td>
-            <td class="t">Tinted by You</td>
+            <td class="t"><span>Tinted by You</span></td>
             <td class="m">Short emotional beat, reels</td>
             <td class="b">108</td>
             <td class="d">1:49</td>
@@ -687,7 +685,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Vlog">
             <td class="num">19</td>
-            <td class="t">The Forgotten Letter</td>
+            <td class="t"><span>The Forgotten Letter</span></td>
             <td class="m">Memory, dramatic</td>
             <td class="b">68</td>
             <td class="d">3:43</td>
@@ -695,7 +693,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
           </tr>
           <tr data-cat="Vlog">
             <td class="num">20</td>
-            <td class="t">Last Goodbye</td>
+            <td class="t"><span>Last Goodbye</span></td>
             <td class="m">Afterglow, ending</td>
             <td class="b">81</td>
             <td class="d">3:12</td>
