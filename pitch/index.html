@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Choir &amp; Vocal Pitch Pipe, Metronome &amp; Breath Timer — Alex-Zine</title>
+<meta name="description" content="A free pitch pipe for choir and vocal practice, with a metronome and a breath timer. Twelve chromatic tones from C3 to C5, straight in your browser. No sign-up, no downloads.">
+<meta name="theme-color" content="#FCF7F0">
+<link rel="canonical" href="https://cauvocal.com/pitch/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alex-Zine">
+<meta property="og:url" content="https://cauvocal.com/pitch/">
+<meta property="og:title" content="Choir &amp; Vocal Pitch Pipe — Alex-Zine">
+<meta property="og:description" content="Pitch pipe, metronome and breath timer for singers and choirs. Free, in your browser, no sign-up.">
+<meta property="og:image" content="https://cauvocal.com/store/cover-global-bgm.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FCF7F0'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%232B211A' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500;600&display=swap">
+
+<style>
+:root{
+  --bg:#FCF7F0; --bg-2:#F8EEE2; --card:#FFFFFF;
+  --ink:#2B211A; --soft:#6E5C4B; --mute:#9A8875;
+  --line:#EADCC9; --line-2:#F3E8D9;
+  --gold:#B28F56; --gold-d:#8E6C38;
+  --sage:#7E9174; --sage-d:#5F7157;
+  --wine:#7B3A45;
+  --serif:"Bodoni Moda",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --wrap:1060px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:16px;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,34px)}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+
+.nav{position:sticky;top:0;z-index:30;background:rgba(252,247,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-family:var(--serif);font-size:18px;letter-spacing:.06em;text-decoration:none}
+.nav-links{display:flex;gap:clamp(10px,2vw,22px);font-size:13px;color:var(--soft)}
+.nav-links a{text-decoration:none;border-bottom:1px solid transparent;padding:5px 0}
+.nav-links a:hover{color:var(--ink);border-color:var(--gold)}
+.nav-links a.on{color:var(--ink);border-color:var(--gold)}
+@media (max-width:560px){ .nav-links a.hide-s{display:none} }
+
+header.head{
+  background:radial-gradient(700px 380px at 92% -20%, #FDE6CF 0%, rgba(253,230,207,0) 60%),
+             linear-gradient(180deg,#FEFBF6,#FBF3E9);
+  border-bottom:1px solid var(--line-2);
+  padding:clamp(30px,5vw,58px) 0 clamp(26px,4vw,44px);
+}
+header.head h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;margin-top:12px}
+header.head p.lede{margin-top:14px;color:var(--soft);max-width:58ch;font-weight:300;font-size:clamp(14.5px,1.5vw,16.5px)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.badge{font-size:11.5px;color:var(--soft);border:1px solid var(--line);background:rgba(255,255,255,.7);
+  border-radius:99px;padding:5px 12px}
+
+main{padding:clamp(26px,4vw,44px) 0 10px}
+.tool{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:clamp(20px,3.2vw,32px); margin-bottom:clamp(18px,3vw,26px);
+  box-shadow:0 26px 50px -46px rgba(70,45,25,.65);
+}
+.tool-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.tool-head h2{font-size:clamp(22px,2.8vw,28px)}
+.tool-head p{font-size:13px;color:var(--mute);margin-top:4px}
+.tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);
+  border:1px solid rgba(178,143,86,.45);border-radius:99px;padding:4px 10px;background:#FFFBF4}
+
+/* ── pitch ── */
+.pitch-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{
+  border:0;background:transparent;font-family:var(--sans);font-size:13px;color:var(--soft);
+  padding:7px 15px;border-radius:99px;cursor:pointer;transition:.15s;
+}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(70,45,25,.12);font-weight:500}
+.display{
+  display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding:14px 20px;
+  border:1px solid var(--line-2);border-radius:14px;background:linear-gradient(180deg,#FFFDF9,#FDF6EC);
+}
+.display .note{font-family:var(--serif);font-size:clamp(38px,7vw,56px);line-height:1;min-width:2.1ch;color:var(--ink)}
+.display .sol{font-size:15px;color:var(--mute)}
+.display .hz{margin-left:auto;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.key{
+  position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#FFFDF9,#FAF1E5);
+  border-radius:11px;padding:16px 6px 12px;cursor:pointer;font-family:var(--sans);color:var(--ink);
+  transition:transform .08s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.key .k-n{display:block;font-size:17px;font-weight:500;letter-spacing:.01em}
+.key .k-s{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+.key .k-h{display:block;font-size:9.5px;color:var(--mute);opacity:.65;margin-top:6px;letter-spacing:.06em}
+.key:hover{border-color:var(--gold);background:#fff}
+.key:active,.key.on{transform:translateY(1px) scale(.985);background:#FBF0DF;border-color:var(--gold);box-shadow:inset 0 2px 6px rgba(178,143,86,.22)}
+.key.drone{border-color:var(--sage);background:#F0F4EA}
+.key:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:700px){ .keys{grid-template-columns:repeat(4,1fr)} }
+.pitch-foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px;font-size:12.5px;color:var(--mute)}
+.pitch-foot .hint b{color:var(--soft);font-weight:500}
+.vol{display:flex;align-items:center;gap:8px;margin-left:auto}
+.vol svg{width:15px;height:15px;color:var(--mute)}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;height:22px;background:transparent;cursor:pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type="range"]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--gold);border:2px solid #fff;margin-top:-6px;box-shadow:0 1px 4px rgba(70,45,25,.35)}
+input[type="range"]::-moz-range-thumb{width:14px;height:14px;border:2px solid #fff;border-radius:50%;background:var(--gold)}
+input[type="range"]:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.slider{width:100%;margin-top:10px}
+
+/* ── metronome ── */
+.metro{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,3vw,34px);align-items:start}
+.bpm-box{display:flex;align-items:flex-end;gap:12px}
+.bpm{font-family:var(--serif);font-size:clamp(54px,10vw,76px);line-height:.9;font-variant-numeric:tabular-nums;min-width:2.6ch}
+.bpm-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding-bottom:10px}
+.bpm-ctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.round{
+  border:1px solid var(--line);background:#FFFDF9;border-radius:99px;padding:9px 16px;font-family:var(--sans);
+  font-size:13px;color:var(--soft);cursor:pointer
+}
+.round:hover{border-color:var(--gold);color:var(--ink)}
+.round:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sig{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.beats{display:flex;gap:10px;margin-top:22px;min-height:34px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#FBF3E8;transition:transform .1s,background .1s}
+.dot.acc{border-color:rgba(178,143,86,.55)}
+.dot.on{background:var(--gold);border-color:var(--gold);transform:scale(1.14)}
+.dot.acc.on{background:var(--wine);border-color:var(--wine);transform:scale(1.28)}
+.start{
+  width:100%;margin-top:22px;border:0;border-radius:14px;background:var(--ink);color:#FBF5EC;
+  font-family:var(--sans);font-size:16px;font-weight:500;padding:17px;cursor:pointer;
+  transition:background .18s,transform .1s;
+}
+.start:hover{background:#3A2C22}
+.start:active{transform:translateY(1px)}
+.start.on{background:var(--sage-d)}
+.metro-side{background:linear-gradient(180deg,#FFFDF9,#FBF4EA);border:1px solid var(--line-2);border-radius:14px;padding:20px}
+.metro-side h3{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.metro-side .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:13.5px;color:var(--soft)}
+.metro-side .row span:last-child{font-variant-numeric:tabular-nums;color:var(--ink)}
+.metro-side .slider{width:100%;margin-top:8px}
+.switch{display:flex;align-items:center;gap:9px;margin-top:16px;font-size:13.5px;color:var(--soft);cursor:pointer}
+.switch input{width:16px;height:16px;accent-color:var(--gold)}
+.tap{width:100%;margin-top:16px;border:1px dashed var(--line);background:#fff;border-radius:10px;padding:11px;
+  font-family:var(--sans);font-size:13px;color:var(--soft);cursor:pointer}
+.tap:hover{border-color:var(--gold);color:var(--ink)}
+.tap:active{background:#FBF1E3}
+@media (max-width:760px){ .metro{grid-template-columns:1fr} }
+
+/* ── breath ── */
+.breath{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(18px,3vw,34px);align-items:center}
+.orb-wrap{position:relative;display:grid;place-items:center;padding:6px}
+.orb{
+  width:min(260px,62vw);height:min(260px,62vw);border-radius:50%;
+  background:radial-gradient(circle at 34% 28%, #FFF6EA 0%, #F7E0C6 55%, #EFD2B4 100%);
+  border:1px solid rgba(178,143,86,.35);
+  display:grid;place-items:center;text-align:center;
+  box-shadow:0 24px 50px -30px rgba(178,143,86,.8), inset 0 0 40px rgba(255,255,255,.55);
+  transform:scale(.72);transition:transform .25s linear;
+}
+.orb .phase{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d)}
+.orb .count{font-family:var(--serif);font-size:clamp(48px,11vw,68px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.orb .cycle{font-size:11px;color:var(--mute);margin-top:6px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.preset{
+  border:1px solid var(--line);background:#FFFDF9;border-radius:12px;padding:10px 14px;cursor:pointer;
+  font-family:var(--sans);color:var(--soft);font-size:13px;text-align:left;transition:.15s;
+}
+.preset b{display:block;font-weight:500;color:var(--ink);font-size:13.5px}
+.preset span{font-size:11px;color:var(--mute)}
+.preset:hover{border-color:var(--gold)}
+.preset[aria-pressed="true"]{border-color:var(--gold);background:#FDF5E9;box-shadow:0 6px 16px -12px rgba(178,143,86,.9)}
+.breath .start{margin-top:20px}
+.custom{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.custom label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.custom .val{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.custom input{width:100%}
+@media (max-width:760px){ .breath{grid-template-columns:1fr} .orb-wrap{order:-1} .custom{grid-template-columns:repeat(2,1fr)} }
+
+/* ── footer ── */
+.about-strip{
+  margin-top:clamp(18px,3vw,26px);display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.banner{
+  display:flex;align-items:center;gap:16px;text-decoration:none;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+  transition:.18s ease;
+}
+.banner:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 18px 34px -28px rgba(70,45,25,.7)}
+.banner .ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:#FBF1E3;color:var(--gold-d)}
+.banner .ic svg{width:21px;height:21px}
+.banner b{display:block;font-family:var(--serif);font-size:17px;font-weight:500}
+.banner span{font-size:12.5px;color:var(--mute)}
+@media (max-width:640px){ .about-strip{grid-template-columns:1fr} }
+
+.made{
+  text-align:center;padding:clamp(30px,4vw,46px) 0 clamp(30px,4vw,44px);
+  border-top:1px solid var(--line-2);margin-top:clamp(26px,4vw,40px);
+}
+.made .sig{font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+.made p{font-size:12.5px;color:var(--mute);margin-top:8px}
+.made a{color:var(--gold-d);text-decoration:none;border-bottom:1px solid rgba(178,143,86,.4)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://cauvocal.com/">ALEX-ZINE</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="/store/">Music store</a>
+      <a class="hide-s" href="/links/">Links</a>
+      <a class="on" href="/pitch/" aria-current="page">Pitch tool</a>
+    </nav>
+  </div>
+</header>
+
+<header class="head">
+  <div class="wrap">
+    <p class="eyebrow">For choirs, singers and voice teachers</p>
+    <h1>Pitch pipe, metronome &amp; breath timer</h1>
+    <p class="lede">Everything a rehearsal needs before the first note, in one page. Tap a key to hear the pitch, set a tempo for the section, then breathe together before the run-through.</p>
+    <div class="badges">
+      <span class="badge">No sign-up</span>
+      <span class="badge">No downloads</span>
+      <span class="badge">Works on phones</span>
+      <span class="badge">Nothing is uploaded</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- PITCH PIPE -->
+  <section class="tool" aria-labelledby="pitch-title">
+    <div class="tool-head">
+      <div>
+        <h2 id="pitch-title">Pitch pipe</h2>
+        <p>Hold a key to sustain, or tap the key twice to keep a drone going.</p>
+      </div>
+      <span class="tag">C3 – C5 · chromatic</span>
+    </div>
+
+    <div class="pitch-top">
+      <div class="seg" role="group" aria-label="Octave">
+        <button type="button" data-oct="3" aria-pressed="false">C3 low</button>
+        <button type="button" data-oct="4" aria-pressed="true">C4 middle</button>
+        <button type="button" data-oct="5" aria-pressed="false">C5 high</button>
+      </div>
+      <div class="vol">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M16 9.2a4 4 0 0 1 0 5.6"/></svg>
+        <input id="vol" type="range" min="0" max="100" value="62" aria-label="Volume" style="width:96px">
+      </div>
+    </div>
+
+    <div class="display">
+      <span class="note" id="noteName" aria-live="polite">A</span>
+      <span class="sol" id="noteSol">La</span>
+      <span class="hz" id="noteHz">440.0 Hz</span>
+    </div>
+
+    <div class="keys" id="keys"></div>
+
+    <div class="pitch-foot">
+      <span class="hint">Keyboard: <b>A W S E D F T G Y H U J</b> from C to B</span>
+      <span>Concert pitch · A4 = 440 Hz</span>
+    </div>
+  </section>
+
+  <!-- METRONOME -->
+  <section class="tool" aria-labelledby="metro-title">
+    <div class="tool-head">
+      <div>
+        <h2 id="metro-title">Metronome</h2>
+        <p>Accent on the first beat — and on beat four in 6/8.</p>
+      </div>
+      <span class="tag">40 – 208 BPM</span>
+    </div>
+
+    <div class="metro">
+      <div>
+        <div class="bpm-box">
+          <span class="bpm" id="bpmVal" aria-live="off">96</span>
+          <span class="bpm-label">BPM</span>
+        </div>
+        <input id="bpmRange" type="range" min="40" max="208" value="96" class="slider" aria-label="Tempo in beats per minute">
+        <div class="bpm-ctl">
+          <button class="round" type="button" id="bpmDown" aria-label="Slower">− 2</button>
+          <button class="round" type="button" id="bpmUp" aria-label="Faster">+ 2</button>
+          <button class="round" type="button" id="tapTempo">Tap tempo</button>
+        </div>
+
+        <div class="sig" role="group" aria-label="Time signature">
+          <button class="round" type="button" data-beats="2" aria-pressed="false">2/4</button>
+          <button class="round" type="button" data-beats="3" aria-pressed="false">3/4</button>
+          <button class="round" type="button" data-beats="4" aria-pressed="true">4/4</button>
+          <button class="round" type="button" data-beats="6" aria-pressed="false">6/8</button>
+        </div>
+
+        <div class="beats" id="beats" aria-hidden="true"></div>
+
+        <button class="start" type="button" id="metroToggle">Start</button>
+      </div>
+
+      <div class="metro-side">
+        <h3>Sound</h3>
+        <div class="row"><span>Click volume</span><span id="clickVolVal">70</span></div>
+        <input id="clickVol" type="range" min="0" max="100" value="70" class="slider" aria-label="Click volume">
+        <label class="switch"><input id="accentOn" type="checkbox" checked> Accent the first beat</label>
+        <label class="switch"><input id="subOn" type="checkbox"> Subdivide in 6/8 (eighth notes)</label>
+        <p style="font-size:12px;color:var(--mute);margin-top:14px">A rehearsal tool, not a recording: keep the tab open and the click stays in time while you sing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREATH -->
+  <section class="tool" aria-labelledby="breath-title">
+    <div class="tool-head">
+      <div>
+        <h2 id="breath-title">Breath timer</h2>
+        <p>Breathe with the circle. Choose a pattern, press start, and let the choir follow.</p>
+      </div>
+      <span class="tag">Inhale · hold · exhale</span>
+    </div>
+
+    <div class="breath">
+      <div class="orb-wrap">
+        <div class="orb" id="orb">
+          <div>
+            <div class="phase" id="phaseLabel">Ready</div>
+            <div class="count" id="phaseCount">—</div>
+            <div class="cycle" id="cycleCount">0 cycles</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="presets" id="presets" role="group" aria-label="Breathing pattern"></div>
+
+        <div class="custom">
+          <div><label for="inS">Inhale</label><div class="val"><span id="inV">4</span>s</div><input id="inS" type="range" min="1" max="12" value="4" aria-label="Inhale seconds"></div>
+          <div><label for="holdS">Hold</label><div class="val"><span id="holdV">4</span>s</div><input id="holdS" type="range" min="0" max="12" value="4" aria-label="Hold after inhale"></div>
+          <div><label for="exS">Exhale</label><div class="val"><span id="exV">8</span>s</div><input id="exS" type="range" min="1" max="16" value="8" aria-label="Exhale seconds"></div>
+          <div><label for="hold2S">Hold</label><div class="val"><span id="hold2V">0</span>s</div><input id="hold2S" type="range" min="0" max="12" value="0" aria-label="Hold after exhale"></div>
+        </div>
+
+        <button class="start" type="button" id="breathToggle">Start breathing</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="about-strip">
+    <a class="banner" href="/store/">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 17.6V6.2l9.4-1.9v11.3"/><circle cx="6.4" cy="17.8" r="2.6"/><circle cx="15.8" cy="15.6" r="2.6"/></svg></span>
+      <span><b>Royalty-free BGM pack</b><span>20 original piano tracks, cleared for video and cafés</span></span>
+    </a>
+    <a class="banner" href="/links/">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10.5 13.5a4 4 0 0 0 5.6 0l2.4-2.4a4 4 0 0 0-5.6-5.6l-1.2 1.2"/><path d="M13.5 10.5a4 4 0 0 0-5.6 0l-2.4 2.4a4 4 0 0 0 5.6 5.6l1.2-1.2"/></svg></span>
+      <span><b>All links</b><span>Releases, stage dates, books and channels</span></span>
+    </a>
+  </div>
+
+  <div class="made">
+    <p class="sig">Made by Alex-Zine (Hyeongjin Jeong)</p>
+    <p>Conductor &amp; bass · <a href="https://cauvocal.com/">cauvocal.com</a> · <a href="mailto:cauvocal@gmail.com">cauvocal@gmail.com</a></p>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ───────────── audio core ───────────── */
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ctx = null;
+  var master = null;
+
+  function ensureAudio() {
+    if (!AC) return null;
+    if (!ctx) {
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.62;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+    return ctx;
+  }
+
+  /* ───────────── pitch pipe ───────────── */
+  var NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+  var SOLFEGE = ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"];
+  var KEYMAP = ["a", "w", "s", "e", "d", "f", "t", "g", "y", "h", "u", "j"];
+  var octave = 4;
+  var activeIdx = 9; /* A4 */
+  var tone = null;     /* {osc, osc2, gain} */
+  var droneIdx = -1;
+
+  var keysEl = document.getElementById("keys");
+  var noteName = document.getElementById("noteName");
+  var noteSol = document.getElementById("noteSol");
+  var noteHz = document.getElementById("noteHz");
+  var volEl = document.getElementById("vol");
+
+  function freqOf(idx, oct) {
+    var midi = 12 * (oct + 1) + idx;
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  function stopTone(fast) {
+    if (!tone || !ctx) return;
+    var t = tone;
+    tone = null;
+    var now = ctx.currentTime;
+    try {
+      t.gain.gain.cancelScheduledValues(now);
+      t.gain.gain.setTargetAtTime(0.0001, now, fast ? 0.012 : 0.05);
+      t.osc.stop(now + (fast ? 0.08 : 0.25));
+      t.osc2.stop(now + (fast ? 0.08 : 0.25));
+    } catch (e) { /* already stopped */ }
+  }
+
+  function startTone(idx, oct) {
+    if (!ensureAudio()) return;
+    stopTone(true);
+    var f = freqOf(idx, oct);
+    var now = ctx.currentTime;
+
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.9, now + 0.04);
+    g.connect(master);
+
+    var o1 = ctx.createOscillator();
+    o1.type = "sine";
+    o1.frequency.value = f;
+
+    var o2 = ctx.createOscillator();
+    o2.type = "sine";
+    o2.frequency.value = f * 2;
+    var g2 = ctx.createGain();
+    g2.gain.value = 0.16;
+    o2.connect(g2);
+    g2.connect(g);
+
+    var o3 = ctx.createOscillator();
+    o3.type = "triangle";
+    o3.frequency.value = f * 3;
+    var g3 = ctx.createGain();
+    g3.gain.value = 0.035;
+    o3.connect(g3);
+    g3.connect(g);
+
+    o1.connect(g);
+    o1.start(now); o2.start(now); o3.start(now);
+    tone = { gain: g, osc: o1, osc2: o2 };
+  }
+
+  function show(idx, oct) {
+    activeIdx = idx;
+    var name = NOTE_NAMES[idx] + oct;
+    noteName.textContent = name;
+    noteSol.textContent = SOLFEGE[idx];
+    noteHz.textContent = freqOf(idx, oct).toFixed(1) + " Hz";
+    Array.prototype.forEach.call(keysEl.children, function (b, i) {
+      b.classList.toggle("on", i === idx);
+    });
+  }
+
+  function buildKeys() {
+    NOTE_NAMES.forEach(function (n, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "key";
+      b.setAttribute("aria-label", n + octave + " — " + SOLFEGE[i]);
+      b.innerHTML = '<span class="k-n">' + n + '</span><span class="k-s">' + SOLFEGE[i] +
+        '</span><span class="k-h">' + KEYMAP[i].toUpperCase() + '</span>';
+      keysEl.appendChild(b);
+
+      var holdTimer = null;
+      var released = false;
+
+      function press() {
+        ensureAudio();
+        if (droneIdx >= 0) { droneIdx = -1; stopTone(false); clearDrone(); }
+        show(i, octave);
+        startTone(i, octave);
+      }
+
+      b.addEventListener("pointerdown", function (ev) {
+        ev.preventDefault();
+        released = false;
+        press();
+        b.setPointerCapture && ev.pointerId != null && b.setPointerCapture(ev.pointerId);
+      });
+      b.addEventListener("pointerup", function () {
+        released = true;
+        window.setTimeout(function () { if (released) stopTone(false); }, 60);
+      });
+      b.addEventListener("pointerleave", function () {
+        if (!released) { released = true; stopTone(false); }
+      });
+      b.addEventListener("pointercancel", function () { released = true; stopTone(false); });
+
+      /* keyboard / accessibility activation */
+      b.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          if (!ev.repeat) { ev.preventDefault(); press(); }
+        }
+      });
+      b.addEventListener("keyup", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); stopTone(false); }
+      });
+
+      /* double tap = drone */
+      var lastTap = 0;
+      b.addEventListener("click", function () {
+        var now = Date.now();
+        if (now - lastTap < 320) {
+          if (droneIdx === i) { droneIdx = -1; stopTone(false); clearDrone(); }
+          else {
+            droneIdx = i;
+            show(i, octave);
+            startTone(i, octave);
+            Array.prototype.forEach.call(keysEl.children, function (x, j) {
+              x.classList.toggle("drone", j === i);
+            });
+          }
+        }
+        lastTap = now;
+      });
+    });
+  }
+
+  function clearDrone() {
+    Array.prototype.forEach.call(keysEl.children, function (x) { x.classList.remove("drone"); });
+  }
+
+  document.querySelectorAll("[data-oct]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      octave = parseInt(b.getAttribute("data-oct"), 10);
+      document.querySelectorAll("[data-oct]").forEach(function (x) {
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      Array.prototype.forEach.call(keysEl.children, function (k, i) {
+        k.setAttribute("aria-label", NOTE_NAMES[i] + octave + " — " + SOLFEGE[i]);
+      });
+      show(activeIdx, octave);
+      if (droneIdx >= 0) startTone(droneIdx, octave);
+    });
+  });
+
+  volEl.addEventListener("input", function () {
+    ensureAudio();
+    if (master) master.gain.setTargetAtTime(volEl.value / 100, ctx.currentTime, 0.02);
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.target && /INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)) return;
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var i = KEYMAP.indexOf(ev.key.toLowerCase());
+    if (i < 0 || ev.repeat) return;
+    ev.preventDefault();
+    show(i, octave);
+    startTone(i, octave);
+  });
+  document.addEventListener("keyup", function (ev) {
+    var i = KEYMAP.indexOf(ev.key.toLowerCase());
+    if (i < 0 || droneIdx >= 0) return;
+    stopTone(false);
+  });
+
+  buildKeys();
+  show(9, octave);
+
+  /* ───────────── metronome ───────────── */
+  var bpm = 96, beatsPerBar = 4, accent = true, subdivide = false;
+  var playing = false, nextNoteTime = 0, beatIndex = 0, timerId = null;
+  var queue = [];
+  var bpmVal = document.getElementById("bpmVal");
+  var bpmRange = document.getElementById("bpmRange");
+  var beatsEl = document.getElementById("beats");
+  var metroToggle = document.getElementById("metroToggle");
+  var accentOn = document.getElementById("accentOn");
+  var subOn = document.getElementById("subOn");
+  var clickVol = document.getElementById("clickVol");
+  var clickVolVal = document.getElementById("clickVolVal");
+
+  function buildBeats() {
+    beatsEl.innerHTML = "";
+    for (var i = 0; i < beatsPerBar; i++) {
+      var d = document.createElement("span");
+      d.className = "dot" + ((i === 0 || (beatsPerBar === 6 && i === 3)) ? " acc" : "");
+      beatsEl.appendChild(d);
+    }
+  }
+
+  function flashDot(i) {
+    var dots = beatsEl.children;
+    for (var k = 0; k < dots.length; k++) dots[k].classList.remove("on");
+    if (dots[i]) dots[i].classList.add("on");
+  }
+
+  function click(time, isAccent, isSub) {
+    var level = (parseInt(clickVol.value, 10) / 100) * (isSub ? 0.16 : 0.42);
+    if (level <= 0.001) return;
+    var o = ctx.createOscillator();
+    var g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.value = isSub ? 1400 : (isAccent ? 1800 : 1150);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(level, time + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + (isSub ? 0.035 : 0.06));
+    o.connect(g); g.connect(ctx.destination);
+    o.start(time);
+    o.stop(time + 0.09);
+  }
+
+  function schedule() {
+    while (nextNoteTime < ctx.currentTime + 0.12) {
+      var isFirst = beatIndex === 0;
+      var isMid = beatsPerBar === 6 && beatIndex === 3;
+      click(nextNoteTime, accent && (isFirst || isMid), false);
+      if (subdivide && beatsPerBar === 6) {
+        click(nextNoteTime + (60 / bpm) / 2, false, true);
+      }
+      queue.push({ t: nextNoteTime, i: beatIndex });
+      nextNoteTime += 60 / bpm;
+      beatIndex = (beatIndex + 1) % beatsPerBar;
+    }
+  }
+
+  function frame() {
+    if (!playing) return;
+    while (queue.length && queue[0].t <= ctx.currentTime) {
+      var q = queue.shift();
+      flashDot(q.i);
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  function startMetro() {
+    if (!ensureAudio()) return;
+    playing = true;
+    beatIndex = 0;
+    queue = [];
+    nextNoteTime = ctx.currentTime + 0.08;
+    metroToggle.textContent = "Stop";
+    metroToggle.classList.add("on");
+    timerId = window.setInterval(schedule, 25);
+    schedule();
+    window.requestAnimationFrame(frame);
+  }
+
+  function stopMetro() {
+    playing = false;
+    if (timerId) window.clearInterval(timerId);
+    timerId = null;
+    metroToggle.textContent = "Start";
+    metroToggle.classList.remove("on");
+    for (var k = 0; k < beatsEl.children.length; k++) beatsEl.children[k].classList.remove("on");
+  }
+
+  metroToggle.addEventListener("click", function () {
+    if (playing) stopMetro(); else startMetro();
+  });
+
+  function setBpm(v) {
+    bpm = Math.max(40, Math.min(208, Math.round(v)));
+    bpmVal.textContent = String(bpm);
+    bpmRange.value = String(bpm);
+  }
+  bpmRange.addEventListener("input", function () { setBpm(parseInt(bpmRange.value, 10)); });
+  document.getElementById("bpmUp").addEventListener("click", function () { setBpm(bpm + 2); });
+  document.getElementById("bpmDown").addEventListener("click", function () { setBpm(bpm - 2); });
+
+  var taps = [];
+  document.getElementById("tapTempo").addEventListener("click", function () {
+    var now = performance.now();
+    if (taps.length && now - taps[taps.length - 1] > 2200) taps = [];
+    taps.push(now);
+    if (taps.length > 4) taps.shift();
+    if (taps.length >= 2) {
+      var sum = 0;
+      for (var i = 1; i < taps.length; i++) sum += taps[i] - taps[i - 1];
+      var avg = sum / (taps.length - 1);
+      setBpm(60000 / avg);
+    }
+  });
+
+  document.querySelectorAll("[data-beats]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      beatsPerBar = parseInt(b.getAttribute("data-beats"), 10);
+      document.querySelectorAll("[data-beats]").forEach(function (x) {
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      beatIndex = 0;
+      queue = [];
+      buildBeats();
+      subOn.disabled = beatsPerBar !== 6;
+      if (playing) { stopMetro(); startMetro(); }
+    });
+  });
+
+  accentOn.addEventListener("change", function () { accent = accentOn.checked; });
+  subOn.addEventListener("change", function () { subdivide = subOn.checked; });
+  clickVol.addEventListener("input", function () { clickVolVal.textContent = clickVol.value; });
+
+  buildBeats();
+  subOn.disabled = beatsPerBar !== 6;
+
+  /* ───────────── breath timer ───────────── */
+  var PRESETS = [
+    { name: "Relax", desc: "4 · 4 · 8", v: [4, 4, 8, 0] },
+    { name: "Calming", desc: "4 · 7 · 8", v: [4, 7, 8, 0] },
+    { name: "Box", desc: "4 · 4 · 4 · 4", v: [4, 4, 4, 4] },
+    { name: "Quick reset", desc: "3 · 0 · 6 · 0", v: [3, 0, 6, 0] }
+  ];
+  var breath = { on: false, phase: 0, start: 0, cycles: 0, raf: null };
+  var inS = document.getElementById("inS"), holdS = document.getElementById("holdS"),
+      exS = document.getElementById("exS"), hold2S = document.getElementById("hold2S");
+  var inV = document.getElementById("inV"), holdV = document.getElementById("holdV"),
+      exV = document.getElementById("exV"), hold2V = document.getElementById("hold2V");
+  var orb = document.getElementById("orb");
+  var phaseLabel = document.getElementById("phaseLabel");
+  var phaseCount = document.getElementById("phaseCount");
+  var cycleCount = document.getElementById("cycleCount");
+  var presetsEl = document.getElementById("presets");
+  var breathToggle = document.getElementById("breathToggle");
+
+  function pattern() {
+    return [parseInt(inS.value, 10), parseInt(holdS.value, 10),
+            parseInt(exS.value, 10), parseInt(hold2S.value, 10)];
+  }
+  var PHASES = ["Inhale", "Hold", "Exhale", "Hold"];
+  var SCALE = [1, 1, 0.72, 0.72];
+
+  function syncLabels() {
+    inV.textContent = inS.value; holdV.textContent = holdS.value;
+    exV.textContent = exS.value; hold2V.textContent = hold2S.value;
+    document.querySelectorAll(".preset").forEach(function (p) {
+      var v = JSON.parse(p.getAttribute("data-v"));
+      p.setAttribute("aria-pressed", String(v.join() === patternStr()));
+    });
+  }
+  function patternStr() { return pattern().join(); }
+
+  PRESETS.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "preset";
+    b.setAttribute("data-v", JSON.stringify(p.v));
+    b.innerHTML = "<b>" + p.name + "</b><span>" + p.desc + "</span>";
+    b.addEventListener("click", function () {
+      inS.value = p.v[0]; holdS.value = p.v[1]; exS.value = p.v[2]; hold2S.value = p.v[3];
+      syncLabels();
+      if (breath.on) { stopBreath(); syncLabels(); }
+    });
+    presetsEl.appendChild(b);
+  });
+
+  [inS, holdS, exS, hold2S].forEach(function (el) {
+    el.addEventListener("input", function () { syncLabels(); });
+    el.addEventListener("change", function () {
+      if (breath.on) { stopBreath(); }
+      syncLabels();
+    });
+  });
+
+  function tick(now) {
+    if (!breath.on) return;
+    var pat = pattern();
+    var elapsed = (now - breath.start) / 1000;
+    var dur = pat[breath.phase];
+
+    if (dur <= 0) { advance(now); return; }
+
+    var left = dur - elapsed;
+    if (left <= 0) { advance(now); return; }
+
+    phaseLabel.textContent = PHASES[breath.phase];
+    phaseCount.textContent = String(Math.ceil(left));
+
+    var t = elapsed / dur;
+    var from = SCALE[(breath.phase + 2) % 4];
+    var to = SCALE[breath.phase];
+    var s;
+    if (breath.phase === 0) s = 0.72 + 0.28 * t;
+    else if (breath.phase === 2) s = 1 - 0.28 * t;
+    else s = to;
+    orb.style.transform = "scale(" + s.toFixed(3) + ")";
+
+    breath.raf = window.requestAnimationFrame(tick);
+  }
+
+  function advance(now) {
+    /* move to next non-zero phase */
+    var moved = 0;
+    var pat = pattern();
+    while (moved < 8) {
+      breath.phase = (breath.phase + 1) % 4;
+      if (breath.phase === 0) {
+        breath.cycles += 1;
+        cycleCount.textContent = breath.cycles + (breath.cycles === 1 ? " cycle" : " cycles");
+      }
+      if (pat[breath.phase] > 0) break;
+      moved++;
+    }
+    breath.start = now;
+    breath.raf = window.requestAnimationFrame(tick);
+  }
+
+  function startBreath() {
+    breath.on = true;
+    breath.phase = 0;
+    breath.cycles = 0;
+    breath.start = performance.now();
+    cycleCount.textContent = "0 cycles";
+    breathToggle.textContent = "Stop";
+    breathToggle.classList.add("on");
+    if (pattern()[0] <= 0) { inS.value = 1; syncLabels(); }
+    breath.raf = window.requestAnimationFrame(tick);
+  }
+
+  function stopBreath() {
+    breath.on = false;
+    if (breath.raf) window.cancelAnimationFrame(breath.raf);
+    breath.raf = null;
+    breathToggle.textContent = "Start breathing";
+    breathToggle.classList.remove("on");
+    phaseLabel.textContent = "Ready";
+    phaseCount.textContent = "—";
+    orb.style.transform = "scale(0.72)";
+  }
+
+  breathToggle.addEventListener("click", function () {
+    if (breath.on) stopBreath(); else startBreath();
+  });
+
+  /* preset highlight on load */
+  inS.value = 4; holdS.value = 4; exS.value = 8; hold2S.value = 0;
+  syncLabels();
+})();
+</script>
+</body>
+</html>
