@@ -181,6 +181,8 @@ h1 .l2{display:block}
 .btn svg{width:16px; height:16px}
 .btn.ghost{background:transparent; color:var(--cream); border-color:rgba(246,237,218,.34); box-shadow:none}
 .btn.ghost:hover{background:rgba(246,237,218,.08); border-color:rgba(246,237,218,.6)}
+.btn.kmong{background:transparent; color:var(--gold-2); border-color:rgba(196,162,104,.55); box-shadow:none}
+.btn.kmong:hover{background:rgba(196,162,104,.12); border-color:var(--gold-2)}
 @media (max-width:599px){
   .cta{flex-direction:column; align-items:stretch; gap:9px}
   .cta .btn{width:100%}
@@ -379,7 +381,11 @@ section{padding-block:clamp(52px,9vw,86px)}
 .invite .cta{margin-top:clamp(24px,4.6vw,32px)}
 .invite .btn{background:var(--gold-2); color:#2A0B12}
 .invite .btn:hover{background:#D4B77F}
+.invite .btn.kmong{background:transparent; color:var(--gold-2); border-color:rgba(196,162,104,.55); box-shadow:none}
+.invite .btn.kmong:hover{background:rgba(196,162,104,.12); border-color:var(--gold-2)}
 .invite .fine{margin-top:16px; font-size:.74rem; letter-spacing:.03em; color:rgba(228,211,180,.6)}
+.invite .fine a{color:var(--gold-2); text-decoration:none; border-bottom:1px solid rgba(196,162,104,.45)}
+.invite .fine a:hover{border-bottom-color:var(--gold-2)}
 .invite .ornament{width:120px; height:12px; margin:0 auto clamp(18px,3vw,24px); opacity:.7}
 
 /* ── 바닥글 ───────────────────────────────────────────── */
@@ -443,6 +449,10 @@ footer{padding-block:clamp(26px,4vw,34px); border-top:1px solid var(--line-2); b
             유페이퍼에서 만나보기
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
+          <a class="btn kmong" href="https://kmong.com/gig/900386" target="_blank" rel="noopener">
+            크몽에서 구매 · 12,000원
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
           <a class="btn ghost" href="#prologue">여는 글 먼저 읽기</a>
         </div>
         <ul class="meta">
@@ -450,7 +460,7 @@ footer{padding-block:clamp(26px,4vw,34px); border-top:1px solid var(--line-2); b
           <li><b>12월 23일</b>출간 예정</li>
           <li><b>3부 9장</b>작품 11편 · A5 80쪽</li>
         </ul>
-        <p class="stores">교보문고 · 예스24 · 알라딘 · 크몽 <b>출간 준비 중</b></p>
+        <p class="stores">교보문고 · 예스24 · 알라딘 <b>출간 준비 중</b> · 크몽 <b>12,000원 판매 중</b></p>
       </div>
     </div>
   </section>
@@ -710,8 +720,12 @@ footer{padding-block:clamp(26px,4vw,34px); border-top:1px solid var(--line-2); b
           유페이퍼에서 만나보기 · 9,900원
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
+        <a class="btn kmong" href="https://kmong.com/gig/900386" target="_blank" rel="noopener">
+          크몽에서 만나보기 · 12,000원
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
-      <p class="fine">교보문고 · 예스24 · 알라딘 · 크몽에는 출간을 신청해 두었습니다.</p>
+      <p class="fine">교보문고 · 예스24 · 알라딘에는 출간을 신청해 두었습니다. · 해외 결제는 <a href="https://cauvocalist.gumroad.com/l/two-languages-on-stage" target="_blank" rel="noopener">Gumroad에서 $9</a></p>
     </div>
   </section>
 </main>
@@ -746,13 +760,22 @@ footer{padding-block:clamp(26px,4vw,34px); border-top:1px solid var(--line-2); b
   "url": "https://cauvocal-debug.github.io/two-languages/",
   "description": "오페라와 뮤지컬을 따로 떼어 보지 않고 한 쌍씩 나란히 놓고 읽는 감상 입문서. 3부 9장, 작품 11편, 공연장에서 쓰는 부록 3종 수록.",
   "datePublished": "2026-12-23",
-  "offers": {
-    "@type": "Offer",
-    "price": "9900",
-    "priceCurrency": "KRW",
-    "availability": "https://schema.org/PreOrder",
-    "url": "https://alexzine.upaper.kr"
-  }
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "9900",
+      "priceCurrency": "KRW",
+      "availability": "https://schema.org/PreOrder",
+      "url": "https://alexzine.upaper.kr"
+    },
+    {
+      "@type": "Offer",
+      "price": "12000",
+      "priceCurrency": "KRW",
+      "availability": "https://schema.org/InStock",
+      "url": "https://kmong.com/gig/900386"
+    }
+  ]
 }
 </script>
 
