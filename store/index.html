@@ -260,6 +260,46 @@ section{scroll-margin-top:72px}
 .buy-includes svg{width:15px; height:15px; flex:none; margin-top:3px; color:var(--gold-d)}
 @media (max-width:760px){ .buy{grid-template-columns:1fr} .buy-r{border-left:0; border-top:1px solid var(--line)} }
 
+/* ── books & ebooks ──────────────────────────── */
+.ebooks{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.eb{
+  display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r); overflow:hidden; box-shadow:0 18px 40px -34px rgba(70,45,25,.5);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.eb:hover{border-color:rgba(178,143,86,.55); box-shadow:0 20px 42px -30px rgba(178,143,86,.5)}
+.eb-cover{display:block; background:linear-gradient(180deg,#FBF3E9,#F2E5D4)}
+.eb-cover img{width:100%; aspect-ratio:5/7; object-fit:cover; object-position:center top}
+.eb-body{display:flex; flex-direction:column; flex:1; padding:15px 17px 17px}
+.eb-kicker{font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-d)}
+.eb h3{font-size:17.5px; line-height:1.22; margin-top:7px}
+.eb-ko{font-size:12px; color:var(--mute); margin-top:4px; line-height:1.4}
+.eb-note{font-size:13px; color:var(--soft); font-weight:300; margin-top:10px; flex:1; line-height:1.55}
+.eb-meta{font-size:11px; color:var(--mute); margin-top:12px; padding-top:11px; border-top:1px dashed var(--line-soft); letter-spacing:.02em}
+.eb-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px}
+.eb-price{font-weight:600; font-size:15px; font-variant-numeric:lining-nums}
+.eb-btn{
+  font-size:12px; font-weight:500; padding:9px 13px; border-radius:99px;
+  background:var(--ink); color:#FBF5EC; text-decoration:none; white-space:nowrap; border:1px solid var(--ink);
+  transition:background .18s ease, transform .18s ease;
+}
+.eb-btn:hover{background:#3A2C22; transform:translateY(-1px)}
+@media (max-width:1000px){ .ebooks{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .ebooks{grid-template-columns:1fr} }
+
+.eb-free{
+  display:grid; grid-template-columns:132px 1fr; gap:clamp(18px,3vw,30px); align-items:center;
+  margin-top:16px; padding:clamp(16px,2.6vw,24px); background:linear-gradient(180deg,#FFFDF9,#FBF1E3);
+  border:1px solid rgba(178,143,86,.35); border-radius:18px;
+  box-shadow:0 24px 50px -42px rgba(70,45,25,.6);
+}
+.eb-free img{width:132px; aspect-ratio:5/7; object-fit:cover; object-position:center top; border-radius:8px; border:1px solid var(--line)}
+.eb-free h3{font-size:clamp(20px,2.4vw,26px); line-height:1.16; margin-top:6px}
+.eb-free .eb-note{margin-top:8px; max-width:62ch}
+.eb-free-foot{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:14px}
+.eb-free .eb-meta{margin:0; padding:0; border:0}
+@media (max-width:600px){ .eb-free{grid-template-columns:1fr} .eb-free img{width:112px} }
+
 /* ── about ───────────────────────────────────── */
 .about{display:grid; grid-template-columns:150px 1fr; gap:clamp(20px,3.6vw,40px); align-items:start}
 .about img{width:150px; height:150px; border-radius:50%; object-fit:cover; box-shadow:0 16px 34px -24px rgba(70,45,25,.7)}
@@ -314,6 +354,7 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
       <a class="hide-s" href="#tracks">Tracks</a>
       <a href="#license">License</a>
       <a class="hide-s" href="#templates">Templates</a>
+      <a href="#ebooks">Books</a>
       <a class="hide-s" href="/pitch/">Pitch tool</a>
       <a class="hide-s" href="/links/">Links</a>
     </nav>
@@ -785,6 +826,107 @@ footer{background:#201913; color:#D9CBB8; padding:clamp(38px,5vw,58px) 0 26px}
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- BOOKS & EBOOKS -->
+<section class="sec sec-alt" id="ebooks">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Books &amp; ebooks · five titles</p>
+      <h2>The words I keep writing when the music stops.</h2>
+      <p>Alongside the recordings there are books — four at $9 and the essay collection I give away. All five are Korean-language editions, written in the same voice as the albums: plain, unhurried, and honest about what a life on stage is actually like. Covers below are the editions as they sit on Gumroad.</p>
+    </div>
+
+    <div class="ebooks">
+
+      <article class="eb">
+        <a class="eb-cover" href="https://cauvocalist.gumroad.com/l/two-languages-on-stage" target="_blank" rel="noopener" aria-label="Buy Two Languages on Stage on Gumroad">
+          <img src="/assets/stage-two-languages-cover.jpg" width="900" height="1276" alt="Cover of 《무대의 두 언어》 — Two Languages on Stage" loading="lazy">
+        </a>
+        <div class="eb-body">
+          <p class="eb-kicker">Opera · Musical theatre</p>
+          <h3>Two Languages on Stage</h3>
+          <p class="eb-ko">《무대의 두 언어》</p>
+          <p class="eb-note">Nine scenes read in pairs — <em>La Bohème</em> beside <em>Rent</em>, <em>Madame Butterfly</em> beside <em>Miss Saigon</em>. A century apart, still answering each other.</p>
+          <p class="eb-meta">Korean edition · PDF · A5 80 pages</p>
+          <div class="eb-foot">
+            <span class="eb-price">$9</span>
+            <a class="eb-btn" href="https://cauvocalist.gumroad.com/l/two-languages-on-stage" target="_blank" rel="noopener">Buy on Gumroad</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="eb">
+        <a class="eb-cover" href="https://cauvocalist.gumroad.com/l/two-lights-at-lands-end" target="_blank" rel="noopener" aria-label="Buy Two Lights at Land's End on Gumroad">
+          <img src="/assets/two-lights-cover.jpg" width="900" height="1273" alt="Cover of 《땅 끝의 두 빛》 — Two Lights at Land's End" loading="lazy">
+        </a>
+        <div class="eb-body">
+          <p class="eb-kicker">Iberia · Travel &amp; culture</p>
+          <h3>Two Lights at Land's End</h3>
+          <p class="eb-ko">《땅 끝의 두 빛》</p>
+          <p class="eb-note">Eleven scenes from Spain and Portugal: eight centuries of Rome and the Moors, the Alhambra and azulejo, flamenco and fado, two kitchens and two feast days.</p>
+          <p class="eb-meta">Korean edition · PDF · A5 82 pages</p>
+          <div class="eb-foot">
+            <span class="eb-price">$9</span>
+            <a class="eb-btn" href="https://cauvocalist.gumroad.com/l/two-lights-at-lands-end" target="_blank" rel="noopener">Buy on Gumroad</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="eb">
+        <a class="eb-cover" href="https://cauvocalist.gumroad.com/l/psalms-of-sun-and-rain" target="_blank" rel="noopener" aria-label="Buy Psalms of Sun and Rain on Gumroad">
+          <img src="/assets/psalms-of-sun-and-rain-cover.jpg" width="900" height="1273" alt="Cover of 《태양과 비의 시편》 — Psalms of Sun and Rain" loading="lazy">
+        </a>
+        <div class="eb-body">
+          <p class="eb-kicker">Poetry · Translation</p>
+          <h3>Psalms of Sun and Rain</h3>
+          <p class="eb-ko">《태양과 비의 시편》</p>
+          <p class="eb-note">Twenty poems by Verlaine and Rimbaud, each in three layers: the French original, a Korean translation, and a note on what the poem was doing — and what became of the two men who wrote them.</p>
+          <p class="eb-meta">Korean edition · PDF + EPUB · A5 90 pages</p>
+          <div class="eb-foot">
+            <span class="eb-price">$9</span>
+            <a class="eb-btn" href="https://cauvocalist.gumroad.com/l/psalms-of-sun-and-rain" target="_blank" rel="noopener">Buy on Gumroad</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="eb">
+        <a class="eb-cover" href="https://cauvocalist.gumroad.com/l/choir-survival-guide" target="_blank" rel="noopener" aria-label="Buy Choir Survival Guide on Gumroad">
+          <img src="/assets/choir-survival-cover.jpg" width="900" height="1276" alt="Cover of 《지휘자 몰래 보는 합창 생존 백서》 — Choir Survival Guide" loading="lazy">
+        </a>
+        <div class="eb-body">
+          <p class="eb-kicker">Choral · Vocal guide</p>
+          <h3>Choir Survival Guide</h3>
+          <p class="eb-ko">《지휘자 몰래 보는 합창 생존 백서》</p>
+          <p class="eb-note">Twelve short lessons for the people who open the score on Saturday night for Sunday morning — breath, posture, the high note, and what the conductor is actually asking for.</p>
+          <p class="eb-meta">Korean edition · PDF + EPUB · A5 56 pages</p>
+          <div class="eb-foot">
+            <span class="eb-price">$9</span>
+            <a class="eb-btn" href="https://cauvocalist.gumroad.com/l/choir-survival-guide" target="_blank" rel="noopener">Buy on Gumroad</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="eb-free">
+      <a href="https://cauvocalist.gumroad.com/l/fdvikj" target="_blank" rel="noopener" aria-label="Get After the Applause on Gumroad">
+        <img src="/assets/after-the-applause-cover.jpg" width="1092" height="1547" alt="Cover of 《박수가 그친 뒤》 — After the Applause" loading="lazy">
+      </a>
+      <div>
+        <p class="eb-kicker">Essay collection · Pay what you like</p>
+        <h3>After the Applause</h3>
+        <p class="eb-ko">《박수가 그친 뒤 — 조명이 꺼진 자리에 남은 문장들》</p>
+        <p class="eb-note">Twenty-eight essays written in the evenings after the curtain came down — courtyards in Málaga, the walk to the practice room, the kitchen table once the children are asleep. Set the price to zero if that is what you need; the book is the same.</p>
+        <div class="eb-free-foot">
+          <a class="eb-btn" href="https://cauvocalist.gumroad.com/l/fdvikj" target="_blank" rel="noopener">Get it on Gumroad — $0+</a>
+          <p class="eb-meta">Korean edition · PDF · 28 essays · 2015 — 2025</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="buy-note" style="margin-top:18px">All five are also on the same storefront: <a href="https://cauvocalist.gumroad.com" target="_blank" rel="noopener" style="color:var(--gold-d);text-decoration:none;border-bottom:1px solid rgba(178,143,86,.45)">cauvocalist.gumroad.com</a>. Instant download after checkout; card or PayPal. Questions, an invoice, or a Korean-language receipt? Write to <a href="mailto:cauvocal@gmail.com" style="color:var(--gold-d);text-decoration:none;border-bottom:1px solid rgba(178,143,86,.45)">cauvocal@gmail.com</a>.</p>
   </div>
 </section>
 
