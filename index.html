@@ -246,11 +246,11 @@ section{padding-block:clamp(8px,2vw,16px) clamp(46px,8vw,80px); scroll-margin-to
   display:inline-block; margin-top:14px; padding:3px 10px 2px;
   font-size:.68rem; letter-spacing:.16em; border:1px solid rgba(214,188,138,.45); color:#F1DFBE;
 }
-/* 방송 일정 카드 (포스터 없는 일정 중심 레이아웃) */
+/* 방송 일정 카드 (포스터 + 일정 2단) */
 @media (min-width:900px){
-  .now-in.now-bc{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); gap:clamp(24px,4vw,44px); align-items:center}
-  .now-bc-side{border-left:1px solid rgba(214,188,138,.26); padding-left:clamp(20px,3.2vw,34px)}
-  .now-bc .now-info{margin-top:0}
+  .now-in.now-bc{display:grid; grid-template-columns:minmax(0,.62fr) minmax(0,1fr); gap:clamp(24px,4vw,44px); align-items:center}
+  .now-bc-body{border-left:1px solid rgba(214,188,138,.26); padding-left:clamp(20px,3.2vw,34px)}
+  .now-bc .now-info{margin-top:clamp(14px,2.4vw,18px)}
 }
 .now-bc-main .now-role{margin-top:clamp(16px,2.8vw,20px)}
 .now-bc .now-title{font-size:clamp(1.24rem,4.9vw,1.72rem)}
@@ -592,14 +592,17 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
 
       <div class="now">
         <div class="now-in now-bc">
-          <div class="now-bc-main">
-            <span class="now-tag"><span class="dot"></span>다가오는 방송</span>
-            <p class="now-date">2026. <span class="mon">12.</span> 22 <span style="font-size:.72em;letter-spacing:.18em">TUE</span></p>
-            <p class="now-title">CBS JOY4U<br>《박요한의 가스펠아워》</p>
-            <p class="now-sub">생방송 출연</p>
-            <span class="now-role">라디오 생방송 출연</span>
-          </div>
-          <div class="now-bc-side">
+          <figure class="now-poster">
+            <img src="images/gospel-hour.jpg" width="720" height="630" alt="찬양과 쉼이 있는 오후, CBS JOY4U 박요한의 가스펠아워">
+          </figure>
+          <div class="now-bc-body">
+            <div class="now-bc-main">
+              <span class="now-tag"><span class="dot"></span>다가오는 방송</span>
+              <p class="now-date">2026. <span class="mon">12.</span> 22 <span style="font-size:.72em;letter-spacing:.18em">TUE</span></p>
+              <p class="now-title">CBS JOY4U<br>《박요한의 가스펠아워》</p>
+              <p class="now-sub">생방송 출연</p>
+              <span class="now-role">라디오 생방송 출연</span>
+            </div>
             <dl class="now-info">
               <div><dt>일시</dt><dd>14:05 – 16:00 생방송</dd></div>
               <div><dt>방송</dt><dd>CBS JOY4U<span>표준FM 일부 지역 동시 송출 · 유튜브 조이포유 보이는 라디오</span></dd></div>
