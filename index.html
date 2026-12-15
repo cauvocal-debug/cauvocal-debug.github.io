@@ -13,14 +13,14 @@
 <meta property="og:url" content="https://cauvocal.com/">
 <meta property="og:title" content="정형진 · Alex-Zine | 지휘자 · 베이스 성악가 · 싱어송라이터">
 <meta property="og:description" content="합창·오케스트라 지휘자, 베이스 성악가 정형진 · 싱어송라이터 Alex-Zine 공식 홈페이지">
-<meta property="og:image" content="https://cauvocal.com/images/stage-front.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="900">
+<meta property="og:image" content="https://cauvocal.com/images/paris-noel-lobby.jpg">
+<meta property="og:image:width" content="866">
+<meta property="og:image:height" content="608">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="정형진 · Alex-Zine | 지휘자 · 베이스 성악가 · 싱어송라이터">
 <meta name="twitter:description" content="합창·오케스트라 지휘자, 베이스 성악가 정형진 · 싱어송라이터 Alex-Zine 공식 홈페이지">
-<meta name="twitter:image" content="https://cauvocal.com/images/stage-front.jpg">
+<meta name="twitter:image" content="https://cauvocal.com/images/paris-noel-lobby.jpg">
 
 <!-- 웹폰트: Pretendard(본문) · Bodoni Moda(라틴 세리프) · Hahmlet(한글 세리프) -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -246,6 +246,14 @@ section{padding-block:clamp(8px,2vw,16px) clamp(46px,8vw,80px); scroll-margin-to
   display:inline-block; margin-top:14px; padding:3px 10px 2px;
   font-size:.68rem; letter-spacing:.16em; border:1px solid rgba(214,188,138,.45); color:#F1DFBE;
 }
+/* 방송 일정 카드 (포스터 없는 일정 중심 레이아웃) */
+@media (min-width:900px){
+  .now-in.now-bc{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); gap:clamp(24px,4vw,44px); align-items:start}
+  .now-bc-side{border-left:1px solid rgba(214,188,138,.26); padding-left:clamp(20px,3.2vw,34px)}
+  .now-bc .now-info{margin-top:0}
+}
+.now-bc-main .now-role{margin-top:clamp(16px,2.8vw,20px)}
+.now-bc .now-title{font-size:clamp(1.24rem,4.9vw,1.72rem)}
 
 /* ── 최근 무대 ────────────────────────────────────────── */
 .stage-grid{display:grid; gap:clamp(22px,3.6vw,38px); grid-template-columns:minmax(0,1fr)}
@@ -265,6 +273,13 @@ section{padding-block:clamp(8px,2vw,16px) clamp(46px,8vw,80px); scroll-margin-to
 .shows .m{display:block; font-size:.78rem; color:var(--ink-2); margin-top:3px; line-height:1.6}
 .shows .role{display:block; font-size:.66rem; letter-spacing:.14em; color:var(--gold); text-transform:uppercase; margin-top:7px; opacity:.9}
 .stage-photo img{width:100%; aspect-ratio:5/4; object-fit:cover; object-position:50% 40%; border:1px solid var(--line)}
+.shows li.wide-d{grid-template-columns:78px minmax(0,1fr)}
+.stage-photo-duo{display:grid; gap:clamp(8px,1.2vw,12px)}
+.stage-photo-duo img{aspect-ratio:5/4; object-position:50% 50%}
+.stage-photo-duo img:nth-child(1){aspect-ratio:4/3}
+.stage-photo-duo img:nth-child(2){aspect-ratio:16/9; object-position:50% 55%}
+.stage-photo-duo .cap{margin-top:0}
+.plate-paris img{object-position:50% 46%}
 
 /* ── 다음 일정 (방송·무대) ────────────────────────────── */
 .next-show{
@@ -552,9 +567,9 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
         </p>
       </div>
 
-      <figure class="plate">
-        <img src="images/stage-choir.jpg" alt="화천군립합창단 단원들과 함께 무대에 선 지휘자 정형진">
-        <figcaption class="cap"><b>화천군립합창단 정기연주회</b> · 2026.12.05</figcaption>
+      <figure class="plate plate-paris">
+        <img src="images/paris-noel-lobby.jpg" alt="2026 송년 디너 콘서트 《Paris Noël》 — BnS 지휘자 합창단 단체 사진">
+        <figcaption class="cap"><b>송년 디너 콘서트 〈Paris Noël〉</b> · 2026.12.14–15</figcaption>
       </figure>
     </div>
   </div>
@@ -576,45 +591,36 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
       </div>
 
       <div class="now">
-        <div class="now-in">
-          <figure class="now-poster">
-            <img src="images/poster-paris-noel.jpg" width="1676" height="2048" alt="송년 디너 콘서트 《Paris Noël》 포스터 — 2026년 12월 14일 월요일부터 15일 화요일, 엘타워 그랜드홀 7F, R석 25만원 · S석 20만원">
-          </figure>
-          <div>
-            <span class="now-tag"><span class="dot"></span>다가오는 무대</span>
-            <p class="now-date">2026. <span class="mon">12.</span> 14 <span style="font-size:.72em;letter-spacing:.18em">MON</span> — 15 <span style="font-size:.72em;letter-spacing:.18em">TUE</span></p>
-            <p class="now-title">송년 디너 콘서트<br>〈Paris Noël〉</p>
-            <p class="now-sub">낭만의 도시 파리의 크리스마스와 송년 파티에 초대합니다.</p>
+        <div class="now-in now-bc">
+          <div class="now-bc-main">
+            <span class="now-tag"><span class="dot"></span>다가오는 방송</span>
+            <p class="now-date">2026. <span class="mon">12.</span> 22 <span style="font-size:.72em;letter-spacing:.18em">TUE</span></p>
+            <p class="now-title">CBS JOY4U<br>《박요한의 가스펠아워》</p>
+            <p class="now-sub">생방송 출연</p>
+            <span class="now-role">라디오 생방송 출연</span>
+          </div>
+          <div class="now-bc-side">
             <dl class="now-info">
-              <div><dt>일시</dt><dd>디너 6:00 PM · 연주 7:30 PM</dd></div>
-              <div><dt>장소</dt><dd>엘타워 그랜드홀 7F<span>서울 서초구 강남대로 213 · 양재역 9번 출구</span></dd></div>
-              <div><dt>출연</dt><dd>지휘 김남윤 음악감독 · 연주 W필하모닉오케스트라<span>특별초청 BnS 지휘자 합창단</span></dd></div>
-              <div><dt>티켓</dt><dd>R석 25만원 · S석 20만원</dd></div>
-              <div><dt>예매·문의</dt><dd><a href="tel:0234424285">WPO 02-3442-4285</a></dd></div>
+              <div><dt>일시</dt><dd>14:05 – 16:00 생방송</dd></div>
+              <div><dt>방송</dt><dd>CBS JOY4U<span>표준FM 일부 지역 동시 송출 · 유튜브 조이포유 보이는 라디오</span></dd></div>
+              <div><dt>장소</dt><dd>목동 CBS 스튜디오</dd></div>
             </dl>
-            <span class="now-role">BnS 지휘자 합창단 출연</span>
           </div>
         </div>
-      </div>
-
-      <div class="next-show">
-        <p class="list-label">다음 일정 · Upcoming Broadcast</p>
-        <ul class="shows">
-          <li>
-            <span class="d">12.22<small>TUE 14:05</small></span>
-            <span>
-              <span class="t">CBS JOY4U 《박요한의 가스펠아워》 생방송 출연</span>
-              <span class="m">14:05–16:00 생방송<span style="display:block">표준FM 일부 지역 동시 송출 · 유튜브 조이포유 보이는 라디오</span></span>
-              <span class="role">라디오 출연</span>
-            </span>
-          </li>
-        </ul>
       </div>
 
       <div class="stage-grid">
         <div>
           <p class="list-label">최근 무대</p>
           <ul class="shows">
+            <li class="wide-d">
+              <span class="d">12.14–15<small>MON–TUE 19:30</small></span>
+              <span>
+                <span class="t">송년 디너 콘서트 〈Paris Noël〉</span>
+                <span class="m">서울 엘타워 그랜드홀 · 지휘 김남윤 · 연주 W필하모닉오케스트라</span>
+                <span class="role">BnS 지휘자 합창단 출연</span>
+              </span>
+            </li>
             <li>
               <span class="d">12.07<small>MON 19:00</small></span>
               <span>
@@ -650,9 +656,10 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
           </ul>
         </div>
 
-        <figure class="stage-photo">
-          <img src="images/stage-front.jpg" alt="2026 화천군립예술단 정기연주회 무대 앞 단체 사진">
-          <figcaption class="cap"><b>화천군립예술단 정기연주회</b> · 무대 앞에서</figcaption>
+        <figure class="stage-photo stage-photo-duo">
+          <img src="images/paris-noel-full.jpg" alt="2026 송년 디너 콘서트 《Paris Noël》 — 오케스트라·합창단과 객석 전경">
+          <img src="images/paris-noel-choir.jpg" alt="2026 송년 디너 콘서트 《Paris Noël》 — 무대 위 합창단">
+          <figcaption class="cap"><b>송년 디너 콘서트 〈Paris Noël〉</b> · 서울 엘타워 그랜드홀</figcaption>
         </figure>
       </div>
     </div>
