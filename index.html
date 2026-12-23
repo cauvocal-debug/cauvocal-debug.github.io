@@ -13,14 +13,14 @@
 <meta property="og:url" content="https://cauvocal.com/">
 <meta property="og:title" content="정형진 · Alex-Zine | 지휘자 · 베이스 성악가 · 싱어송라이터">
 <meta property="og:description" content="합창·오케스트라 지휘자, 베이스 성악가 정형진 · 싱어송라이터 Alex-Zine 공식 홈페이지">
-<meta property="og:image" content="https://cauvocal.com/images/paris-noel-lobby.jpg">
-<meta property="og:image:width" content="866">
-<meta property="og:image:height" content="608">
+<meta property="og:image" content="https://cauvocal.com/images/portrait-hyungjin-2026.jpg">
+<meta property="og:image:width" content="924">
+<meta property="og:image:height" content="1199">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="정형진 · Alex-Zine | 지휘자 · 베이스 성악가 · 싱어송라이터">
 <meta name="twitter:description" content="합창·오케스트라 지휘자, 베이스 성악가 정형진 · 싱어송라이터 Alex-Zine 공식 홈페이지">
-<meta name="twitter:image" content="https://cauvocal.com/images/paris-noel-lobby.jpg">
+<meta name="twitter:image" content="https://cauvocal.com/images/portrait-hyungjin-2026.jpg">
 
 <!-- 웹폰트: Pretendard(본문) · Bodoni Moda(라틴 세리프) · Hahmlet(한글 세리프) -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -283,6 +283,16 @@ section{padding-block:clamp(8px,2vw,16px) clamp(46px,8vw,80px); scroll-margin-to
 .stage-photo-duo img:nth-child(2){aspect-ratio:16/9; object-position:50% 55%}
 .stage-photo-duo .cap{margin-top:0}
 .plate-paris img{object-position:50% 46%}
+.plate-portrait{max-width:360px; margin-inline:auto}
+@media (min-width:900px){
+  .plate-portrait{max-width:420px; margin-left:auto; margin-right:0}
+}
+.plate-portrait img{aspect-ratio:3/4; object-position:50% 18%}
+.stage-photo-trio{display:grid; gap:14px}
+.stage-photo-item img{width:100%; object-fit:cover; border:1px solid var(--line)}
+.stage-photo-item.r169 img{aspect-ratio:16/9; object-position:50% 35%}
+.stage-photo-item.r32 img{aspect-ratio:3/2; object-position:50% 25%}
+.stage-photo-item .cap{margin-top:8px}
 
 /* ── 다음 일정 (방송·무대) ────────────────────────────── */
 .next-show{
@@ -570,9 +580,9 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
         </p>
       </div>
 
-      <figure class="plate plate-paris">
-        <img src="images/paris-noel-lobby.jpg" alt="2026 송년 디너 콘서트 《Paris Noël》 — BnS 지휘자 합창단 단체 사진">
-        <figcaption class="cap"><b>송년 디너 콘서트 〈Paris Noël〉</b> · 2026.12.14–15</figcaption>
+      <figure class="plate plate-portrait">
+        <img src="images/portrait-hyungjin-2026.jpg" width="924" height="1199" alt="지휘자 · 베이스 성악가 정형진 (Hyung-Jin JUNG) 공식 프로필 사진">
+        <figcaption class="cap"><b>정형진 · Hyung-Jin JUNG</b> · 지휘자 · 베이스 성악가</figcaption>
       </figure>
     </div>
   </div>
@@ -672,11 +682,20 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
           </ul>
         </div>
 
-        <figure class="stage-photo stage-photo-duo">
-          <img src="images/paris-noel-full.jpg" alt="2026 송년 디너 콘서트 《Paris Noël》 — 오케스트라·합창단과 객석 전경">
-          <img src="images/paris-noel-choir.jpg" alt="2026 송년 디너 콘서트 《Paris Noël》 — 무대 위 합창단">
-          <figcaption class="cap"><b>송년 디너 콘서트 〈Paris Noël〉</b> · 서울 엘타워 그랜드홀</figcaption>
-        </figure>
+        <div class="stage-photo-trio">
+          <figure class="stage-photo-item r169">
+            <img src="images/cbs-gospel-hour-2026.jpg" width="1279" height="720" alt="CBS JOY4U 박요한의 가스펠아워 성탄특집 — 관악만돌린오케스트라와 지휘자 정형진">
+            <figcaption class="cap"><b>CBS JOY4U 〈박요한의 가스펠아워〉</b> · 관악만돌린오케스트라 · 2026.12.22</figcaption>
+          </figure>
+          <figure class="stage-photo-item r169">
+            <img src="images/stage-choir-2026.jpg" width="1279" height="720" alt="합창 지휘 무대 — 지휘자 정형진과 합창단">
+            <figcaption class="cap"><b>합창 지휘 무대</b></figcaption>
+          </figure>
+          <figure class="stage-photo-item r32">
+            <img src="images/stage-bass-recital-2026.jpg" width="1200" height="800" alt="베이스 성악 독창 무대 — 정형진">
+            <figcaption class="cap"><b>베이스 성악 무대</b></figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
