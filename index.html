@@ -272,6 +272,9 @@ section{padding-block:clamp(8px,2vw,16px) clamp(46px,8vw,80px); scroll-margin-to
 .shows .t{display:block; font-family:var(--serif-k); font-size:1rem; letter-spacing:.02em; line-height:1.55}
 .shows .m{display:block; font-size:.78rem; color:var(--ink-2); margin-top:3px; line-height:1.6}
 .shows .role{display:block; font-size:.66rem; letter-spacing:.14em; color:var(--gold); text-transform:uppercase; margin-top:7px; opacity:.9}
+.shows .replay{display:inline-block; margin-top:7px; font-family:var(--sans); font-size:.72rem; letter-spacing:.06em; color:var(--gold); border-bottom:1px solid var(--gold); text-decoration:none; line-height:1.5}
+.shows .replay:hover,.shows .replay:focus-visible{color:var(--wine); border-color:var(--wine)}
+@media (prefers-color-scheme: dark){.shows .replay:hover,.shows .replay:focus-visible{color:var(--gold-2); border-color:var(--gold-2)}}
 .stage-photo img{width:100%; aspect-ratio:5/4; object-fit:cover; object-position:50% 40%; border:1px solid var(--line)}
 .shows li.wide-d{grid-template-columns:78px minmax(0,1fr)}
 .stage-photo-duo{display:grid; gap:clamp(8px,1.2vw,12px)}
@@ -621,8 +624,9 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
               <span class="d">12.22<small>TUE 14:05</small></span>
               <span>
                 <span class="t">CBS JOY4U 《박요한의 가스펠아워》</span>
-                <span class="m">목동 CBS 스튜디오 · 표준FM 일부 지역 동시 송출</span>
-                <span class="role">라디오 생방송 출연</span>
+                <span class="m">목동 CBS 스튜디오 · 성탄특집 — 관악만돌린오케스트라 출연</span>
+                <span class="role">라디오 생방송 출연 · 지휘</span>
+                <a class="replay" href="https://www.youtube.com/live/Cz_bD8yPqZM" target="_blank" rel="noopener">▶ 다시보기 ↗</a>
               </span>
             </li>
             <li class="wide-d">
