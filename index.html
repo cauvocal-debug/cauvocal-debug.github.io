@@ -362,7 +362,7 @@ section{padding-block:clamp(8px,2vw,16px) clamp(46px,8vw,80px); scroll-margin-to
   position:relative; display:block; overflow:hidden; border:1px solid var(--line);
   background:var(--surface-2); box-shadow:var(--shadow);
 }
-.sleeve img{width:100%; aspect-ratio:1/1; object-fit:cover; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sleeve img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .sleeve::after{content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); pointer-events:none}
 a.sleeve:hover img{transform:scale(1.035)}
 .album h3{
@@ -376,6 +376,55 @@ a.sleeve:hover img{transform:scale(1.035)}
 .album .meta b{font-weight:500; color:var(--gold)}
 .album .mv{display:inline-block; margin-top:7px; font-size:.72rem; letter-spacing:.06em; color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--gold-2)}
 .album .mv:hover{color:var(--ink)}
+
+/* ── 뮤직비디오 · 서브섹션 라벨 · 스트리밍 바 ───────────── */
+.sub-label{
+  margin:0 0 clamp(16px,2.4vw,22px); padding-bottom:9px; border-bottom:1px solid var(--line);
+  font-family:var(--serif-k); font-size:clamp(.92rem,2.8vw,1.04rem); letter-spacing:.08em;
+  text-transform:none; color:var(--ink); line-height:1.5;
+}
+.mvs + .sub-label{margin-top:clamp(30px,5vw,44px)}
+.mvs{
+  display:grid; grid-template-columns:minmax(0,1fr);
+  gap:clamp(20px,3.4vw,26px) clamp(14px,2.6vw,24px);
+}
+@media (min-width:640px){.mvs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.mvs{grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,3vw,34px) clamp(20px,2.4vw,30px)}}
+.mv-card{min-width:0}
+.mv-thumb{
+  position:relative; display:block; aspect-ratio:16/9; overflow:hidden;
+  border:1px solid var(--line); background:var(--surface-2); box-shadow:var(--shadow);
+}
+.mv-thumb img{width:100%; height:100%; display:block; object-fit:cover; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mv-thumb::after{content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); pointer-events:none}
+.mv-card a:hover .mv-thumb img{transform:scale(1.035)}
+.mv-play{
+  position:absolute; right:10px; bottom:10px; width:34px; height:34px; border-radius:50%;
+  display:grid; place-items:center; background:rgba(33,26,22,.66); color:#FBF2E2;
+  pointer-events:none; transition:background .2s ease;
+}
+.mv-play svg{width:14px; height:14px; fill:currentColor; margin-left:2px}
+.mv-card a:hover .mv-play{background:var(--wine)}
+.mv-card h3{
+  margin:12px 0 0; font-family:var(--serif-k); font-weight:400;
+  font-size:clamp(.92rem,2.9vw,1.04rem); letter-spacing:.02em; line-height:1.45;
+}
+.mv-card h3 a{color:inherit; text-decoration:none}
+.mv-card h3 a:hover{color:var(--gold)}
+.mv-card .meta{
+  margin-top:5px; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-3); line-height:1.6;
+}
+.mv-card .meta b{font-weight:500; color:var(--gold)}
+.stream-bar{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px;
+  margin:clamp(20px,3.4vw,28px) 0 0; padding-top:13px; border-top:1px solid var(--line-2);
+}
+.stream-bar a{
+  font-size:.76rem; letter-spacing:.04em; color:var(--gold); text-decoration:none; line-height:1.6;
+  border-bottom:1px solid var(--gold-2);
+}
+.stream-bar a:hover{color:var(--wine); border-color:var(--wine)}
 
 /* ── 에세이집 ─────────────────────────────────────────── */
 .book{display:grid; gap:clamp(24px,4.4vw,40px); grid-template-columns:minmax(0,1fr)}
@@ -766,59 +815,187 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
     </div>
   </section>
 
-  <!-- Ⅳ 음반·채널 -->
+  <!-- Ⅲ 음반 · 뮤직비디오 · 채널 -->
   <section id="music">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-num">Ⅲ</span>
         <div>
-          <h2 class="sec-title">음반 · 채널</h2>
-          <p class="sec-label">Alex-Zine Discography &amp; Channels</p>
+          <h2 class="sec-title">음반 · 뮤직비디오 · 채널</h2>
+          <p class="sec-label">Alex-Zine Discography, MV &amp; Channels</p>
         </div>
         <span class="sec-rule" aria-hidden="true"></span>
       </div>
 
       <p class="sec-intro">직접 작곡하고 프로듀싱한 음반과 프로젝트입니다. 지휘봉을 놓은 자리에서는 Alex-Zine의 이름으로 곡을 씁니다.</p>
 
-      <div class="albums">
-        <article class="album">
-          <div class="sleeve"><img src="images/cover-urquinaona.jpg" alt="《URQUINAONA 11》 앨범 커버"></div>
-          <h3>《URQUINAONA 11》</h3>
-          <p class="meta"><b>Ithaca Effect vol.3</b><br>Music by Alex-Zine</p>
+      <p class="sub-label">뮤직비디오 · 영상</p>
+      <div class="mvs">
+        <article class="mv-card">
+          <a class="mv-thumb" href="https://youtu.be/Et7ofQGbdBk" target="_blank" rel="noopener" aria-label="《Blue Blur》 Official MV — 유튜브에서 보기">
+            <img src="images/mv-blue-blur.jpg" width="960" height="540" alt="《Blue Blur》 Official MV 썸네일" loading="lazy">
+            <span class="mv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span>
+          </a>
+          <h3><a href="https://youtu.be/Et7ofQGbdBk" target="_blank" rel="noopener">《Blue Blur》 Official MV</a></h3>
+          <p class="meta"><b>Official MV</b> · 2026.12</p>
         </article>
 
-        <article class="album">
-          <div class="sleeve"><img src="images/cover-timespace.jpg" alt="《TIME &amp; SPACE》 앨범 커버"></div>
-          <h3>《TIME &amp; SPACE》</h3>
-          <p class="meta"><b>16곡</b><br>Suyeondang · 2026</p>
+        <article class="mv-card">
+          <a class="mv-thumb" href="https://youtu.be/0rLXAOhA-oQ" target="_blank" rel="noopener" aria-label="《이 밤을 건너 온 너에게》 Official Lyric MV — 유튜브에서 보기">
+            <img src="images/mv-across-night.jpg" width="960" height="540" alt="《이 밤을 건너 온 너에게》 Official Lyric MV 썸네일" loading="lazy">
+            <span class="mv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span>
+          </a>
+          <h3><a href="https://youtu.be/0rLXAOhA-oQ" target="_blank" rel="noopener">《이 밤을 건너 온 너에게》 Official Lyric MV</a></h3>
+          <p class="meta"><b>Official Lyric MV</b> · 2026.12</p>
         </article>
 
-        <article class="album">
-          <div class="sleeve"><img src="images/cover-serendipity.jpg" alt="《SERENDIPITY》 앨범 커버"></div>
-          <h3>《SERENDIPITY》</h3>
-          <p class="meta"><b>Ithaca Effect vol.1</b><br>10곡</p>
+        <article class="mv-card">
+          <a class="mv-thumb" href="https://youtu.be/zyQ55jf6a7c" target="_blank" rel="noopener" aria-label="《Paper Universe》 Official Lyric MV — 유튜브에서 보기">
+            <img src="images/mv-paper-universe.jpg" width="960" height="540" alt="《Paper Universe》 Official Lyric MV 썸네일" loading="lazy">
+            <span class="mv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span>
+          </a>
+          <h3><a href="https://youtu.be/zyQ55jf6a7c" target="_blank" rel="noopener">《Paper Universe》 Official Lyric MV</a></h3>
+          <p class="meta"><b>Official Lyric MV</b> · 2026.12</p>
         </article>
 
-        <article class="album">
-          <a class="sleeve" href="https://youtu.be/zyQ55jf6a7c" target="_blank" rel="noopener"><img src="images/cover-paper-universe.jpg" alt="《Paper Universe》 뮤직비디오 스틸"></a>
-          <h3>《Paper Universe》</h3>
-          <p class="meta"><b>Official Lyric MV</b><br>2026.12</p>
-          <a class="mv" href="https://youtu.be/zyQ55jf6a7c" target="_blank" rel="noopener">뮤직비디오 보기 ↗</a>
+        <article class="mv-card">
+          <a class="mv-thumb" href="https://youtu.be/xiy15glV3d0" target="_blank" rel="noopener" aria-label="《Into the Void》 Official Audio — 유튜브에서 보기">
+            <img src="images/mv-into-the-void.jpg" width="960" height="540" alt="《Into the Void》 Official Audio 썸네일" loading="lazy">
+            <span class="mv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span>
+          </a>
+          <h3><a href="https://youtu.be/xiy15glV3d0" target="_blank" rel="noopener">《Into the Void》 Official Audio</a></h3>
+          <p class="meta"><b>Official Audio</b> · 2026.12</p>
         </article>
 
-        <article class="album">
-          <a class="sleeve" href="https://youtu.be/0rLXAOhA-oQ" target="_blank" rel="noopener"><img src="images/cover-across-night.jpg" alt="《이 밤을 건너 온 너에게》 뮤직비디오 스틸"></a>
-          <h3>《이 밤을 건너 온 너에게》</h3>
-          <p class="meta"><b>Official Lyric MV</b><br>2026.12</p>
-          <a class="mv" href="https://youtu.be/0rLXAOhA-oQ" target="_blank" rel="noopener">뮤직비디오 보기 ↗</a>
+        <article class="mv-card">
+          <a class="mv-thumb" href="https://www.youtube.com/watch?v=fK4EjwmGmg0" target="_blank" rel="noopener" aria-label="《성탄의 밤》 캐럴 연주곡 10곡 — 유튜브에서 보기">
+            <img src="images/mv-christmas-night.jpg" width="960" height="540" alt="《성탄의 밤》 캐럴 연주곡 10곡 플레이리스트 썸네일" loading="lazy">
+            <span class="mv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span>
+          </a>
+          <h3><a href="https://www.youtube.com/watch?v=fK4EjwmGmg0" target="_blank" rel="noopener">《성탄의 밤》 캐럴 연주곡 10곡</a></h3>
+          <p class="meta"><b>Playlist</b> · 10곡 · 2026.12</p>
         </article>
 
-        <article class="album">
-          <div class="sleeve"><img src="images/cover-cafe.jpg" alt="《카페, 요가, 필라테스 매장 음악모음》 앨범 커버"></div>
-          <h3>《카페 · 요가 · 필라테스》</h3>
-          <p class="meta"><b>16곡</b><br>매장 음악모음</p>
+        <article class="mv-card">
+          <a class="mv-thumb" href="https://www.youtube.com/watch?v=WfT248pH37E" target="_blank" rel="noopener" aria-label="《포근한 겨울 도서관》 눈 오는 1시간 집중 사운드 — 유튜브에서 보기">
+            <img src="images/mv-winter-library.jpg" width="960" height="540" alt="《포근한 겨울 도서관》 눈 오는 1시간 집중 사운드 플레이리스트 썸네일" loading="lazy">
+            <span class="mv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span>
+          </a>
+          <h3><a href="https://www.youtube.com/watch?v=WfT248pH37E" target="_blank" rel="noopener">《포근한 겨울 도서관》 눈 오는 1시간 집중 사운드</a></h3>
+          <p class="meta"><b>Playlist</b> · 22곡 · 1시간 · 2026.12</p>
         </article>
       </div>
+
+      <p class="sub-label">주요 음반 · 싱글</p>
+      <div class="albums">
+        <article class="album">
+          <a class="sleeve" href="https://www.melon.com/artist/album.htm?artistId=5338798" target="_blank" rel="noopener"><img src="images/cover-into-the-void.jpg" width="600" height="600" alt="《Into the void》 앨범 커버" loading="lazy"></a>
+          <h3>《Into the void》</h3>
+          <p class="meta"><b>싱글 · 멜론 정식 발매</b><br>2026.12</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://music.apple.com/kr/album/여호와는-나의-목자시니-single/1882857931" target="_blank" rel="noopener"><img src="images/cover-mokja.jpg" width="600" height="600" alt="《여호와는 나의 목자시니》 앨범 커버" loading="lazy"></a>
+          <h3>《여호와는 나의 목자시니》</h3>
+          <p class="meta"><b>싱글</b><br>멜론 2026.12 · Apple 2026.03</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/----2" target="_blank" rel="noopener"><img src="images/cover-saetureum.jpg" width="600" height="600" alt="《새 하늘과 새 땅》 앨범 커버" loading="lazy"></a>
+          <h3>《새 하늘과 새 땅》</h3>
+          <p class="meta"><b>싱글</b><br>2026.08</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/puzzle" target="_blank" rel="noopener"><img src="images/cover-puzzle.jpg" width="600" height="600" alt="《Puzzle》 앨범 커버" loading="lazy"></a>
+          <h3>《Puzzle》</h3>
+          <p class="meta"><b>싱글</b><br>2026.08</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/paper-universe" target="_blank" rel="noopener"><img src="images/cover-paper-universe-album.jpg" width="600" height="600" alt="《Paper Universe》 앨범 커버" loading="lazy"></a>
+          <h3>《Paper Universe》</h3>
+          <p class="meta"><b>정규 · 10곡</b><br>2026.07</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/still-i-will-praise" target="_blank" rel="noopener"><img src="images/cover-still-i-will-praise.jpg" width="600" height="600" alt="《STILL, I WILL PRAISE》 앨범 커버" loading="lazy"></a>
+          <h3>《STILL, I WILL PRAISE》</h3>
+          <p class="meta"><b>싱글</b><br>2026.06</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/-----ost-fan-made-track" target="_blank" rel="noopener"><img src="images/cover-worthless-ost.jpg" width="600" height="600" alt="《모두가 자신의 무가치함과 싸우고 있다 OST》 앨범 커버" loading="lazy"></a>
+          <h3>《모두가 자신의 무가치함과 싸우고 있다 OST》</h3>
+          <p class="meta"><b>OST · 9곡</b><br>2026.06</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/spring-overture" target="_blank" rel="noopener"><img src="images/cover-spring-overture.jpg" width="600" height="600" alt="《SPRING OVERTURE》 앨범 커버" loading="lazy"></a>
+          <h3>《SPRING OVERTURE》</h3>
+          <p class="meta"><b>싱글 · 2곡</b><br>2026.04</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/time--space" target="_blank" rel="noopener"><img src="images/cover-timespace.jpg" width="700" height="700" alt="《TIME &amp; SPACE》 앨범 커버" loading="lazy"></a>
+          <h3>《TIME &amp; SPACE》</h3>
+          <p class="meta"><b>정규 · 16곡</b><br>2026.03</p>
+          <a class="mv" href="https://youtu.be/gKh584BIyZo" target="_blank" rel="noopener">풀앨범 듣기 ↗</a>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/------" target="_blank" rel="noopener"><img src="images/cover-cafe.jpg" width="700" height="700" alt="《카페 · 요가 · 필라테스》 앨범 커버" loading="lazy"></a>
+          <h3>《카페 · 요가 · 필라테스》</h3>
+          <p class="meta"><b>매장 음악모음 · 16곡</b><br>2026.03</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/ithacaeffect/urquinaona-11" target="_blank" rel="noopener"><img src="images/cover-urquinaona.jpg" width="700" height="700" alt="《URQUINAONA 11》 앨범 커버" loading="lazy"></a>
+          <h3>《URQUINAONA 11》</h3>
+          <p class="meta"><b>ITHACA EFFECT vol.3 · 13곡</b><br>2026.03</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/ithacaeffect/404-dream-not-found" target="_blank" rel="noopener"><img src="images/cover-404.jpg" width="600" height="600" alt="《404 Dream Not Found》 앨범 커버" loading="lazy"></a>
+          <h3>《404 Dream Not Found》</h3>
+          <p class="meta"><b>ITHACA EFFECT · 13곡</b><br>2026.01</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/vanishingpoint3/rainy-latte-1" target="_blank" rel="noopener"><img src="images/cover-rainy-latte.jpg" width="600" height="600" alt="《Rainy Latte 1》 앨범 커버" loading="lazy"></a>
+          <h3>《Rainy Latte 1》</h3>
+          <p class="meta"><b>Vanishing Point · 13곡</b><br>2026.01</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/ithacaeffect/serendipity--" target="_blank" rel="noopener"><img src="images/cover-serendipity.jpg" width="700" height="700" alt="《SERENDIPITY》 앨범 커버" loading="lazy"></a>
+          <h3>《SERENDIPITY》</h3>
+          <p class="meta"><b>ITHACA EFFECT vol.1 · 10곡</b><br>2025.12</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/endless-story-blue-hour-project-1st" target="_blank" rel="noopener"><img src="images/cover-endless-story.jpg" width="600" height="600" alt="《ENDLESS STORY》 앨범 커버" loading="lazy"></a>
+          <h3>《ENDLESS STORY》</h3>
+          <p class="meta"><b>Blue Hour Project 1st · 9곡</b><br>2025.12</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/el-viaje" target="_blank" rel="noopener"><img src="images/cover-el-viaje.jpg" width="600" height="600" alt="《EL VIAJE》 앨범 커버" loading="lazy"></a>
+          <h3>《EL VIAJE》</h3>
+          <p class="meta"><b>9곡</b><br>2025.11</p>
+        </article>
+
+        <article class="album">
+          <a class="sleeve" href="https://distrokid.com/hyperfollow/alexzine/---" target="_blank" rel="noopener"><img src="images/cover-naeunna.jpg" width="600" height="600" alt="《나의 나 된 것은》 앨범 커버" loading="lazy"></a>
+          <h3>《나의 나 된 것은》</h3>
+          <p class="meta"><b>EP · 6곡</b><br>2025.10</p>
+        </article>
+      </div>
+
+      <p class="stream-bar">
+        <a href="https://lnkpie.com/@alexzine" target="_blank" rel="noopener">전체 45개 음반·싱글 보기 (링크파이 @alexzine) ↗</a>
+        <a href="https://www.melon.com/artist/album.htm?artistId=5338798" target="_blank" rel="noopener">멜론 아티스트 채널 ↗</a>
+      </p>
 
       <div class="channels">
         <p class="list-label">공식 채널</p>

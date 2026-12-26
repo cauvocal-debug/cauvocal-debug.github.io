@@ -236,6 +236,35 @@ ul.cards{list-style:none; margin:0; padding:0; display:grid; gap:9px}
   .tile:hover .art img{transform:none}
 }
 
+/* 뮤직비디오 타일 (16:9) */
+.mvs{list-style:none; margin:9px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,3vw,14px)}
+.mv-tile{display:block; min-width:0; text-decoration:none}
+.mv-tile .art{
+  position:relative; display:block; aspect-ratio:16/9; overflow:hidden; border-radius:2px;
+  background:var(--surface-2);
+  box-shadow:0 1px 2px rgba(60,30,20,.16), 0 10px 22px -16px rgba(60,30,20,.5), 0 0 0 1px var(--line-2);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.mv-tile .art img{width:100%; height:100%; object-fit:cover; transition:transform .3s ease}
+.mv-tile:hover .art{
+  transform:translateY(-2px);
+  box-shadow:0 2px 4px rgba(60,30,20,.2), 0 16px 26px -16px rgba(60,30,20,.55), 0 0 0 1px var(--line);
+}
+.mv-tile:hover .art img{transform:scale(1.03)}
+.mv-tile .play{
+  position:absolute; right:7px; bottom:7px; width:26px; height:26px; border-radius:50%;
+  display:grid; place-items:center; background:rgba(33,26,22,.66); color:#FBF2E2;
+  pointer-events:none;
+}
+.mv-tile .play svg{width:11px; height:11px; fill:currentColor; margin-left:1px}
+.mv-tile .cap{display:block; margin-top:8px; font-size:.75rem; font-weight:600; line-height:1.45; letter-spacing:.005em; color:var(--ink)}
+.mv-tile .cap i{display:block; margin-top:2px; font-style:normal; font-weight:400; font-size:.66rem; line-height:1.45; letter-spacing:.01em; color:var(--ink-3)}
+@media (prefers-reduced-motion: reduce){
+  .mv-tile .art,.mv-tile .art img{transition:none}
+  .mv-tile:hover .art{transform:none}
+  .mv-tile:hover .art img{transform:none}
+}
+
 /* 표지 썸네일이 있는 카드 */
 .card.thumb-card{grid-template-columns:26px minmax(0,1fr) 18px}
 .card .thumb{
@@ -482,6 +511,18 @@ footer{
 
       <ul class="shelf" aria-label="음반 목록">
         <li>
+          <a class="tile" href="https://www.melon.com/artist/album.htm?artistId=5338798">
+            <span class="art"><img src="covers/into-the-void.jpg" alt="《Into the void》 앨범 커버" width="600" height="600" loading="lazy"></span>
+            <span class="cap">《Into the void》<i>싱글 · 멜론 정식 발매 · 2026.12</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="https://music.apple.com/kr/album/여호와는-나의-목자시니-single/1882857931">
+            <span class="art"><img src="covers/mokja.jpg" alt="《여호와는 나의 목자시니》 앨범 커버" width="600" height="600" loading="lazy"></span>
+            <span class="cap">《여호와는 나의 목자시니》<i>싱글 · 2026.12 멜론 · 2026.03 Apple</i></span>
+          </a>
+        </li>
+        <li>
           <a class="tile" href="https://distrokid.com/hyperfollow/alexzine/----2">
             <span class="art"><img src="covers/saetureum.jpg" alt="《새 하늘과 새 땅》 앨범 커버" width="600" height="600" loading="lazy"></span>
             <span class="cap">《새 하늘과 새 땅》<i>싱글 · 2026.08</i></span>
@@ -575,8 +616,60 @@ footer{
     </section>
 
     <section class="sec">
+      <div class="sec-head"><span class="k">뮤직비디오 · 최신 영상</span><span class="rule"></span></div>
+      <ul class="mvs" aria-label="뮤직비디오와 최신 영상">
+        <li>
+          <a class="mv-tile" href="https://youtu.be/Et7ofQGbdBk">
+            <span class="art"><img src="../images/mv-blue-blur.jpg" alt="《Blue Blur》 Official MV 썸네일" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span></span>
+            <span class="cap">《Blue Blur》 Official MV<i>Official MV · 2026.12</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="mv-tile" href="https://youtu.be/0rLXAOhA-oQ">
+            <span class="art"><img src="../images/mv-across-night.jpg" alt="《이 밤을 건너 온 너에게》 Official Lyric MV 썸네일" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span></span>
+            <span class="cap">《이 밤을 건너 온 너에게》 Official Lyric MV<i>Official Lyric MV · 2026.12</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="mv-tile" href="https://youtu.be/zyQ55jf6a7c">
+            <span class="art"><img src="../images/mv-paper-universe.jpg" alt="《Paper Universe》 Official Lyric MV 썸네일" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span></span>
+            <span class="cap">《Paper Universe》 Official Lyric MV<i>Official Lyric MV · 2026.12</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="mv-tile" href="https://youtu.be/xiy15glV3d0">
+            <span class="art"><img src="../images/mv-into-the-void.jpg" alt="《Into the Void》 Official Audio 썸네일" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span></span>
+            <span class="cap">《Into the Void》 Official Audio<i>Official Audio · 2026.12</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="mv-tile" href="https://www.youtube.com/watch?v=fK4EjwmGmg0">
+            <span class="art"><img src="../images/mv-christmas-night.jpg" alt="《성탄의 밤》 캐럴 연주곡 10곡 썸네일" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span></span>
+            <span class="cap">《성탄의 밤》 캐럴 연주곡 10곡<i>Playlist · 10곡 · 2026.12</i></span>
+          </a>
+        </li>
+        <li>
+          <a class="mv-tile" href="https://www.youtube.com/watch?v=WfT248pH37E">
+            <span class="art"><img src="../images/mv-winter-library.jpg" alt="《포근한 겨울 도서관》 눈 오는 1시간 집중 사운드 썸네일" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span></span>
+            <span class="cap">《포근한 겨울 도서관》 눈 오는 1시간 집중 사운드<i>Playlist · 22곡 · 1시간 · 2026.12</i></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sec">
       <div class="sec-head"><span class="k">음악</span><span class="rule"></span></div>
       <ul class="cards">
+        <li>
+          <a class="card" href="https://www.melon.com/artist/album.htm?artistId=5338798">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.6V6.2l9.4-1.9v11.3"/><circle cx="6.4" cy="17.8" r="2.6"/><circle cx="15.8" cy="15.6" r="2.6"/></svg></span>
+            <span class="txt">
+              <span class="t">멜론 아티스트 채널<span class="chip">정식 발매</span></span>
+              <span class="s">Alex-Zine 정형진 · 《Into the void》 《여호와는 나의 목자시니》</span>
+            </span>
+            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
+          </a>
+        </li>
         <li>
           <a class="card" href="https://www.youtube.com/@Alex-Zine">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.4" y="5.2" width="19.2" height="13.6" rx="4.2"/><path class="fill" d="M9.9 7.7 17 12l-7.1 4.3z"/></svg></span>
