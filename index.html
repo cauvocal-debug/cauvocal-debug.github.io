@@ -390,6 +390,12 @@ a.sleeve:hover img{transform:scale(1.035)}
 }
 @media (min-width:640px){.mvs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.mvs{grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,3vw,34px) clamp(20px,2.4vw,30px)}}
+/* 연주 영상: 2열 고정 변형 (모바일 1열 · 데스크톱 2열) */
+.stage-videos{margin-top:clamp(34px,5vw,50px)}
+.mvs.mvs-2{grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.mvs.mvs-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.mvs.mvs-2{grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,3vw,34px) clamp(20px,2.4vw,30px)}}
+.stage-videos .mv-card .meta{font-size:.69rem; letter-spacing:.06em}
 .mv-card{min-width:0}
 .mv-thumb{
   position:relative; display:block; aspect-ratio:16/9; overflow:hidden;
@@ -752,6 +758,29 @@ footer .f-copy{font-size:.7rem; color:var(--ink-3); line-height:1.6}
             <img src="images/stage-bass-recital-2026.jpg" width="1200" height="800" alt="서울 일신홀 베이스 성악 무대 — 정형진">
             <figcaption class="cap"><b>서울 일신홀</b> · 베이스 성악 무대</figcaption>
           </figure>
+        </div>
+      </div>
+
+      <div class="stage-videos">
+        <p class="sub-label">연주 영상</p>
+        <div class="mvs mvs-2">
+          <article class="mv-card">
+            <a class="mv-thumb" href="https://youtu.be/4Pt22PdI5Qs" target="_blank" rel="noopener" aria-label="모차르트 《돈 조반니》 〈Madamina, il catalogo è questo (카탈로그의 노래)〉, 베이스 정형진 — 유튜브에서 보기">
+              <img src="images/perf-madamina.jpg" width="960" height="540" alt="모차르트 《돈 조반니》 〈Madamina, il catalogo è questo〉 — 오케스트라 앞에서 노래하는 베이스 정형진" loading="lazy">
+              <span class="mv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span>
+            </a>
+            <h3><a href="https://youtu.be/4Pt22PdI5Qs" target="_blank" rel="noopener">모차르트 《돈 조반니》 — 〈Madamina, il catalogo è questo〉</a></h3>
+            <p class="meta"><b>베이스 정형진 · 카탈로그의 노래</b> · 제13회 대한민국 오페라대상 수상자 음악회</p>
+            <p class="meta">2021.02.23 · 예술의전당 콘서트홀 · 지휘 김기웅 · 소리얼필하모닉오케스트라 · 6:09</p>
+          </article>
+          <article class="mv-card">
+            <a class="mv-thumb" href="https://youtu.be/fXjiF9cSiD0" target="_blank" rel="noopener" aria-label="푸치니 《라 보엠》 〈Vecchia zimarra, senti (외투의 노래)〉, 베이스 정형진 — 유튜브에서 보기">
+              <img src="images/perf-vecchia-zimarra.jpg" width="960" height="540" alt="푸치니 《라 보엠》 〈Vecchia zimarra, senti〉 무대 — 베이스 정형진" loading="lazy">
+              <span class="mv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.3 18.4 12 9 17.7z"/></svg></span>
+            </a>
+            <h3><a href="https://youtu.be/fXjiF9cSiD0" target="_blank" rel="noopener">푸치니 《라 보엠》 — 〈Vecchia zimarra, senti〉</a></h3>
+            <p class="meta"><b>베이스 정형진 · 외투의 노래</b> · 유튜브 아카이브 · 2019.07 게시 · 2:08</p>
+          </article>
         </div>
       </div>
     </div>
