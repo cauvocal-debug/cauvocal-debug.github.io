@@ -94,7 +94,7 @@ h1 em{font-style:italic;font-weight:600;color:var(--terracotta)}
 .honest{margin:10px 0 0;color:var(--ink-2);font-size:.9rem;max-width:60ch}
 .honest strong{color:var(--teal-deep)}
 
-/* ---------- libro completo (Gumroad) ---------- */
+/* ---------- libro completo (Gumroad · Hotmart) ---------- */
 .buy{
   margin:22px 0 0; padding:18px 20px 16px; border-radius:var(--radius);
   background:linear-gradient(160deg,#FFFDF7 0%,#FBEFE6 100%);
@@ -106,7 +106,7 @@ h1 em{font-style:italic;font-weight:600;color:var(--terracotta)}
 .buy p{margin:0; color:var(--ink-2); font-size:.88rem; line-height:1.55}
 .buy p b{color:var(--ink)}
 .buy-btn{
-  flex:0 0 auto; display:inline-flex; align-items:center; gap:10px;
+  flex:1 1 210px; display:inline-flex; align-items:center; gap:10px;
   text-decoration:none; color:#FFF8EC; font-weight:700; font-size:.95rem; line-height:1.25;
   padding:12px 18px 12px 20px; border-radius:999px;
   background:linear-gradient(148deg,var(--terracotta),var(--terracotta-deep));
@@ -117,6 +117,14 @@ h1 em{font-style:italic;font-weight:600;color:var(--terracotta)}
 .buy-btn:focus-visible{outline:3px solid rgba(28,92,96,.4); outline-offset:3px}
 .buy-btn small{display:block; font-weight:600; font-size:.69rem; opacity:.92; letter-spacing:.02em; margin-top:2px}
 .buy-btn svg{width:18px; height:18px; flex:0 0 18px}
+.buy-btns{display:flex; flex-wrap:wrap; gap:10px; flex:1 1 100%; min-width:0}
+.buy-btn.alt{
+  background:var(--paper); color:var(--teal-deep);
+  border:1.5px solid rgba(28,92,96,.4);
+  box-shadow:0 2px 4px rgba(70,45,20,.06), 0 14px 24px -18px rgba(24,70,66,.55);
+}
+.buy-btn.alt small{color:var(--ink-2); opacity:1}
+.buy-btn.alt:hover{background:#F1F7F1}
 .buy .buy-note{flex:1 1 100%; margin:0; font-size:.76rem; color:var(--ink-3); line-height:1.55}
 .buy .buy-note strong{color:var(--ink-2)}
 @media (max-width:420px){.buy{padding:16px 15px 14px}.buy-btn{width:100%; justify-content:space-between}}
@@ -189,6 +197,7 @@ footer{margin-top:42px;padding-top:24px;border-top:2px solid var(--line);text-al
   padding:11px 18px;border-radius:999px;border:1px solid var(--line-strong);color:var(--teal-deep);background:var(--paper);
 }
 .btn.primary{background:var(--teal);border-color:var(--teal);color:#FFF8EC}
+.btn.alt{background:var(--paper);border-color:var(--teal);color:var(--teal-deep)}
 .btn:hover{opacity:.92}
 .tiny{margin:14px auto 0;max-width:56ch;font-size:.78rem;color:var(--ink-3);line-height:1.6}
 
@@ -228,11 +237,17 @@ footer{margin-top:42px;padding-top:24px;border-top:2px solid var(--line);text-al
         <h2>¿Quieres el libro completo?</h2>
         <p>El PDF <b>Coreano desde Cero con Oído Musical</b> (A5 · 65 páginas · nivel inicial A1.1) reúne la guía del hangul, la pronunciación real, las 8 lecciones y estas 13 pistas de audio guía.</p>
       </div>
-      <a class="buy-btn" href="https://cauvocalist.gumroad.com/l/coreano-desde-cero" target="_blank" rel="noopener">
-        <span>Comprar el libro en Gumroad<small>$9 · precio de lanzamiento (después $13)</small></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <p class="buy-note">Las 13 pistas de esta página se escuchan gratis. Son <strong>voces guía generadas por IA</strong>, basadas en el texto original de Hyung-Jin JUNG; no son grabaciones de la voz del autor. El libro en PDF se vende en Gumroad (tarjeta o PayPal).</p>
+      <div class="buy-btns">
+        <a class="buy-btn" href="https://cauvocalist.gumroad.com/l/coreano-desde-cero" target="_blank" rel="noopener">
+          <span>Comprar en Gumroad<small>$9 · precio de lanzamiento (después $13)</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="buy-btn alt" href="https://pay.hotmart.com/E109337033U" target="_blank" rel="noopener">
+          <span>Comprar en Hotmart<small>$9 · pago local en España y Latinoamérica</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <p class="buy-note">Las 13 pistas de esta página se escuchan gratis. Son <strong>voces guía generadas por IA</strong>, basadas en el texto original de Hyung-Jin JUNG; no son grabaciones de la voz del autor. El libro en PDF se vende en Gumroad (tarjeta o PayPal) y en Hotmart, donde se puede pagar en moneda y con medios locales de España y Latinoamérica.</p>
     </section>
   </header>
 
@@ -534,6 +549,7 @@ footer{margin-top:42px;padding-top:24px;border-top:2px solid var(--line);text-al
   <footer>
     <div class="links">
       <a class="btn primary" href="https://cauvocalist.gumroad.com/l/coreano-desde-cero" target="_blank" rel="noopener">Libro completo · $9 en Gumroad</a>
+      <a class="btn alt" href="https://pay.hotmart.com/E109337033U" target="_blank" rel="noopener">Libro completo · $9 en Hotmart</a>
       <a class="btn" href="https://cauvocal.com/">cauvocal.com</a>
       <a class="btn" href="https://cauvocal.com/links">cauvocal.com/links</a>
     </div>

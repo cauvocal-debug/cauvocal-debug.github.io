@@ -196,6 +196,10 @@ h1 .gold{color:var(--gold-deep)}
 }
 .btn:hover{transform:translateY(-1px); box-shadow:0 14px 24px -14px rgba(90,26,41,.75); background:#4c1421}
 .btn svg{width:15px; height:15px; flex:none}
+.btn.hotmart{background:transparent; color:var(--wine); border-color:var(--wine); box-shadow:none}
+.btn.hotmart:hover{background:var(--surface-2); color:var(--wine); box-shadow:none}
+.buy-btns{display:flex; flex-wrap:wrap; gap:10px; flex:1 1 300px; min-width:0}
+.buy-btns .btn{flex:1 1 150px; min-width:140px}
 .more{margin-top:12px; font-size:.8rem}
 .more a{color:var(--gold-deep); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px}
 .more a:hover{border-color:var(--gold-deep)}
@@ -484,7 +488,7 @@ footer{border-top:1px solid var(--line-2); background:rgba(255,253,249,.7)}
     <div class="sec-head">
       <span class="no">Ⅱ</span>
       <h2>스페인어권 독자를 위한 한국어 교재</h2>
-      <p>Gumroad $9 · Coreano desde Cero con Oído Musical</p>
+      <p>Gumroad · Hotmart $9 · Coreano desde Cero con Oído Musical</p>
     </div>
 
     <div class="books single">
@@ -513,14 +517,20 @@ footer{border-top:1px solid var(--line-2); background:rgba(255,253,249,.7)}
             <li>3부 8과 · 부록 5종</li>
             <li>A5 65쪽 · PDF · 스페인어</li>
             <li>13트랙 · 53분 AI 가이드 음성</li>
-            <li>Gumroad $9 · 런칭가 (정가 $13 예정)</li>
+            <li>Gumroad · Hotmart $9 · 런칭가 (정가 $13 예정)</li>
           </ul>
           <div class="buy">
-            <span class="price">$9<small>USD · Gumroad</small></span>
-            <a class="btn" href="https://cauvocalist.gumroad.com/l/coreano-desde-cero" target="_blank" rel="noopener">
-              Gumroad에서 구매
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
+            <span class="price">$9<small>USD · Gumroad · Hotmart</small></span>
+            <div class="buy-btns">
+              <a class="btn" href="https://cauvocalist.gumroad.com/l/coreano-desde-cero" target="_blank" rel="noopener">
+                Gumroad에서 구매
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn hotmart" href="https://pay.hotmart.com/E109337033U" target="_blank" rel="noopener" aria-label="Hotmart에서 구매 · $9 (스페인·라틴아메리카 현지 결제)">
+                Hotmart에서 구매
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
           </div>
           <p class="more"><a href="https://cauvocal.com/coreano-audio/" target="_blank" rel="noopener">AI 가이드 음성 13트랙 무료로 듣기 →</a> · <a href="../#coreano-desde-cero">홈페이지 도서 소개 보기 →</a></p>
         </div>
@@ -529,7 +539,8 @@ footer{border-top:1px solid var(--line-2); background:rgba(255,253,249,.7)}
     </div>
 
     <p class="buy-note">
-      스페인어를 쓰는 독자를 위한 책이라 <b>Gumroad</b>에서 <b>$9</b>(런칭가, 이후 정가 <b>$13</b> 예정)에 판매합니다.
+      스페인어를 쓰는 독자를 위한 책이라 <b>Gumroad</b>와 <b>Hotmart</b>에서 <b>$9</b>(런칭가, 이후 정가 <b>$13</b> 예정)에 판매합니다.
+      Gumroad는 카드·PayPal로, Hotmart는 스페인·라틴아메리카 현지 통화와 현지 결제수단으로도 결제할 수 있습니다.
       오디오 13트랙은 저자 육성이 아니라 원문을 바탕으로 만든 <b>AI 가이드 음성</b>이며, 누구나
       <a href="https://cauvocal.com/coreano-audio/" target="_blank" rel="noopener">cauvocal.com/coreano-audio/</a>에서 무료로 들을 수 있습니다.
     </p>
